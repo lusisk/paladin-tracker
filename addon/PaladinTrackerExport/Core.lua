@@ -100,13 +100,13 @@ local function bagList(kind)
   local out, E = {}, Enum and Enum.BagIndex
   if E then
     for k, v in pairs(E) do
-      if kind == "bags" and (k == "Backpack" or k:match("^Bag_%d+$") or k == "ReagentBag") then out[#out + 1] = v end
+      if kind == "bags" and (k == "Backpack" or k:match("^Bag_%d+$") or k == "ReagentBag" or k == "Keyring") then out[#out + 1] = v end
       if kind == "bank" and (k == "Bank" or k:match("^BankBag_%d+$") or k:match("^CharacterBankTab_%d+$") or k == "Reagentbank") then out[#out + 1] = v end
     end
   end
   if #out == 0 then
     local nb, nbank = NUM_BAG_SLOTS or 4, NUM_BANKBAGSLOTS or 6
-    if kind == "bags" then for b = 0, nb do out[#out + 1] = b end
+    if kind == "bags" then for b = 0, nb do out[#out + 1] = b end; if KEYRING_CONTAINER then out[#out + 1] = KEYRING_CONTAINER end
     else out[1] = BANK_CONTAINER or -1; for b = nb + 1, nb + nbank do out[#out + 1] = b end end
   end
   table.sort(out)

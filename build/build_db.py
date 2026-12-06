@@ -567,8 +567,93 @@ GOLD = {
   "notes": "No live Auction House prices were available. Every market price in this tracker is UNKNOWN on purpose: check your server's AH. Other classes pay 1,000g for Journeyman Riding; Paladins get it from the Charger quest."
 }
 
+
+# ---------------------------------------------------------------- DUNGEON RUNS (for the farming plan)
+# One entry per run you'd actually queue for (Dire Maul and Stratholme wings are separate runs).
+# Levels: guide range and Group Finder minimum from wowforeverguides.com (checked 6 Dec 2026).
+SOURCES.update({
+  "FG_LVL": {"title": "WoW Forever Guides: dungeon level ranges (guide range, Group Finder level, door level)", "url": "https://wowforeverguides.com/dungeons/by-level"},
+  "CC_KEYS": {"title": "ConquestCapped: WoW Forever attunements and dungeon keys", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-attunements/"},
+  "CC_UBRS": {"title": "ConquestCapped: How to get the UBRS key in WoW Forever", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-ubrs-key/"},
+  "LEP_UBRS": {"title": "Leprestore: WoW Forever UBRS guide (10 players)", "url": "https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-upper-blackrock-spire-guide/"},
+  "METHOD_BMH": {"title": "Method: Blackmaw Hold dungeon guide (Azshara, 55-60)", "url": "https://www.method.gg/wow-forever/dungeons/blackmaw-hold"},
+  "WT_ATTUNE": {"title": "Warcraft Tavern: keys and attunements (braziers, Crescent Key)", "url": "https://warcrafttavern.com/wow-classic/guides/wow-classic-keys-and-attunements"},
+})
+KEYS = {
+  "crescent": {"name": "Crescent Key", "wowheadId": 18249, "how": "Drops from Pusillin, the imp you chase through Dire Maul East. One holder (or a Rogue) opens the door."},
+  "skeleton": {"name": "Skeleton Key", "wowheadId": 13704, "how": "The Key to Scholomance quest chain (Chillwind Camp, Western Plaguelands, for Alliance)."},
+  "city": {"name": "Key to the City", "wowheadId": 12382, "how": "Drops from Magistrate Barthilas in Stratholme. Opens the Service Gate; without it you go in the Main Gate and walk through."},
+  "seal": {"name": "Seal of Ascension", "wowheadId": 12344, "how": "Three gemstones from Lower Blackrock Spire bosses, then the Emberstrife quest. One holder per group opens the door."},
+}
+def RUN(rid, name, dungeon, levels, finder, *, size=5, key=None, keyOptional=False, where="", notes="", src=None):
+    return {"id": rid, "name": name, "dungeon": dungeon, "levels": levels, "finderLevel": finder, "size": size,
+            "key": key, "keyOptional": keyOptional, "where": where, "notes": notes, "sources": src or ["FG_LVL"]}
+RUNS = [
+  RUN("strat-live", "Stratholme: Main Gate (Live)", STRAT, "58-60", 55, where="Eastern Plaguelands"),
+  RUN("strat-ud", "Stratholme: Service Gate (Undead)", STRAT, "58-60", 55, key="city", keyOptional=True, where="Eastern Plaguelands",
+      notes="Without the Key to the City you enter through the Main Gate and walk through to the Undead side.", src=["FG_LVL", "CC_KEYS"]),
+  RUN("scholo", "Scholomance", SCHOLO, "58-60", 57, key="skeleton", where="Western Plaguelands (Caer Darrow)", src=["FG_LVL", "CC_KEYS"]),
+  RUN("dm-east", "Dire Maul East", DM, "54-60", 54, where="Feralas"),
+  RUN("dm-west", "Dire Maul West", DM, "56-60", 54, key="crescent", where="Feralas", src=["FG_LVL", "CC_KEYS"]),
+  RUN("dm-north", "Dire Maul North (tribute)", DM, "56-60", 54, key="crescent", where="Feralas",
+      notes="Tribute run: kill the bosses but leave the guards alive, so King Gordok's tribute chest is worth more.", src=["FG_LVL", "CC_KEYS"]),
+  RUN("lbrs", "Lower Blackrock Spire", LBRS, "55-60", 53, where="Blackrock Mountain"),
+  RUN("ubrs", "Upper Blackrock Spire", UBRS, "59-60", 53, size=10, key="seal", where="Blackrock Mountain",
+      notes="Up to 10 players. One person with the Seal of Ascension opens the door.", src=["FG_LVL", "CC_UBRS", "LEP_UBRS"]),
+  RUN("brd", "Blackrock Depths", BRD, "52-60", 48, where="Blackrock Mountain"),
+  RUN("blackmaw", "Blackmaw Hold", "Blackmaw Hold", "55-60", 55, where="Northern Azshara", notes="Long, non-linear run (Method estimates 50-70 minutes).", src=["FG_LVL", "METHOD_BMH"]),
+  RUN("shaper", "The Shaper's Terrace", "The Shaper's Terrace", "58-60", 60, where="Un'Goro Crater", notes="Group Finder lists it from level 60."),
+  RUN("kroldok", "Krol'dok Stronghold", KROL, "40-45", 40, where="The Riverglades",
+      notes="Far below your level. Blizzard calls it a 5-player dungeon; one source says the client allows 10."),
+  RUN("alcaz", "Alcaz Prison", ALCAZ, "48-53", 48, where="Alcaz Island, Dustwallow Marsh", notes="Below your level."),
+  RUN("maraudon", "Maraudon", "Maraudon", "46-55", 42, where="Desolace"),
+  RUN("st", "Sunken Temple", "Temple of Atal'Hakkar", "50-60", 45, where="Swamp of Sorrows"),
+  RUN("rfk", "Razorfen Kraul", "Razorfen Kraul", "29-38", 24, where="The Barrens"),
+  RUN("bfd", "Blackfathom Deeps", "Blackfathom Deeps", "24-32", 22, where="Ashenvale"),
+]
+_RUN_IDS = {r["id"] for r in RUNS}
+# item -> runs. Boss names decide the wing; "classic" = wing taken from the Classic loot table (unverified for Forever).
+def runs_for(it):
+    g, b = it["source"]["group"], (it["source"].get("boss") or "") + " " + it["source"]["how"]
+    if g == STRAT:
+        if re.search(r"Timmy|Balnazzar|Willey|Jarien|Main Gate|Active Agent|Aurius|Unforgiven", b): return ["strat-live"]
+        if re.search(r"Baron|Ramstein|Service Gate", b): return ["strat-ud"]
+        return ["strat-live", "strat-ud"]
+    if g == DM:
+        if re.search(r"Alzzin|Isalien|East", b): return ["dm-east"]
+        if re.search(r"Tendris|Tortheldrin|West", b): return ["dm-west"]
+        return ["dm-north"]
+    m = {SCHOLO: "scholo", UBRS: "ubrs", LBRS: "lbrs", BRD: "brd", "Blackmaw Hold": "blackmaw", "The Shaper's Terrace": "shaper",
+         KROL: "kroldok", ALCAZ: "alcaz", "Maraudon": "maraudon", "Temple of Atal'Hakkar": "st", "Razorfen Kraul": "rfk", "Blackfathom Deeps": "bfd"}
+    return [m[g]] if g in m else []
+for it in ITEMS:
+    r = runs_for(it)
+    if r: it["runs"] = r
+# questline steps that happen inside a run ("any" = pick one of these runs)
+STEP_RUNS = {
+  "ma4a": ["dm-west"], "ma6": ["scholo"],
+  "t9": ["strat-live"], "t10": ["strat-ud"], "t11": ["strat-live"], "t12": ["strat-live"],
+  "t13": ["dm-west"], "t14": ["dm-west"], "t15": ["dm-west"], "t16": ["brd"], "t19": ["brd", "ubrs"],
+  "t21": ["lbrs", "dm-east", "strat-live", "scholo"], "t24": ["lbrs", "dm-east", "strat-live", "scholo"], "t26": ["ubrs"],
+}
+STEP_ANY = {"t21", "t24"}
+for ql in QUESTLINES.values():
+    for st in ql["steps"]:
+        if st["id"] in STEP_RUNS:
+            st["runs"] = STEP_RUNS[st["id"]]; st["runsAny"] = st["id"] in STEP_ANY
+            assert all(x in _RUN_IDS for x in st["runs"])
+# materials that come from inside a run
+MAT_RUNS = {"strat-holy-water": ["strat-live", "strat-ud"], "t05-warbeads": ["dm-north", "lbrs", "ubrs"]}
+for ql in QUESTLINES.values():
+    for m in ql["materials"]:
+        if m["id"] in MAT_RUNS: m["runs"] = MAT_RUNS[m["id"]]
+RQ_RUNS = {"drakkisath-demise": ["ubrs"], "for-the-horde": ["ubrs"], "active-agent": ["strat-live"], "aurius-reckoning": ["strat-live"],
+           "pariahs-instructions": ["maraudon"], "falrins-vendetta": ["dm-west"], "essence-of-eranikus": ["st"], "willix": ["rfk"]}
+for q in REWARD_QUESTS:
+    if q["id"] in RQ_RUNS: q["runs"] = RQ_RUNS[q["id"]]
+
 DB = {
-  "meta": {"name": "WoW Forever Paladin progression database", "version": "1.3.0", "researched": "2026-12-06",
+  "meta": {"name": "WoW Forever Paladin progression database", "version": "1.4.0", "researched": "2026-12-06",
            "verificationLevels": {"guide": "Stated in a ConquestCapped guide", "verified": "Stated in a guide and cross-checked with a second source", "rec": "Tracker author's recommendation", "unverified": "Listed by a guide without details, or not confirmed for Forever"},
            "caveats": [
              "All item IDs were checked against Wowhead's WoW Forever tooltip data (names match). Item stats in this file are the guides' text; the tracker loads live WoW Forever stats and drop chances from Wowhead.",
@@ -578,7 +663,7 @@ DB = {
            ],
            "sources": SOURCES},
   "profiles": PROFILES, "positions": POSITIONS, "slotOfPosition": SLOT_OF_POSITION,
-  "items": ITEMS, "questlines": QUESTLINES, "gold": GOLD, "rewardQuests": REWARD_QUESTS,
+  "items": ITEMS, "questlines": QUESTLINES, "gold": GOLD, "rewardQuests": REWARD_QUESTS, "runs": RUNS, "keys": KEYS,
 }
 
 # sanity checks

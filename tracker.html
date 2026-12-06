@@ -159,6 +159,23 @@ label.check{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .have[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#06210f}
 .have svg{width:14px;height:14px}
 .have.farming{border-color:var(--farm);border-style:dashed}
+.runs{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+details.run>summary{list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) 220px;gap:14px;align-items:center;padding:14px var(--s4);cursor:pointer}
+details.run>summary::-webkit-details-marker{display:none}
+details.run .rank{font-size:20px;font-weight:700;color:var(--accent);text-align:center}
+details.run .rmain{display:flex;flex-direction:column;gap:2px;min-width:0}
+details.run .rname{font-size:16px;font-weight:600}
+details.run .rval{display:grid;grid-template-columns:1fr 40px;gap:8px;align-items:center}
+details.run .rbody{padding:0 var(--s4) var(--s3) calc(var(--s4) + 50px)}
+details.run.locked{opacity:.75}
+details.run[open]>summary{border-bottom:1px solid var(--line)}
+.rh{font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+ul.tasks{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.keys{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px var(--s4);margin-bottom:12px}
+.keys h2{margin:0}
+.keyq{display:inline-flex;gap:8px;align-items:center}
+.keyq .seg button{padding:4px 10px;font-size:12px}
+h2.sec{font-size:15px;margin:8px 0 10px}
 .delta{font-size:12px;font-weight:600;white-space:nowrap;padding:1px 7px;border-radius:var(--r-chip)}
 .delta.up{color:#8ee6ad;background:#123021} .delta.down{color:#ff9aa3;background:#2d1418} .delta.flat{color:var(--dim)}
 .delta.est::after{content:"*";opacity:.7}
@@ -328,7 +345,7 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
 <script type="application/json" id="research-db">{
  "meta": {
   "name": "WoW Forever Paladin progression database",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "researched": "2026-12-06",
   "verificationLevels": {
    "guide": "Stated in a ConquestCapped guide",
@@ -418,6 +435,30 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "METHOD_TUR": {
     "title": "Method.gg: Tarnished Undermine Reals (vendor location)",
     "url": "https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items"
+   },
+   "FG_LVL": {
+    "title": "WoW Forever Guides: dungeon level ranges (guide range, Group Finder level, door level)",
+    "url": "https://wowforeverguides.com/dungeons/by-level"
+   },
+   "CC_KEYS": {
+    "title": "ConquestCapped: WoW Forever attunements and dungeon keys",
+    "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-attunements/"
+   },
+   "CC_UBRS": {
+    "title": "ConquestCapped: How to get the UBRS key in WoW Forever",
+    "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-ubrs-key/"
+   },
+   "LEP_UBRS": {
+    "title": "Leprestore: WoW Forever UBRS guide (10 players)",
+    "url": "https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-upper-blackrock-spire-guide/"
+   },
+   "METHOD_BMH": {
+    "title": "Method: Blackmaw Hold dungeon guide (Azshara, 55-60)",
+    "url": "https://www.method.gg/wow-forever/dungeons/blackmaw-hold"
+   },
+   "WT_ATTUNE": {
+    "title": "Warcraft Tavern: keys and attunements (braziers, Crescent Key)",
+    "url": "https://warcrafttavern.com/wow-classic/guides/wow-classic-keys-and-attunements"
    }
   }
  },
@@ -755,7 +796,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16722,
-   "link": "https://www.wowhead.com/forever/item=16722"
+   "link": "https://www.wowhead.com/forever/item=16722",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "lightforge-belt",
@@ -788,7 +832,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16723,
-   "link": "https://www.wowhead.com/forever/item=16723"
+   "link": "https://www.wowhead.com/forever/item=16723",
+   "runs": [
+    "strat-live",
+    "strat-ud"
+   ]
   },
   {
    "id": "lightforge-gauntlets",
@@ -821,7 +869,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16724,
-   "link": "https://www.wowhead.com/forever/item=16724"
+   "link": "https://www.wowhead.com/forever/item=16724",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "lightforge-boots",
@@ -854,7 +905,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16725,
-   "link": "https://www.wowhead.com/forever/item=16725"
+   "link": "https://www.wowhead.com/forever/item=16725",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "lightforge-legplates",
@@ -887,7 +941,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16728,
-   "link": "https://www.wowhead.com/forever/item=16728"
+   "link": "https://www.wowhead.com/forever/item=16728",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "lightforge-spaulders",
@@ -920,7 +977,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16729,
-   "link": "https://www.wowhead.com/forever/item=16729"
+   "link": "https://www.wowhead.com/forever/item=16729",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "lightforge-helm",
@@ -953,7 +1013,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16727,
-   "link": "https://www.wowhead.com/forever/item=16727"
+   "link": "https://www.wowhead.com/forever/item=16727",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "lightforge-breastplate",
@@ -986,7 +1049,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 16726,
-   "link": "https://www.wowhead.com/forever/item=16726"
+   "link": "https://www.wowhead.com/forever/item=16726",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "soulforge-bracers",
@@ -1629,7 +1695,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 12103,
-   "link": "https://www.wowhead.com/forever/item=12103"
+   "link": "https://www.wowhead.com/forever/item=12103",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "pendant-of-celerity",
@@ -1755,7 +1824,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 13404,
-   "link": "https://www.wowhead.com/forever/item=13404"
+   "link": "https://www.wowhead.com/forever/item=13404",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "scarlet-executioner-s-guise",
@@ -1817,7 +1889,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 12587,
-   "link": "https://www.wowhead.com/forever/item=12587"
+   "link": "https://www.wowhead.com/forever/item=12587",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "highlander-s-lamellar-spaulders",
@@ -2069,7 +2144,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 13340,
-   "link": "https://www.wowhead.com/forever/item=13340"
+   "link": "https://www.wowhead.com/forever/item=13340",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "timbermaw-tunic",
@@ -2131,7 +2209,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 11726,
-   "link": "https://www.wowhead.com/forever/item=11726"
+   "link": "https://www.wowhead.com/forever/item=11726",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "berserker-bracers",
@@ -2664,7 +2745,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 17713,
-   "link": "https://www.wowhead.com/forever/item=17713"
+   "link": "https://www.wowhead.com/forever/item=17713",
+   "runs": [
+    "maraudon"
+   ]
   },
   {
    "id": "don-mauricio-s-band-of-domination",
@@ -2695,7 +2779,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 22433,
-   "link": "https://www.wowhead.com/forever/item=22433"
+   "link": "https://www.wowhead.com/forever/item=22433",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "ring-of-demonic-guile",
@@ -2726,7 +2813,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 18314,
-   "link": "https://www.wowhead.com/forever/item=18314"
+   "link": "https://www.wowhead.com/forever/item=18314",
+   "runs": [
+    "dm-east"
+   ]
   },
   {
    "id": "don-julio-s-band",
@@ -2790,7 +2880,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 22321,
-   "link": "https://www.wowhead.com/forever/item=22321"
+   "link": "https://www.wowhead.com/forever/item=22321",
+   "runs": [
+    "lbrs"
+   ]
   },
   {
    "id": "smolderweb-s-eye",
@@ -2821,7 +2914,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 13213,
-   "link": "https://www.wowhead.com/forever/item=13213"
+   "link": "https://www.wowhead.com/forever/item=13213",
+   "runs": [
+    "lbrs"
+   ]
   },
   {
    "id": "behemoth-bones",
@@ -2852,7 +2948,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 280065,
-   "link": "https://www.wowhead.com/forever/item=280065"
+   "link": "https://www.wowhead.com/forever/item=280065",
+   "runs": [
+    "blackmaw"
+   ]
   },
   {
    "id": "blackhand-s-breadth",
@@ -2887,6 +2986,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "rewardQuests": [
     "drakkisath-demise",
     "for-the-horde"
+   ],
+   "runs": [
+    "ubrs"
    ]
   },
   {
@@ -2950,7 +3052,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 11815,
-   "link": "https://www.wowhead.com/forever/item=11815"
+   "link": "https://www.wowhead.com/forever/item=11815",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "counterattack-lodestone",
@@ -2981,7 +3086,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 18537,
-   "link": "https://www.wowhead.com/forever/item=18537"
+   "link": "https://www.wowhead.com/forever/item=18537",
+   "runs": [
+    "dm-north"
+   ]
   },
   {
    "id": "seal-of-the-dawn",
@@ -3015,6 +3123,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "link": "https://www.wowhead.com/forever/item=13209",
    "rewardQuests": [
     "active-agent"
+   ],
+   "runs": [
+    "strat-live"
    ]
   },
   {
@@ -3111,7 +3222,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 11832,
-   "link": "https://www.wowhead.com/forever/item=11832"
+   "link": "https://www.wowhead.com/forever/item=11832",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "nightfall",
@@ -3173,7 +3287,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 280018,
-   "link": "https://www.wowhead.com/forever/item=280018"
+   "link": "https://www.wowhead.com/forever/item=280018",
+   "runs": [
+    "shaper"
+   ]
   },
   {
    "id": "blackblade-of-shahram",
@@ -3204,7 +3321,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 12592,
-   "link": "https://www.wowhead.com/forever/item=12592"
+   "link": "https://www.wowhead.com/forever/item=12592",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "the-unstoppable-force",
@@ -3457,7 +3577,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 22401,
-   "link": "https://www.wowhead.com/forever/item=22401"
+   "link": "https://www.wowhead.com/forever/item=22401",
+   "runs": [
+    "dm-east"
+   ]
   },
   {
    "id": "libram-of-invocation",
@@ -3777,7 +3900,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 7,
    "blockValue": null,
    "wowheadId": 18495,
-   "link": "https://www.wowhead.com/forever/item=18495"
+   "link": "https://www.wowhead.com/forever/item=18495",
+   "runs": [
+    "dm-north"
+   ]
   },
   {
    "id": "stalwart-cloak",
@@ -3905,7 +4031,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 17,
    "blockValue": null,
    "wowheadId": 14624,
-   "link": "https://www.wowhead.com/forever/item=14624"
+   "link": "https://www.wowhead.com/forever/item=14624",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "warder-s-wristguards",
@@ -4060,7 +4189,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 9,
    "blockValue": null,
    "wowheadId": 14620,
-   "link": "https://www.wowhead.com/forever/item=14620"
+   "link": "https://www.wowhead.com/forever/item=14620",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "legplates-of-vigilance",
@@ -4091,7 +4223,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 15,
    "blockValue": null,
    "wowheadId": 22328,
-   "link": "https://www.wowhead.com/forever/item=22328"
+   "link": "https://www.wowhead.com/forever/item=22328",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "enriched-thorium-leggings",
@@ -4153,7 +4288,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 13,
    "blockValue": null,
    "wowheadId": 14623,
-   "link": "https://www.wowhead.com/forever/item=14623"
+   "link": "https://www.wowhead.com/forever/item=14623",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "warder-s-sabatons",
@@ -4283,6 +4421,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "link": "https://www.wowhead.com/forever/item=17045",
    "rewardQuests": [
     "aurius-reckoning"
+   ],
+   "runs": [
+    "strat-live"
    ]
   },
   {
@@ -4314,7 +4455,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 7,
    "blockValue": null,
    "wowheadId": 18315,
-   "link": "https://www.wowhead.com/forever/item=18315"
+   "link": "https://www.wowhead.com/forever/item=18315",
+   "runs": [
+    "dm-east"
+   ]
   },
   {
    "id": "band-of-the-steadfast-hero",
@@ -4345,7 +4489,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 7,
    "blockValue": null,
    "wowheadId": 22331,
-   "link": "https://www.wowhead.com/forever/item=22331"
+   "link": "https://www.wowhead.com/forever/item=22331",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "naglering",
@@ -4378,7 +4525,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 5,
    "blockValue": null,
    "wowheadId": 11669,
-   "link": "https://www.wowhead.com/forever/item=11669"
+   "link": "https://www.wowhead.com/forever/item=11669",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "mark-of-the-chosen",
@@ -4412,6 +4562,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "link": "https://www.wowhead.com/forever/item=17774",
    "rewardQuests": [
     "pariahs-instructions"
+   ],
+   "runs": [
+    "maraudon"
    ]
   },
   {
@@ -4479,7 +4632,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 4,
    "blockValue": null,
    "wowheadId": 11810,
-   "link": "https://www.wowhead.com/forever/item=11810"
+   "link": "https://www.wowhead.com/forever/item=11810",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "defender-s-grip-stabilizer",
@@ -4612,6 +4768,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "rewardQuests": [
     "drakkisath-demise",
     "for-the-horde"
+   ],
+   "runs": [
+    "ubrs"
    ]
   },
   {
@@ -4674,7 +4833,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 18048,
-   "link": "https://www.wowhead.com/forever/item=18048"
+   "link": "https://www.wowhead.com/forever/item=18048",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "hand-of-edward-the-odd",
@@ -4738,7 +4900,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 18396,
-   "link": "https://www.wowhead.com/forever/item=18396"
+   "link": "https://www.wowhead.com/forever/item=18396",
+   "runs": [
+    "dm-west"
+   ]
   },
   {
    "id": "blade-of-necromancy",
@@ -4769,7 +4934,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 22332,
-   "link": "https://www.wowhead.com/forever/item=22332"
+   "link": "https://www.wowhead.com/forever/item=22332",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "draconian-aegis-of-the-legion",
@@ -4800,7 +4968,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 22336,
-   "link": "https://www.wowhead.com/forever/item=22336"
+   "link": "https://www.wowhead.com/forever/item=22336",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "draconian-deflector",
@@ -4831,7 +5002,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 10,
    "blockValue": null,
    "wowheadId": 12602,
-   "link": "https://www.wowhead.com/forever/item=12602"
+   "link": "https://www.wowhead.com/forever/item=12602",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "antique-bulwark",
@@ -5055,7 +5229,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 275006,
-   "link": "https://www.wowhead.com/forever/item=275006"
+   "link": "https://www.wowhead.com/forever/item=275006",
+   "runs": [
+    "kroldok"
+   ]
   },
   {
    "id": "krol-dok-warplate-chest",
@@ -5086,7 +5263,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 13,
    "blockValue": null,
    "wowheadId": 275005,
-   "link": "https://www.wowhead.com/forever/item=275005"
+   "link": "https://www.wowhead.com/forever/item=275005",
+   "runs": [
+    "kroldok"
+   ]
   },
   {
    "id": "krol-dok-warplate-pauldrons",
@@ -5210,7 +5390,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 6,
    "blockValue": null,
    "wowheadId": 13177,
-   "link": "https://www.wowhead.com/forever/item=13177"
+   "link": "https://www.wowhead.com/forever/item=13177",
+   "runs": [
+    "lbrs"
+   ]
   },
   {
    "id": "clobrok-s-block-rock",
@@ -5312,6 +5495,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "link": "https://www.wowhead.com/forever/item=267090",
    "rewardQuests": [
     "token-of-vengeance"
+   ],
+   "runs": [
+    "kroldok"
    ]
   },
   {
@@ -5501,7 +5687,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": 8,
    "blockValue": null,
    "wowheadId": 287023,
-   "link": "https://www.wowhead.com/forever/item=287023"
+   "link": "https://www.wowhead.com/forever/item=287023",
+   "runs": [
+    "alcaz"
+   ]
   },
   {
    "id": "razor-gauntlets",
@@ -5563,7 +5752,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 276742,
-   "link": "https://www.wowhead.com/forever/item=276742"
+   "link": "https://www.wowhead.com/forever/item=276742",
+   "runs": [
+    "alcaz"
+   ]
   },
   {
    "id": "twilight-lord-girdle",
@@ -5594,7 +5786,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": 6,
    "wowheadId": 273846,
-   "link": "https://www.wowhead.com/forever/item=273846"
+   "link": "https://www.wowhead.com/forever/item=273846",
+   "runs": [
+    "bfd"
+   ]
   },
   {
    "id": "master-cannoneer-boots",
@@ -5625,7 +5820,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 13381,
-   "link": "https://www.wowhead.com/forever/item=13381"
+   "link": "https://www.wowhead.com/forever/item=13381",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "boar-signet",
@@ -5659,6 +5857,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "link": "https://www.wowhead.com/forever/item=274078",
    "rewardQuests": [
     "willix"
+   ],
+   "runs": [
+    "rfk"
    ]
   },
   {
@@ -5724,7 +5925,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": 11,
    "wowheadId": 275000,
-   "link": "https://www.wowhead.com/forever/item=275000"
+   "link": "https://www.wowhead.com/forever/item=275000",
+   "runs": [
+    "kroldok"
+   ]
   },
   {
    "id": "flame-seared-signet",
@@ -5820,6 +6024,9 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "link": "https://www.wowhead.com/forever/item=10455",
    "rewardQuests": [
     "essence-of-eranikus"
+   ],
+   "runs": [
+    "st"
    ]
   },
   {
@@ -5882,7 +6089,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 13361,
-   "link": "https://www.wowhead.com/forever/item=13361"
+   "link": "https://www.wowhead.com/forever/item=13361",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "flurry-axe",
@@ -5944,7 +6154,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": null,
    "wowheadId": 13375,
-   "link": "https://www.wowhead.com/forever/item=13375"
+   "link": "https://www.wowhead.com/forever/item=13375",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "petrified-bark-shield",
@@ -5975,7 +6188,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": 24,
    "wowheadId": 18352,
-   "link": "https://www.wowhead.com/forever/item=18352"
+   "link": "https://www.wowhead.com/forever/item=18352",
+   "runs": [
+    "dm-west"
+   ]
   },
   {
    "id": "barrier-shield",
@@ -6006,7 +6222,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": 23,
    "wowheadId": 18499,
-   "link": "https://www.wowhead.com/forever/item=18499"
+   "link": "https://www.wowhead.com/forever/item=18499",
+   "runs": [
+    "dm-north"
+   ]
   },
   {
    "id": "intricately-runed-shield",
@@ -6037,7 +6256,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": 23,
    "wowheadId": 18696,
-   "link": "https://www.wowhead.com/forever/item=18696"
+   "link": "https://www.wowhead.com/forever/item=18696",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "bloodfur-bulwark",
@@ -6068,7 +6290,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "defense": null,
    "blockValue": 15,
    "wowheadId": 280063,
-   "link": "https://www.wowhead.com/forever/item=280063"
+   "link": "https://www.wowhead.com/forever/item=280063",
+   "runs": [
+    "blackmaw"
+   ]
   },
   {
    "id": "avalanchion-s-stony-hide",
@@ -6581,7 +6806,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "name": "Stratholme Holy Water",
      "need": 5,
      "source": "Supply crates in both sides of Stratholme; binds on pickup (cannot be bought)",
-     "wowheadId": 13180
+     "wowheadId": 13180,
+     "runs": [
+      "strat-live",
+      "strat-ud"
+     ]
     },
     {
      "id": "manna-biscuit",
@@ -6761,7 +6990,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": true,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "ma4c",
@@ -6809,7 +7042,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": true,
      "materials": [],
      "note": "Classic seal order: 1 Wisdom, 2 Justice, 3 Righteousness, 4 Light. The guide warns Forever reworked seals, so the order may differ (UNVERIFIED). Train top-rank seals. Cleanse ready for wave 3 disease. One attempt per scryer; on failure abandon and retake for a new satchel.",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "scholo"
+     ],
+     "runsAny": false
     }
    ]
   },
@@ -6848,7 +7085,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "name": "Stratholme Holy Water",
      "need": 5,
      "source": "Supply crates in both sides of Stratholme; binds on pickup (cannot be bought)",
-     "wowheadId": 13180
+     "wowheadId": 13180,
+     "runs": [
+      "strat-live",
+      "strat-ud"
+     ]
     },
     {
      "id": "manna-biscuit",
@@ -7166,7 +7407,12 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "id": "t05-warbeads",
      "name": "Ogre Warbeads",
      "need": 25,
-     "source": "Ogres in Dire Maul and Blackrock Spire"
+     "source": "Ogres in Dire Maul and Blackrock Spire",
+     "runs": [
+      "dm-north",
+      "lbrs",
+      "ubrs"
+     ]
     },
     {
      "id": "t05-darkrune",
@@ -7350,7 +7596,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": false,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
     },
     {
      "id": "t10",
@@ -7365,7 +7615,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": true,
      "materials": [],
      "note": "Also a Lightforge Legplates and Skullforge Reaver kill.",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-ud"
+     ],
+     "runsAny": false
     },
     {
      "id": "t11",
@@ -7380,7 +7634,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": false,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
     },
     {
      "id": "t12",
@@ -7400,7 +7658,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
       "t05-hide"
      ],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
     },
     {
      "id": "t13",
@@ -7415,7 +7677,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": false,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "t14",
@@ -7432,7 +7698,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
       "t05-warbeads"
      ],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "t15",
@@ -7450,7 +7720,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
       "t05-lbs"
      ],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "t16",
@@ -7465,7 +7739,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": true,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
     },
     {
      "id": "t17",
@@ -7512,7 +7790,12 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
       "t05-brazier"
      ],
      "note": "Hallowed Brazier ~127g at Argent Dawn Honored.",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "brd",
+      "ubrs"
+     ],
+     "runsAny": false
     },
     {
      "id": "t20",
@@ -7542,7 +7825,14 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": true,
      "materials": [],
      "note": "Pick the summon that drops gear you want: Isalien (Libram of Hope), Jarien & Sothos (Legplates of Vigilance), Kormok (Band of the Steadfast Hero, Blade of Necromancy).",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "lbrs",
+      "dm-east",
+      "strat-live",
+      "scholo"
+     ],
+     "runsAny": true
     },
     {
      "id": "t22",
@@ -7589,7 +7879,14 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": true,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "lbrs",
+      "dm-east",
+      "strat-live",
+      "scholo"
+     ],
+     "runsAny": true
     },
     {
      "id": "t25",
@@ -7622,7 +7919,11 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "group": true,
      "materials": [],
      "note": "Drops Draconian Aegis of the Legion (Prot BiS shield).",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "ubrs"
+     ],
+     "runsAny": false
     },
     {
      "id": "t27",
@@ -7756,7 +8057,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=5102"
+   "link": "https://www.wowhead.com/forever/quest=5102",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "for-the-horde",
@@ -7777,7 +8081,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CC_RET"
    ],
    "idVerification": "unknown",
-   "link": "https://www.wowhead.com/forever/search?q=For+The+Horde!"
+   "link": "https://www.wowhead.com/forever/search?q=For+The+Horde!",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "active-agent",
@@ -7798,7 +8105,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=5213"
+   "link": "https://www.wowhead.com/forever/quest=5213",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "aurius-reckoning",
@@ -7818,7 +8128,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=5125"
+   "link": "https://www.wowhead.com/forever/quest=5125",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "pariahs-instructions",
@@ -7836,7 +8149,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=7067"
+   "link": "https://www.wowhead.com/forever/quest=7067",
+   "runs": [
+    "maraudon"
+   ]
   },
   {
    "id": "falrins-vendetta",
@@ -7856,7 +8172,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=8949"
+   "link": "https://www.wowhead.com/forever/quest=8949",
+   "runs": [
+    "dm-west"
+   ]
   },
   {
    "id": "essence-of-eranikus",
@@ -7878,7 +8197,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=3373"
+   "link": "https://www.wowhead.com/forever/quest=3373",
+   "runs": [
+    "st"
+   ]
   },
   {
    "id": "willix",
@@ -7901,7 +8223,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=1144"
+   "link": "https://www.wowhead.com/forever/quest=1144",
+   "runs": [
+    "rfk"
+   ]
   },
   {
    "id": "work-well-done",
@@ -8090,7 +8415,293 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "idVerification": "unknown",
    "link": "https://www.wowhead.com/forever/search?q=The+Eye+of+Command"
   }
- ]
+ ],
+ "runs": [
+  {
+   "id": "strat-live",
+   "name": "Stratholme: Main Gate (Live)",
+   "dungeon": "Stratholme",
+   "levels": "58-60",
+   "finderLevel": 55,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Eastern Plaguelands",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "strat-ud",
+   "name": "Stratholme: Service Gate (Undead)",
+   "dungeon": "Stratholme",
+   "levels": "58-60",
+   "finderLevel": 55,
+   "size": 5,
+   "key": "city",
+   "keyOptional": true,
+   "where": "Eastern Plaguelands",
+   "notes": "Without the Key to the City you enter through the Main Gate and walk through to the Undead side.",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "scholo",
+   "name": "Scholomance",
+   "dungeon": "Scholomance",
+   "levels": "58-60",
+   "finderLevel": 57,
+   "size": 5,
+   "key": "skeleton",
+   "keyOptional": false,
+   "where": "Western Plaguelands (Caer Darrow)",
+   "notes": "",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "dm-east",
+   "name": "Dire Maul East",
+   "dungeon": "Dire Maul",
+   "levels": "54-60",
+   "finderLevel": 54,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Feralas",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "dm-west",
+   "name": "Dire Maul West",
+   "dungeon": "Dire Maul",
+   "levels": "56-60",
+   "finderLevel": 54,
+   "size": 5,
+   "key": "crescent",
+   "keyOptional": false,
+   "where": "Feralas",
+   "notes": "",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "dm-north",
+   "name": "Dire Maul North (tribute)",
+   "dungeon": "Dire Maul",
+   "levels": "56-60",
+   "finderLevel": 54,
+   "size": 5,
+   "key": "crescent",
+   "keyOptional": false,
+   "where": "Feralas",
+   "notes": "Tribute run: kill the bosses but leave the guards alive, so King Gordok's tribute chest is worth more.",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "lbrs",
+   "name": "Lower Blackrock Spire",
+   "dungeon": "Lower Blackrock Spire",
+   "levels": "55-60",
+   "finderLevel": 53,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Blackrock Mountain",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "ubrs",
+   "name": "Upper Blackrock Spire",
+   "dungeon": "Upper Blackrock Spire",
+   "levels": "59-60",
+   "finderLevel": 53,
+   "size": 10,
+   "key": "seal",
+   "keyOptional": false,
+   "where": "Blackrock Mountain",
+   "notes": "Up to 10 players. One person with the Seal of Ascension opens the door.",
+   "sources": [
+    "FG_LVL",
+    "CC_UBRS",
+    "LEP_UBRS"
+   ]
+  },
+  {
+   "id": "brd",
+   "name": "Blackrock Depths",
+   "dungeon": "Blackrock Depths",
+   "levels": "52-60",
+   "finderLevel": 48,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Blackrock Mountain",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "blackmaw",
+   "name": "Blackmaw Hold",
+   "dungeon": "Blackmaw Hold",
+   "levels": "55-60",
+   "finderLevel": 55,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Northern Azshara",
+   "notes": "Long, non-linear run (Method estimates 50-70 minutes).",
+   "sources": [
+    "FG_LVL",
+    "METHOD_BMH"
+   ]
+  },
+  {
+   "id": "shaper",
+   "name": "The Shaper's Terrace",
+   "dungeon": "The Shaper's Terrace",
+   "levels": "58-60",
+   "finderLevel": 60,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Un'Goro Crater",
+   "notes": "Group Finder lists it from level 60.",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "kroldok",
+   "name": "Krol'dok Stronghold",
+   "dungeon": "Krol'dok Stronghold",
+   "levels": "40-45",
+   "finderLevel": 40,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "The Riverglades",
+   "notes": "Far below your level. Blizzard calls it a 5-player dungeon; one source says the client allows 10.",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "alcaz",
+   "name": "Alcaz Prison",
+   "dungeon": "Alcaz Prison",
+   "levels": "48-53",
+   "finderLevel": 48,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Alcaz Island, Dustwallow Marsh",
+   "notes": "Below your level.",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "maraudon",
+   "name": "Maraudon",
+   "dungeon": "Maraudon",
+   "levels": "46-55",
+   "finderLevel": 42,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Desolace",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "st",
+   "name": "Sunken Temple",
+   "dungeon": "Temple of Atal'Hakkar",
+   "levels": "50-60",
+   "finderLevel": 45,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Swamp of Sorrows",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "rfk",
+   "name": "Razorfen Kraul",
+   "dungeon": "Razorfen Kraul",
+   "levels": "29-38",
+   "finderLevel": 24,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "The Barrens",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "bfd",
+   "name": "Blackfathom Deeps",
+   "dungeon": "Blackfathom Deeps",
+   "levels": "24-32",
+   "finderLevel": 22,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Ashenvale",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  }
+ ],
+ "keys": {
+  "crescent": {
+   "name": "Crescent Key",
+   "wowheadId": 18249,
+   "how": "Drops from Pusillin, the imp you chase through Dire Maul East. One holder (or a Rogue) opens the door."
+  },
+  "skeleton": {
+   "name": "Skeleton Key",
+   "wowheadId": 13704,
+   "how": "The Key to Scholomance quest chain (Chillwind Camp, Western Plaguelands, for Alliance)."
+  },
+  "city": {
+   "name": "Key to the City",
+   "wowheadId": 12382,
+   "how": "Drops from Magistrate Barthilas in Stratholme. Opens the Service Gate; without it you go in the Main Gate and walk through."
+  },
+  "seal": {
+   "name": "Seal of Ascension",
+   "wowheadId": 12344,
+   "how": "Three gemstones from Lower Blackrock Spire bosses, then the Emberstrife quest. One holder per group opens the door."
+  }
+ }
 }</script>
 
 <script>
@@ -8222,6 +8833,59 @@ function farmingGroups(){
   return Object.values(groups).sort((a,b)=>b.score-a.score);
 }
 
+
+
+/* ================= dungeon run planner ================= */
+const CHAIN_W = { tier05: 6, mount_alliance: 3, mount_horde: 3 };   // Ret T0.5 path > mount (Ret > AoE > Prot > Mount)
+function charLevel(){ return (P.game&&P.game.character&&P.game.character.level)||null; }
+function hasKey(k){ const set=(P.settings.keys||{})[k]; if(set!==undefined) return set; const kd=(DB.keys||{})[k]; const o=kd&&P.game&&P.game.inv&&P.game.inv.own[kd.wowheadId]; return o?true:undefined; }
+function realsOn(r){ const [lo,hi]=r.levels.split("-").map(Number); return lo>=50&&hi>=60; }
+// how much an item is worth to you right now (1 = as listed, more = big upgrade, less = not better than what you wear)
+function upgradeFactor(it){
+  if (Object.values(it.profiles||{}).includes("prereq")) return {f:1, note:"Needed for Tier 0.5"};
+  let best=null; profilesOf(it).forEach(pk=>{ const b=compareBest(pk,it); if(b&&b.c&&!b.c.empty&&(!best||b.c.score>best.score)) best={pk, score:b.c.score}; });
+  if (!best) return {f:1, note:""};
+  if (best.score<=0.05) return {f:0.3, note:"Not better than what you wear", best};
+  return {f:1+Math.min(1,best.score/30), note:"", best};
+}
+function dropOdds(it){
+  if ((it.rewardQuests||[]).length || it.source.type==="quest") return {p:1, label:"Quest reward", known:true};
+  const d=dropChance(it); if (d&&d.pct>0) return {p:Math.min(1,d.pct/100), label:`${d.pct}% drop`, known:true};
+  return {p:0.1, label:"Drop chance unknown", known:false};
+}
+function runPlan(){
+  const lvl=charLevel(), out=[];
+  const pixLeft=DB.items.some(it=>it.cost&&/Reals/.test(it.cost)&&factionOk(it)&&outstanding(it));
+  const chains=Object.entries(DB.questlines).filter(([,q])=>factionOk(q));
+  (DB.runs||[]).forEach(r=>{
+    const items=DB.items.filter(it=>(it.runs||[]).includes(r.id)&&factionOk(it)&&outstanding(it)&&!(P.items[it.id]||{}).unobtainable&&it.slot!=="Enhancement")
+      .map(it=>{ const u=upgradeFactor(it), d=dropOdds(it); return {it, u, d, v:itemScore(it)*u.f*d.p}; }).sort((a,b)=>b.v-a.v);
+    const tasks=[];
+    chains.forEach(([qk,q])=>{ const st=(P.quests[qk]&&P.quests[qk].steps)||{}, mt=(P.quests[qk]&&P.quests[qk].mats)||{};
+      const open=q.steps.filter(x=>!st[x.id]).slice(0,4);
+      open.forEach((x,i)=>{ if(!(x.runs||[]).includes(r.id)) return;
+        tasks.push({kind:"step", qk, step:x, next:i===0, v:(CHAIN_W[qk]||2)*(i===0?1:0.5), label:x.title, sub:`${qk==="tier05"?"Tier 0.5":"Charger"} step${i===0?", up next":""}${x.runsAny?`. Any one of: ${x.runs.map(id=>DB.runs.find(z=>z.id===id).name).join(", ")}`:""}`}); });
+      const soon=q.steps.filter(x=>!st[x.id]).slice(0,6);
+      q.materials.forEach(m=>{ if(!(m.runs||[]).includes(r.id)) return; const have=mt[m.id]||0; if(have>=m.need) return;
+        if(qk==="tier05"&&!soon.some(x=>(x.materials||[]).includes(m.id))) return;
+        tasks.push({kind:"mat", qk, v:(CHAIN_W[qk]||2)*0.4, label:`${m.name}: ${have} of ${m.need}`, sub:m.source}); });
+    });
+    // keys you can pick up here for other runs
+    const keyNeedHere={ "dm-east":"crescent", "lbrs":"seal" }[r.id];
+    if (keyNeedHere && hasKey(keyNeedHere)!==true) tasks.push({kind:"key", v:2, label:`Get the ${DB.keys[keyNeedHere].name}`, sub:DB.keys[keyNeedHere].how});
+    if (pixLeft && realsOn(r)) tasks.push({kind:"reals", v:0.5, label:"Tarnished Undermine Reals", sub:"Each boss drops one, once a day. Spend them at Pix Xizzix."});
+    const effort=r.size>5?0.75:1;
+    const value=(items.reduce((a,x)=>a+x.v,0)+tasks.reduce((a,t)=>a+t.v,0))*effort;
+    const blockers=[], warns=[];
+    if (lvl && r.finderLevel>lvl) blockers.push(`Group Finder from level ${r.finderLevel}`);
+    if (r.key){ const hk=hasKey(r.key); if(hk===false && !r.keyOptional) blockers.push(`Needs the ${DB.keys[r.key].name}`); else if(hk===undefined) warns.push(r.key); }
+    const hi=+r.levels.split("-")[1];
+    const profs={}; items.forEach(x=>profilesOf(x.it).forEach(pk=>{ profs[pk]=(profs[pk]||0)+1; }));
+    out.push({r, items, tasks, value, blockers, keyUnknown:warns, below: lvl && hi<=lvl-5, profs});
+  });
+  return out.filter(x=>x.items.length||x.tasks.some(t=>t.kind!=="reals")).sort((a,b)=>(a.blockers.length>0)-(b.blockers.length>0)||b.value-a.value);
+}
+function runsToGet(d){ if(!d.known||d.p>=1) return ""; const n=Math.ceil(Math.log(0.5)/Math.log(1-d.p)); return n>1?`about ${n} runs for a 50% chance`:""; }
 
 /* ================= stats engine ================= */
 const STAT_LABEL={str:"Str",agi:"Agi",sta:"Sta",int:"Int",spi:"Spi",armor:"Armor",defense:"Def",dodge:"% dodge",parry:"% parry",block:"% block",bv:"block value",hit:"% hit",spellHit:"% spell hit",crit:"% crit",spellCrit:"% spell crit",ap:"AP",spellDmg:"spell dmg",holyDmg:"holy dmg",healing:"healing",expertise:"% expertise",mp5:"mp5",weaponDps:"weapon DPS",baseBlock:"shield block",allRes:"all resist"};
@@ -8391,6 +9055,7 @@ function importGame(text, profiles, wearAs){
   Object.values(sets).forEach(s=>gameGear(s.items).forEach(x=>{ if(!own[x.id]) add(x.id,0,"worn"); }));
   (d.bags||[]).forEach(([id,n])=>add(id,n,"bags"));
   const bankSeen=!!(d.bank&&d.bank.items); if(bankSeen) d.bank.items.forEach(([id,n])=>add(id,n,"bank"));
+  Object.entries(DB.keys||{}).forEach(([k,kd])=>{ if(own[kd.wowheadId]){ P.settings.keys=P.settings.keys||{}; P.settings.keys[k]=true; } });
   P.game.inv={ own, bankAt: bankSeen&&d.bank.scannedAt ? new Date(d.bank.scannedAt*1000).toISOString() : null, at:new Date().toISOString() };
   if(!bankSeen) lines.push("Bank: not included yet. Open your bank once in game, then run /pte again.");
 
@@ -8816,7 +9481,7 @@ function lfGroupRow(lf){
 }
 function viewDash(){
   const r=profileProgress("ret"), a=profileProgress("aoe"), p=profileProgress("prot"), mk=mountKey(), m=questProgress(mk), t=questProgress("tier05");
-  const top=prioritised(3), fg=farmingGroups(), g0=fg[0];
+  const top=prioritised(3), rp=runPlan().filter(x=>!x.blockers.length), g0=rp[0];
   const nextStep=(qk)=>{ const q=DB.questlines[qk]; const st=(P.quests[qk]&&P.quests[qk].steps)||{}; const i=q.steps.findIndex(s=>!st[s.id]); return i<0?null:{s:q.steps[i], n:i+1, total:q.steps.length}; };
   const ms=nextStep(mk), ts=nextStep("tier05");
   const stepHtml=(qk, label, x)=> x ? `<div class="step-line"><input type="checkbox" id="ns-${qk}" data-act="qstep" data-q="${qk}" data-id="${x.s.id}"><label for="ns-${qk}"><span class="xs muted">${label}, step ${x.n} of ${x.total}</span><br><b>${esc(x.s.title)}</b><br><span class="small muted">${esc(x.s.where)}</span></label></div>` : `<p class="small muted">${label}: all steps done.</p>`;
@@ -8830,8 +9495,8 @@ function viewDash(){
     <section class="lead" aria-labelledby="h-get"><h2 id="h-get">Get next</h2>
       <div class="list">${top.map(x=>x.group?lfGroupRow(x.group):itemRow(x.it)).join("")||'<p class="empty">Everything on your list is done.</p>'}</div></section>
     <section aria-labelledby="h-run"><h2 id="h-run">Run next</h2>
-      ${g0?`<div><div class="big">${esc(g0.name)}</div><p class="small muted" style="margin-top:4px">${g0.items.length} upgrades for ${[...g0.profiles].map(x=>PNAME[x]).join(", ")}</p></div>
-      <p class="small">${g0.items.slice(0,4).map(i=>iname(i)).join(", ")}${g0.items.length>4?` and ${g0.items.length-4} more`:""}</p>
+      ${g0?`<div><div class="big">${esc(g0.r.name)}</div><p class="small muted" style="margin-top:4px">${Object.entries(g0.profs).map(([pk,n])=>`${n} for ${PNAME[pk]}`).join(", ")||"Questline steps"}${g0.tasks.some(t=>t.kind==="step"&&t.next)?", questline step up next":""}</p></div>
+      <p class="small">${g0.items.slice(0,4).map(y=>iname(y.it)).join(", ")}${g0.items.length>4?` and ${g0.items.length-4} more`:""}</p>
       <div><a class="btn" href="${hrefFor("farm")}">See the farming plan</a></div>`:'<p class="empty">Nothing left to farm.</p>'}</section>
     <section aria-labelledby="h-steps"><h2 id="h-steps">Quest steps</h2>${stepHtml(mk, "Charger", ms)}${stepHtml("tier05", "Tier 0.5", ts)}</section>
   </div>
@@ -8973,13 +9638,32 @@ function openAddItems(tab){
 }
 
 function viewFarm(){
-  const type=UI.filters.farmType||"", all=farmingGroups().filter(g=>!type||g.type===type);
-  const types=[["","All"],["dungeon","Dungeons"],["questline","Tier 0.5"],["quest","Quests"],["currency","Reals"],["crafted","Crafting"],["world","World and AH"],["pvp","PvP"],["rep","Reputation"]];
-  return `<div class="spread"><div class="seg" role="group" aria-label="Source type">${types.map(([k,l])=>`<button type="button" data-farmtype="${k}" aria-pressed="${type===k}">${l}</button>`).join("")}</div>
-    <p class="small muted" style="max-width:70ch">Ranked by value: each missing item's priority times how many of your setups it helps, Retribution counting most. Updates as you tick items off.</p></div>
-    <div class="cols">${all.map((g,i)=>{ const bosses={}; g.items.forEach(it=>{ const b=it.source.boss||"Anywhere in the instance"; (bosses[b]=bosses[b]||[]).push(it); });
-      return `<section class="panel flush" aria-labelledby="fg${i}" ${i<3?'style="border-color:#7a3d5c"':""}><header><div><h2 id="fg${i}">${esc(g.name)}</h2><p>${g.items.length} missing for ${[...g.profiles].map(p=>PNAME[p]).join(", ")}</p></div><span class="row">${i<3?'<span class="chip accent">Best value</span>':""}<span class="muted small" title="Value score">value ${g.score.toFixed(0)}</span></span></header>
-      <div style="padding:0 var(--s3) var(--s2)">${Object.entries(bosses).map(([b,its])=>`<h3 class="small muted" style="margin:10px var(--s2) 2px;font-weight:500">${esc(b)}</h3><div class="list">${its.sort((x,y)=>itemScore(y)-itemScore(x)).map(it=>itemRow(it,{noSource:true})).join("")}</div>`).join("")}</div></section>`; }).join("")||'<p class="empty">Nothing left to farm here.</p>'}</div>`;
+  const plan=runPlan(), ready=plan.filter(x=>!x.blockers.length), later=plan.filter(x=>x.blockers.length), top=ready.length?ready[0].value:1, lvl=charLevel();
+  const sizeChip=r=>`<span class="chip">${r.size>5?`${r.size}-player raid group`:"5 players"}</span>`;
+  const keyChip=x=>x.r.key&&hasKey(x.r.key)!==false?`<span class="chip${hasKey(x.r.key)?" ok":" warn"}">${hasKey(x.r.key)?"You have the ":"Needs the "}${esc(DB.keys[x.r.key].name)}${x.r.keyOptional&&!hasKey(x.r.key)?" (or walk in through the Main Gate)":""}</span>`:"";
+  const keyRow=`<section class="panel keys" aria-labelledby="h-keys"><h2 id="h-keys" class="small">Your dungeon keys</h2>${Object.entries(DB.keys||{}).map(([k,kd])=>{ const h=hasKey(k);
+     return `<div class="keyq"><span title="${esc(kd.how)}">${esc(kd.name)}</span><span class="seg" role="group" aria-label="${esc(kd.name)}"><button type="button" data-act="haskey" data-k="${k}" data-v="1" aria-pressed="${h===true}">Have it</button><button type="button" data-act="haskey" data-k="${k}" data-v="0" aria-pressed="${h===false}">Not yet</button></span></div>`; }).join("")}<p class="xs muted" style="margin:0">Found automatically when it's in your bags at your next /pte import.</p></section>`;
+  const summary=x=>{ const bits=Object.entries(x.profs).sort((a,b)=>(PROF_W[b[0]]||0)-(PROF_W[a[0]]||0)).map(([pk,n])=>`${n} for ${PNAME[pk]}`);
+    x.tasks.forEach(t=>{ if(t.kind==="step") bits.push(t.next?`${t.qk==="tier05"?"Tier 0.5":"Charger"} step up next`:`${t.qk==="tier05"?"Tier 0.5":"Charger"} step`); if(t.kind==="mat") bits.push(t.label); if(t.kind==="key") bits.push(t.label); });
+    return bits.join(", "); };
+  const card=(x,i,open)=>{ const r=x.r; const bosses={};
+    x.items.forEach(y=>{ const b=y.it.source.type==="quest"||(y.it.rewardQuests||[]).length?"Quest rewards":(y.it.source.boss||"Anywhere in the run"); (bosses[b]=bosses[b]||[]).push(y); });
+    return `<details class="run panel flush${x.blockers.length?" locked":""}" data-key="run-${r.id}" ${open?"open":""}>
+      <summary><span class="rank">${x.blockers.length?"":i+1}</span>
+        <span class="rmain"><span class="rname">${esc(r.name)}</span><span class="small muted">${esc(summary(x))||"Nothing missing here"}</span></span>
+        <span class="rval" title="Value of one run: missing items weighted by priority, how much they beat what you wear, and drop chance, plus questline steps here">${bar(Math.round(100*x.value/top), x.blockers.length?"var(--dim)":"var(--accent)")}<span class="xs muted">${x.value.toFixed(1)}</span></span></summary>
+      <div class="rbody">
+        <div class="row small" style="gap:6px;margin-bottom:8px"><span class="chip">Levels ${esc(r.levels)}</span>${sizeChip(r)}${x.below?'<span class="chip ok">Well below your level</span>':""}${x.blockers.map(b=>`<span class="chip bad">${esc(b)}</span>`).join("")}${keyChip(x)}<span class="muted">${esc(r.where)}</span></div>
+        ${r.notes?`<p class="small muted" style="margin:0 0 8px">${esc(r.notes)}</p>`:""}
+        ${x.tasks.length?`<h3 class="rh">Also here</h3><ul class="tasks">${x.tasks.map(t=>`<li><b>${esc(t.label)}</b>${t.kind==="step"?' <a class="xs" href="'+hrefFor("quest",t.qk==="tier05"?"tier05":"mount")+'">questline</a>':""}<div class="xs muted">${esc(t.sub||"")}</div></li>`).join("")}</ul>`:""}
+        ${Object.entries(bosses).map(([b,ys])=>`<h3 class="rh">${esc(b)}</h3><div class="list">${ys.map(y=>itemRow(y.it,{noSource:true, extra:`${!y.d.known?'<span class="xs dim">drop % unknown</span>':""}${runsToGet(y.d)?`<span class="xs muted">${runsToGet(y.d)}</span>`:""}${y.u.f<1?`<span class="xs dim" title="${esc(y.u.note)}">not an upgrade</span>`:""}`})).join("")}</div>`).join("")}
+      </div></details>`; };
+  const outside=farmingGroups().map(g=>({...g, items:g.items.filter(it=>!(it.runs||[]).length)})).filter(g=>g.items.length);
+  return `<p class="small muted" style="max-width:80ch;margin:0 0 12px">Ranked by what one run is worth to you right now: each missing item's priority (Retribution first, then AoE, then Prot), how much it beats what you wear, and its drop chance, plus questline steps, mount materials and keys you can get there. 10-player runs count a quarter less because they're harder to put together.${lvl?` Level ${lvl} from your last WoW import.`:" Import from WoW to filter by your level and keys."}</p>
+    ${keyRow}<div class="runs">${ready.map((x,i)=>card(x,i,i<3)).join("")||'<p class="empty">Nothing left to farm in dungeons.</p>'}</div>
+    ${later.length?`<h2 class="sec">Not yet</h2><div class="runs">${later.map((x,i)=>card(x,i,false)).join("")}</div>`:""}
+    ${outside.length?`<h2 class="sec">Outside dungeons</h2><p class="small muted" style="margin:-4px 0 10px">Quests, crafting, the Auction House, reputation and PvP, ranked the same way.</p>
+    <div class="cols">${outside.map((g,i)=>`<section class="panel flush"><header><div><h2>${esc(g.name)}</h2><p>${g.items.length} missing</p></div></header><div style="padding:0 var(--s3) var(--s2)"><div class="list">${g.items.sort((x,y)=>itemScore(y)-itemScore(x)).map(it=>itemRow(it,{noSource:true})).join("")}</div></div></section>`).join("")}</div>`:""}`;
 }
 
 function viewQuest(){
@@ -9140,6 +9824,7 @@ document.addEventListener("click", async e => {
   if (a==="item"){ e.preventDefault(); closeMenu(); closeDialog(); openItem(id); return; }
   if (a==="closedrawer"){ closeDrawer(); return; }
   if (a==="have"){ setStatus(id,"acquired"); return; }
+  if (a==="haskey"){ P.settings.keys=P.settings.keys||{}; P.settings.keys[t.dataset.k]=t.dataset.v==="1"; save(); render(); toast(t.dataset.v==="1"?`Got it: you have the ${DB.keys[t.dataset.k].name}`:`Noted: no ${DB.keys[t.dataset.k].name} yet`); return; }
   if (a==="st"){ e.preventDefault(); closeMenu(); setStatus(id, t.dataset.st); return; }
   if (a==="menu"){ e.stopPropagation(); if(menuFor===t){ closeMenu(); } else openMenu(t, id); return; }
   if (a==="ext"){ window.open(t.dataset.href, "_blank", "noopener"); closeMenu(); return; }

@@ -159,6 +159,23 @@ label.check{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .have[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#06210f}
 .have svg{width:14px;height:14px}
 .have.farming{border-color:var(--farm);border-style:dashed}
+.runs{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+details.run>summary{list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) 220px;gap:14px;align-items:center;padding:14px var(--s4);cursor:pointer}
+details.run>summary::-webkit-details-marker{display:none}
+details.run .rank{font-size:20px;font-weight:700;color:var(--accent);text-align:center}
+details.run .rmain{display:flex;flex-direction:column;gap:2px;min-width:0}
+details.run .rname{font-size:16px;font-weight:600}
+details.run .rval{display:grid;grid-template-columns:1fr 40px;gap:8px;align-items:center}
+details.run .rbody{padding:0 var(--s4) var(--s3) calc(var(--s4) + 50px)}
+details.run.locked{opacity:.75}
+details.run[open]>summary{border-bottom:1px solid var(--line)}
+.rh{font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+ul.tasks{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.keys{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px var(--s4);margin-bottom:12px}
+.keys h2{margin:0}
+.keyq{display:inline-flex;gap:8px;align-items:center}
+.keyq .seg button{padding:4px 10px;font-size:12px}
+h2.sec{font-size:15px;margin:8px 0 10px}
 .delta{font-size:12px;font-weight:600;white-space:nowrap;padding:1px 7px;border-radius:var(--r-chip)}
 .delta.up{color:#8ee6ad;background:#123021} .delta.down{color:#ff9aa3;background:#2d1418} .delta.flat{color:var(--dim)}
 .delta.est::after{content:"*";opacity:.7}
@@ -457,6 +474,59 @@ function farmingGroups(){
 }
 
 
+
+/* ================= dungeon run planner ================= */
+const CHAIN_W = { tier05: 6, mount_alliance: 3, mount_horde: 3 };   // Ret T0.5 path > mount (Ret > AoE > Prot > Mount)
+function charLevel(){ return (P.game&&P.game.character&&P.game.character.level)||null; }
+function hasKey(k){ const set=(P.settings.keys||{})[k]; if(set!==undefined) return set; const kd=(DB.keys||{})[k]; const o=kd&&P.game&&P.game.inv&&P.game.inv.own[kd.wowheadId]; return o?true:undefined; }
+function realsOn(r){ const [lo,hi]=r.levels.split("-").map(Number); return lo>=50&&hi>=60; }
+// how much an item is worth to you right now (1 = as listed, more = big upgrade, less = not better than what you wear)
+function upgradeFactor(it){
+  if (Object.values(it.profiles||{}).includes("prereq")) return {f:1, note:"Needed for Tier 0.5"};
+  let best=null; profilesOf(it).forEach(pk=>{ const b=compareBest(pk,it); if(b&&b.c&&!b.c.empty&&(!best||b.c.score>best.score)) best={pk, score:b.c.score}; });
+  if (!best) return {f:1, note:""};
+  if (best.score<=0.05) return {f:0.3, note:"Not better than what you wear", best};
+  return {f:1+Math.min(1,best.score/30), note:"", best};
+}
+function dropOdds(it){
+  if ((it.rewardQuests||[]).length || it.source.type==="quest") return {p:1, label:"Quest reward", known:true};
+  const d=dropChance(it); if (d&&d.pct>0) return {p:Math.min(1,d.pct/100), label:`${d.pct}% drop`, known:true};
+  return {p:0.1, label:"Drop chance unknown", known:false};
+}
+function runPlan(){
+  const lvl=charLevel(), out=[];
+  const pixLeft=DB.items.some(it=>it.cost&&/Reals/.test(it.cost)&&factionOk(it)&&outstanding(it));
+  const chains=Object.entries(DB.questlines).filter(([,q])=>factionOk(q));
+  (DB.runs||[]).forEach(r=>{
+    const items=DB.items.filter(it=>(it.runs||[]).includes(r.id)&&factionOk(it)&&outstanding(it)&&!(P.items[it.id]||{}).unobtainable&&it.slot!=="Enhancement")
+      .map(it=>{ const u=upgradeFactor(it), d=dropOdds(it); return {it, u, d, v:itemScore(it)*u.f*d.p}; }).sort((a,b)=>b.v-a.v);
+    const tasks=[];
+    chains.forEach(([qk,q])=>{ const st=(P.quests[qk]&&P.quests[qk].steps)||{}, mt=(P.quests[qk]&&P.quests[qk].mats)||{};
+      const open=q.steps.filter(x=>!st[x.id]).slice(0,4);
+      open.forEach((x,i)=>{ if(!(x.runs||[]).includes(r.id)) return;
+        tasks.push({kind:"step", qk, step:x, next:i===0, v:(CHAIN_W[qk]||2)*(i===0?1:0.5), label:x.title, sub:`${qk==="tier05"?"Tier 0.5":"Charger"} step${i===0?", up next":""}${x.runsAny?`. Any one of: ${x.runs.map(id=>DB.runs.find(z=>z.id===id).name).join(", ")}`:""}`}); });
+      const soon=q.steps.filter(x=>!st[x.id]).slice(0,6);
+      q.materials.forEach(m=>{ if(!(m.runs||[]).includes(r.id)) return; const have=mt[m.id]||0; if(have>=m.need) return;
+        if(qk==="tier05"&&!soon.some(x=>(x.materials||[]).includes(m.id))) return;
+        tasks.push({kind:"mat", qk, v:(CHAIN_W[qk]||2)*0.4, label:`${m.name}: ${have} of ${m.need}`, sub:m.source}); });
+    });
+    // keys you can pick up here for other runs
+    const keyNeedHere={ "dm-east":"crescent", "lbrs":"seal" }[r.id];
+    if (keyNeedHere && hasKey(keyNeedHere)!==true) tasks.push({kind:"key", v:2, label:`Get the ${DB.keys[keyNeedHere].name}`, sub:DB.keys[keyNeedHere].how});
+    if (pixLeft && realsOn(r)) tasks.push({kind:"reals", v:0.5, label:"Tarnished Undermine Reals", sub:"Each boss drops one, once a day. Spend them at Pix Xizzix."});
+    const effort=r.size>5?0.75:1;
+    const value=(items.reduce((a,x)=>a+x.v,0)+tasks.reduce((a,t)=>a+t.v,0))*effort;
+    const blockers=[], warns=[];
+    if (lvl && r.finderLevel>lvl) blockers.push(`Group Finder from level ${r.finderLevel}`);
+    if (r.key){ const hk=hasKey(r.key); if(hk===false && !r.keyOptional) blockers.push(`Needs the ${DB.keys[r.key].name}`); else if(hk===undefined) warns.push(r.key); }
+    const hi=+r.levels.split("-")[1];
+    const profs={}; items.forEach(x=>profilesOf(x.it).forEach(pk=>{ profs[pk]=(profs[pk]||0)+1; }));
+    out.push({r, items, tasks, value, blockers, keyUnknown:warns, below: lvl && hi<=lvl-5, profs});
+  });
+  return out.filter(x=>x.items.length||x.tasks.some(t=>t.kind!=="reals")).sort((a,b)=>(a.blockers.length>0)-(b.blockers.length>0)||b.value-a.value);
+}
+function runsToGet(d){ if(!d.known||d.p>=1) return ""; const n=Math.ceil(Math.log(0.5)/Math.log(1-d.p)); return n>1?`about ${n} runs for a 50% chance`:""; }
+
 /* ================= stats engine ================= */
 const STAT_LABEL={str:"Str",agi:"Agi",sta:"Sta",int:"Int",spi:"Spi",armor:"Armor",defense:"Def",dodge:"% dodge",parry:"% parry",block:"% block",bv:"block value",hit:"% hit",spellHit:"% spell hit",crit:"% crit",spellCrit:"% spell crit",ap:"AP",spellDmg:"spell dmg",holyDmg:"holy dmg",healing:"healing",expertise:"% expertise",mp5:"mp5",weaponDps:"weapon DPS",baseBlock:"shield block",allRes:"all resist"};
 const PCT_STATS=new Set(["dodge","parry","block","hit","spellHit","crit","spellCrit","expertise"]);
@@ -625,6 +695,7 @@ function importGame(text, profiles, wearAs){
   Object.values(sets).forEach(s=>gameGear(s.items).forEach(x=>{ if(!own[x.id]) add(x.id,0,"worn"); }));
   (d.bags||[]).forEach(([id,n])=>add(id,n,"bags"));
   const bankSeen=!!(d.bank&&d.bank.items); if(bankSeen) d.bank.items.forEach(([id,n])=>add(id,n,"bank"));
+  Object.entries(DB.keys||{}).forEach(([k,kd])=>{ if(own[kd.wowheadId]){ P.settings.keys=P.settings.keys||{}; P.settings.keys[k]=true; } });
   P.game.inv={ own, bankAt: bankSeen&&d.bank.scannedAt ? new Date(d.bank.scannedAt*1000).toISOString() : null, at:new Date().toISOString() };
   if(!bankSeen) lines.push("Bank: not included yet. Open your bank once in game, then run /pte again.");
 
@@ -1050,7 +1121,7 @@ function lfGroupRow(lf){
 }
 function viewDash(){
   const r=profileProgress("ret"), a=profileProgress("aoe"), p=profileProgress("prot"), mk=mountKey(), m=questProgress(mk), t=questProgress("tier05");
-  const top=prioritised(3), fg=farmingGroups(), g0=fg[0];
+  const top=prioritised(3), rp=runPlan().filter(x=>!x.blockers.length), g0=rp[0];
   const nextStep=(qk)=>{ const q=DB.questlines[qk]; const st=(P.quests[qk]&&P.quests[qk].steps)||{}; const i=q.steps.findIndex(s=>!st[s.id]); return i<0?null:{s:q.steps[i], n:i+1, total:q.steps.length}; };
   const ms=nextStep(mk), ts=nextStep("tier05");
   const stepHtml=(qk, label, x)=> x ? `<div class="step-line"><input type="checkbox" id="ns-${qk}" data-act="qstep" data-q="${qk}" data-id="${x.s.id}"><label for="ns-${qk}"><span class="xs muted">${label}, step ${x.n} of ${x.total}</span><br><b>${esc(x.s.title)}</b><br><span class="small muted">${esc(x.s.where)}</span></label></div>` : `<p class="small muted">${label}: all steps done.</p>`;
@@ -1064,8 +1135,8 @@ function viewDash(){
     <section class="lead" aria-labelledby="h-get"><h2 id="h-get">Get next</h2>
       <div class="list">${top.map(x=>x.group?lfGroupRow(x.group):itemRow(x.it)).join("")||'<p class="empty">Everything on your list is done.</p>'}</div></section>
     <section aria-labelledby="h-run"><h2 id="h-run">Run next</h2>
-      ${g0?`<div><div class="big">${esc(g0.name)}</div><p class="small muted" style="margin-top:4px">${g0.items.length} upgrades for ${[...g0.profiles].map(x=>PNAME[x]).join(", ")}</p></div>
-      <p class="small">${g0.items.slice(0,4).map(i=>iname(i)).join(", ")}${g0.items.length>4?` and ${g0.items.length-4} more`:""}</p>
+      ${g0?`<div><div class="big">${esc(g0.r.name)}</div><p class="small muted" style="margin-top:4px">${Object.entries(g0.profs).map(([pk,n])=>`${n} for ${PNAME[pk]}`).join(", ")||"Questline steps"}${g0.tasks.some(t=>t.kind==="step"&&t.next)?", questline step up next":""}</p></div>
+      <p class="small">${g0.items.slice(0,4).map(y=>iname(y.it)).join(", ")}${g0.items.length>4?` and ${g0.items.length-4} more`:""}</p>
       <div><a class="btn" href="${hrefFor("farm")}">See the farming plan</a></div>`:'<p class="empty">Nothing left to farm.</p>'}</section>
     <section aria-labelledby="h-steps"><h2 id="h-steps">Quest steps</h2>${stepHtml(mk, "Charger", ms)}${stepHtml("tier05", "Tier 0.5", ts)}</section>
   </div>
@@ -1207,13 +1278,32 @@ function openAddItems(tab){
 }
 
 function viewFarm(){
-  const type=UI.filters.farmType||"", all=farmingGroups().filter(g=>!type||g.type===type);
-  const types=[["","All"],["dungeon","Dungeons"],["questline","Tier 0.5"],["quest","Quests"],["currency","Reals"],["crafted","Crafting"],["world","World and AH"],["pvp","PvP"],["rep","Reputation"]];
-  return `<div class="spread"><div class="seg" role="group" aria-label="Source type">${types.map(([k,l])=>`<button type="button" data-farmtype="${k}" aria-pressed="${type===k}">${l}</button>`).join("")}</div>
-    <p class="small muted" style="max-width:70ch">Ranked by value: each missing item's priority times how many of your setups it helps, Retribution counting most. Updates as you tick items off.</p></div>
-    <div class="cols">${all.map((g,i)=>{ const bosses={}; g.items.forEach(it=>{ const b=it.source.boss||"Anywhere in the instance"; (bosses[b]=bosses[b]||[]).push(it); });
-      return `<section class="panel flush" aria-labelledby="fg${i}" ${i<3?'style="border-color:#7a3d5c"':""}><header><div><h2 id="fg${i}">${esc(g.name)}</h2><p>${g.items.length} missing for ${[...g.profiles].map(p=>PNAME[p]).join(", ")}</p></div><span class="row">${i<3?'<span class="chip accent">Best value</span>':""}<span class="muted small" title="Value score">value ${g.score.toFixed(0)}</span></span></header>
-      <div style="padding:0 var(--s3) var(--s2)">${Object.entries(bosses).map(([b,its])=>`<h3 class="small muted" style="margin:10px var(--s2) 2px;font-weight:500">${esc(b)}</h3><div class="list">${its.sort((x,y)=>itemScore(y)-itemScore(x)).map(it=>itemRow(it,{noSource:true})).join("")}</div>`).join("")}</div></section>`; }).join("")||'<p class="empty">Nothing left to farm here.</p>'}</div>`;
+  const plan=runPlan(), ready=plan.filter(x=>!x.blockers.length), later=plan.filter(x=>x.blockers.length), top=ready.length?ready[0].value:1, lvl=charLevel();
+  const sizeChip=r=>`<span class="chip">${r.size>5?`${r.size}-player raid group`:"5 players"}</span>`;
+  const keyChip=x=>x.r.key&&hasKey(x.r.key)!==false?`<span class="chip${hasKey(x.r.key)?" ok":" warn"}">${hasKey(x.r.key)?"You have the ":"Needs the "}${esc(DB.keys[x.r.key].name)}${x.r.keyOptional&&!hasKey(x.r.key)?" (or walk in through the Main Gate)":""}</span>`:"";
+  const keyRow=`<section class="panel keys" aria-labelledby="h-keys"><h2 id="h-keys" class="small">Your dungeon keys</h2>${Object.entries(DB.keys||{}).map(([k,kd])=>{ const h=hasKey(k);
+     return `<div class="keyq"><span title="${esc(kd.how)}">${esc(kd.name)}</span><span class="seg" role="group" aria-label="${esc(kd.name)}"><button type="button" data-act="haskey" data-k="${k}" data-v="1" aria-pressed="${h===true}">Have it</button><button type="button" data-act="haskey" data-k="${k}" data-v="0" aria-pressed="${h===false}">Not yet</button></span></div>`; }).join("")}<p class="xs muted" style="margin:0">Found automatically when it's in your bags at your next /pte import.</p></section>`;
+  const summary=x=>{ const bits=Object.entries(x.profs).sort((a,b)=>(PROF_W[b[0]]||0)-(PROF_W[a[0]]||0)).map(([pk,n])=>`${n} for ${PNAME[pk]}`);
+    x.tasks.forEach(t=>{ if(t.kind==="step") bits.push(t.next?`${t.qk==="tier05"?"Tier 0.5":"Charger"} step up next`:`${t.qk==="tier05"?"Tier 0.5":"Charger"} step`); if(t.kind==="mat") bits.push(t.label); if(t.kind==="key") bits.push(t.label); });
+    return bits.join(", "); };
+  const card=(x,i,open)=>{ const r=x.r; const bosses={};
+    x.items.forEach(y=>{ const b=y.it.source.type==="quest"||(y.it.rewardQuests||[]).length?"Quest rewards":(y.it.source.boss||"Anywhere in the run"); (bosses[b]=bosses[b]||[]).push(y); });
+    return `<details class="run panel flush${x.blockers.length?" locked":""}" data-key="run-${r.id}" ${open?"open":""}>
+      <summary><span class="rank">${x.blockers.length?"":i+1}</span>
+        <span class="rmain"><span class="rname">${esc(r.name)}</span><span class="small muted">${esc(summary(x))||"Nothing missing here"}</span></span>
+        <span class="rval" title="Value of one run: missing items weighted by priority, how much they beat what you wear, and drop chance, plus questline steps here">${bar(Math.round(100*x.value/top), x.blockers.length?"var(--dim)":"var(--accent)")}<span class="xs muted">${x.value.toFixed(1)}</span></span></summary>
+      <div class="rbody">
+        <div class="row small" style="gap:6px;margin-bottom:8px"><span class="chip">Levels ${esc(r.levels)}</span>${sizeChip(r)}${x.below?'<span class="chip ok">Well below your level</span>':""}${x.blockers.map(b=>`<span class="chip bad">${esc(b)}</span>`).join("")}${keyChip(x)}<span class="muted">${esc(r.where)}</span></div>
+        ${r.notes?`<p class="small muted" style="margin:0 0 8px">${esc(r.notes)}</p>`:""}
+        ${x.tasks.length?`<h3 class="rh">Also here</h3><ul class="tasks">${x.tasks.map(t=>`<li><b>${esc(t.label)}</b>${t.kind==="step"?' <a class="xs" href="'+hrefFor("quest",t.qk==="tier05"?"tier05":"mount")+'">questline</a>':""}<div class="xs muted">${esc(t.sub||"")}</div></li>`).join("")}</ul>`:""}
+        ${Object.entries(bosses).map(([b,ys])=>`<h3 class="rh">${esc(b)}</h3><div class="list">${ys.map(y=>itemRow(y.it,{noSource:true, extra:`${!y.d.known?'<span class="xs dim">drop % unknown</span>':""}${runsToGet(y.d)?`<span class="xs muted">${runsToGet(y.d)}</span>`:""}${y.u.f<1?`<span class="xs dim" title="${esc(y.u.note)}">not an upgrade</span>`:""}`})).join("")}</div>`).join("")}
+      </div></details>`; };
+  const outside=farmingGroups().map(g=>({...g, items:g.items.filter(it=>!(it.runs||[]).length)})).filter(g=>g.items.length);
+  return `<p class="small muted" style="max-width:80ch;margin:0 0 12px">Ranked by what one run is worth to you right now: each missing item's priority (Retribution first, then AoE, then Prot), how much it beats what you wear, and its drop chance, plus questline steps, mount materials and keys you can get there. 10-player runs count a quarter less because they're harder to put together.${lvl?` Level ${lvl} from your last WoW import.`:" Import from WoW to filter by your level and keys."}</p>
+    ${keyRow}<div class="runs">${ready.map((x,i)=>card(x,i,i<3)).join("")||'<p class="empty">Nothing left to farm in dungeons.</p>'}</div>
+    ${later.length?`<h2 class="sec">Not yet</h2><div class="runs">${later.map((x,i)=>card(x,i,false)).join("")}</div>`:""}
+    ${outside.length?`<h2 class="sec">Outside dungeons</h2><p class="small muted" style="margin:-4px 0 10px">Quests, crafting, the Auction House, reputation and PvP, ranked the same way.</p>
+    <div class="cols">${outside.map((g,i)=>`<section class="panel flush"><header><div><h2>${esc(g.name)}</h2><p>${g.items.length} missing</p></div></header><div style="padding:0 var(--s3) var(--s2)"><div class="list">${g.items.sort((x,y)=>itemScore(y)-itemScore(x)).map(it=>itemRow(it,{noSource:true})).join("")}</div></div></section>`).join("")}</div>`:""}`;
 }
 
 function viewQuest(){
@@ -1374,6 +1464,7 @@ document.addEventListener("click", async e => {
   if (a==="item"){ e.preventDefault(); closeMenu(); closeDialog(); openItem(id); return; }
   if (a==="closedrawer"){ closeDrawer(); return; }
   if (a==="have"){ setStatus(id,"acquired"); return; }
+  if (a==="haskey"){ P.settings.keys=P.settings.keys||{}; P.settings.keys[t.dataset.k]=t.dataset.v==="1"; save(); render(); toast(t.dataset.v==="1"?`Got it: you have the ${DB.keys[t.dataset.k].name}`:`Noted: no ${DB.keys[t.dataset.k].name} yet`); return; }
   if (a==="st"){ e.preventDefault(); closeMenu(); setStatus(id, t.dataset.st); return; }
   if (a==="menu"){ e.stopPropagation(); if(menuFor===t){ closeMenu(); } else openMenu(t, id); return; }
   if (a==="ext"){ window.open(t.dataset.href, "_blank", "noopener"); closeMenu(); return; }

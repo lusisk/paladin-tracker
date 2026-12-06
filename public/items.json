@@ -1,7 +1,7 @@
 {
  "meta": {
   "name": "WoW Forever Paladin progression database",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "researched": "2026-12-06",
   "verificationLevels": {
    "guide": "Stated in a ConquestCapped guide",
@@ -91,6 +91,30 @@
    "METHOD_TUR": {
     "title": "Method.gg: Tarnished Undermine Reals (vendor location)",
     "url": "https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items"
+   },
+   "FG_LVL": {
+    "title": "WoW Forever Guides: dungeon level ranges (guide range, Group Finder level, door level)",
+    "url": "https://wowforeverguides.com/dungeons/by-level"
+   },
+   "CC_KEYS": {
+    "title": "ConquestCapped: WoW Forever attunements and dungeon keys",
+    "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-attunements/"
+   },
+   "CC_UBRS": {
+    "title": "ConquestCapped: How to get the UBRS key in WoW Forever",
+    "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-ubrs-key/"
+   },
+   "LEP_UBRS": {
+    "title": "Leprestore: WoW Forever UBRS guide (10 players)",
+    "url": "https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-upper-blackrock-spire-guide/"
+   },
+   "METHOD_BMH": {
+    "title": "Method: Blackmaw Hold dungeon guide (Azshara, 55-60)",
+    "url": "https://www.method.gg/wow-forever/dungeons/blackmaw-hold"
+   },
+   "WT_ATTUNE": {
+    "title": "Warcraft Tavern: keys and attunements (braziers, Crescent Key)",
+    "url": "https://warcrafttavern.com/wow-classic/guides/wow-classic-keys-and-attunements"
    }
   }
  },
@@ -428,7 +452,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16722,
-   "link": "https://www.wowhead.com/forever/item=16722"
+   "link": "https://www.wowhead.com/forever/item=16722",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "lightforge-belt",
@@ -461,7 +488,11 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16723,
-   "link": "https://www.wowhead.com/forever/item=16723"
+   "link": "https://www.wowhead.com/forever/item=16723",
+   "runs": [
+    "strat-live",
+    "strat-ud"
+   ]
   },
   {
    "id": "lightforge-gauntlets",
@@ -494,7 +525,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16724,
-   "link": "https://www.wowhead.com/forever/item=16724"
+   "link": "https://www.wowhead.com/forever/item=16724",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "lightforge-boots",
@@ -527,7 +561,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16725,
-   "link": "https://www.wowhead.com/forever/item=16725"
+   "link": "https://www.wowhead.com/forever/item=16725",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "lightforge-legplates",
@@ -560,7 +597,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16728,
-   "link": "https://www.wowhead.com/forever/item=16728"
+   "link": "https://www.wowhead.com/forever/item=16728",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "lightforge-spaulders",
@@ -593,7 +633,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16729,
-   "link": "https://www.wowhead.com/forever/item=16729"
+   "link": "https://www.wowhead.com/forever/item=16729",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "lightforge-helm",
@@ -626,7 +669,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16727,
-   "link": "https://www.wowhead.com/forever/item=16727"
+   "link": "https://www.wowhead.com/forever/item=16727",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "lightforge-breastplate",
@@ -659,7 +705,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 16726,
-   "link": "https://www.wowhead.com/forever/item=16726"
+   "link": "https://www.wowhead.com/forever/item=16726",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "soulforge-bracers",
@@ -1302,7 +1351,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 12103,
-   "link": "https://www.wowhead.com/forever/item=12103"
+   "link": "https://www.wowhead.com/forever/item=12103",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "pendant-of-celerity",
@@ -1428,7 +1480,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 13404,
-   "link": "https://www.wowhead.com/forever/item=13404"
+   "link": "https://www.wowhead.com/forever/item=13404",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "scarlet-executioner-s-guise",
@@ -1490,7 +1545,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 12587,
-   "link": "https://www.wowhead.com/forever/item=12587"
+   "link": "https://www.wowhead.com/forever/item=12587",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "highlander-s-lamellar-spaulders",
@@ -1742,7 +1800,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 13340,
-   "link": "https://www.wowhead.com/forever/item=13340"
+   "link": "https://www.wowhead.com/forever/item=13340",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "timbermaw-tunic",
@@ -1804,7 +1865,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 11726,
-   "link": "https://www.wowhead.com/forever/item=11726"
+   "link": "https://www.wowhead.com/forever/item=11726",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "berserker-bracers",
@@ -2337,7 +2401,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 17713,
-   "link": "https://www.wowhead.com/forever/item=17713"
+   "link": "https://www.wowhead.com/forever/item=17713",
+   "runs": [
+    "maraudon"
+   ]
   },
   {
    "id": "don-mauricio-s-band-of-domination",
@@ -2368,7 +2435,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 22433,
-   "link": "https://www.wowhead.com/forever/item=22433"
+   "link": "https://www.wowhead.com/forever/item=22433",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "ring-of-demonic-guile",
@@ -2399,7 +2469,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 18314,
-   "link": "https://www.wowhead.com/forever/item=18314"
+   "link": "https://www.wowhead.com/forever/item=18314",
+   "runs": [
+    "dm-east"
+   ]
   },
   {
    "id": "don-julio-s-band",
@@ -2463,7 +2536,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 22321,
-   "link": "https://www.wowhead.com/forever/item=22321"
+   "link": "https://www.wowhead.com/forever/item=22321",
+   "runs": [
+    "lbrs"
+   ]
   },
   {
    "id": "smolderweb-s-eye",
@@ -2494,7 +2570,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 13213,
-   "link": "https://www.wowhead.com/forever/item=13213"
+   "link": "https://www.wowhead.com/forever/item=13213",
+   "runs": [
+    "lbrs"
+   ]
   },
   {
    "id": "behemoth-bones",
@@ -2525,7 +2604,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 280065,
-   "link": "https://www.wowhead.com/forever/item=280065"
+   "link": "https://www.wowhead.com/forever/item=280065",
+   "runs": [
+    "blackmaw"
+   ]
   },
   {
    "id": "blackhand-s-breadth",
@@ -2560,6 +2642,9 @@
    "rewardQuests": [
     "drakkisath-demise",
     "for-the-horde"
+   ],
+   "runs": [
+    "ubrs"
    ]
   },
   {
@@ -2623,7 +2708,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 11815,
-   "link": "https://www.wowhead.com/forever/item=11815"
+   "link": "https://www.wowhead.com/forever/item=11815",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "counterattack-lodestone",
@@ -2654,7 +2742,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 18537,
-   "link": "https://www.wowhead.com/forever/item=18537"
+   "link": "https://www.wowhead.com/forever/item=18537",
+   "runs": [
+    "dm-north"
+   ]
   },
   {
    "id": "seal-of-the-dawn",
@@ -2688,6 +2779,9 @@
    "link": "https://www.wowhead.com/forever/item=13209",
    "rewardQuests": [
     "active-agent"
+   ],
+   "runs": [
+    "strat-live"
    ]
   },
   {
@@ -2784,7 +2878,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 11832,
-   "link": "https://www.wowhead.com/forever/item=11832"
+   "link": "https://www.wowhead.com/forever/item=11832",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "nightfall",
@@ -2846,7 +2943,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 280018,
-   "link": "https://www.wowhead.com/forever/item=280018"
+   "link": "https://www.wowhead.com/forever/item=280018",
+   "runs": [
+    "shaper"
+   ]
   },
   {
    "id": "blackblade-of-shahram",
@@ -2877,7 +2977,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 12592,
-   "link": "https://www.wowhead.com/forever/item=12592"
+   "link": "https://www.wowhead.com/forever/item=12592",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "the-unstoppable-force",
@@ -3130,7 +3233,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 22401,
-   "link": "https://www.wowhead.com/forever/item=22401"
+   "link": "https://www.wowhead.com/forever/item=22401",
+   "runs": [
+    "dm-east"
+   ]
   },
   {
    "id": "libram-of-invocation",
@@ -3450,7 +3556,10 @@
    "defense": 7,
    "blockValue": null,
    "wowheadId": 18495,
-   "link": "https://www.wowhead.com/forever/item=18495"
+   "link": "https://www.wowhead.com/forever/item=18495",
+   "runs": [
+    "dm-north"
+   ]
   },
   {
    "id": "stalwart-cloak",
@@ -3578,7 +3687,10 @@
    "defense": 17,
    "blockValue": null,
    "wowheadId": 14624,
-   "link": "https://www.wowhead.com/forever/item=14624"
+   "link": "https://www.wowhead.com/forever/item=14624",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "warder-s-wristguards",
@@ -3733,7 +3845,10 @@
    "defense": 9,
    "blockValue": null,
    "wowheadId": 14620,
-   "link": "https://www.wowhead.com/forever/item=14620"
+   "link": "https://www.wowhead.com/forever/item=14620",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "legplates-of-vigilance",
@@ -3764,7 +3879,10 @@
    "defense": 15,
    "blockValue": null,
    "wowheadId": 22328,
-   "link": "https://www.wowhead.com/forever/item=22328"
+   "link": "https://www.wowhead.com/forever/item=22328",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "enriched-thorium-leggings",
@@ -3826,7 +3944,10 @@
    "defense": 13,
    "blockValue": null,
    "wowheadId": 14623,
-   "link": "https://www.wowhead.com/forever/item=14623"
+   "link": "https://www.wowhead.com/forever/item=14623",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "warder-s-sabatons",
@@ -3956,6 +4077,9 @@
    "link": "https://www.wowhead.com/forever/item=17045",
    "rewardQuests": [
     "aurius-reckoning"
+   ],
+   "runs": [
+    "strat-live"
    ]
   },
   {
@@ -3987,7 +4111,10 @@
    "defense": 7,
    "blockValue": null,
    "wowheadId": 18315,
-   "link": "https://www.wowhead.com/forever/item=18315"
+   "link": "https://www.wowhead.com/forever/item=18315",
+   "runs": [
+    "dm-east"
+   ]
   },
   {
    "id": "band-of-the-steadfast-hero",
@@ -4018,7 +4145,10 @@
    "defense": 7,
    "blockValue": null,
    "wowheadId": 22331,
-   "link": "https://www.wowhead.com/forever/item=22331"
+   "link": "https://www.wowhead.com/forever/item=22331",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "naglering",
@@ -4051,7 +4181,10 @@
    "defense": 5,
    "blockValue": null,
    "wowheadId": 11669,
-   "link": "https://www.wowhead.com/forever/item=11669"
+   "link": "https://www.wowhead.com/forever/item=11669",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "mark-of-the-chosen",
@@ -4085,6 +4218,9 @@
    "link": "https://www.wowhead.com/forever/item=17774",
    "rewardQuests": [
     "pariahs-instructions"
+   ],
+   "runs": [
+    "maraudon"
    ]
   },
   {
@@ -4152,7 +4288,10 @@
    "defense": 4,
    "blockValue": null,
    "wowheadId": 11810,
-   "link": "https://www.wowhead.com/forever/item=11810"
+   "link": "https://www.wowhead.com/forever/item=11810",
+   "runs": [
+    "brd"
+   ]
   },
   {
    "id": "defender-s-grip-stabilizer",
@@ -4285,6 +4424,9 @@
    "rewardQuests": [
     "drakkisath-demise",
     "for-the-horde"
+   ],
+   "runs": [
+    "ubrs"
    ]
   },
   {
@@ -4347,7 +4489,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 18048,
-   "link": "https://www.wowhead.com/forever/item=18048"
+   "link": "https://www.wowhead.com/forever/item=18048",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "hand-of-edward-the-odd",
@@ -4411,7 +4556,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 18396,
-   "link": "https://www.wowhead.com/forever/item=18396"
+   "link": "https://www.wowhead.com/forever/item=18396",
+   "runs": [
+    "dm-west"
+   ]
   },
   {
    "id": "blade-of-necromancy",
@@ -4442,7 +4590,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 22332,
-   "link": "https://www.wowhead.com/forever/item=22332"
+   "link": "https://www.wowhead.com/forever/item=22332",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "draconian-aegis-of-the-legion",
@@ -4473,7 +4624,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 22336,
-   "link": "https://www.wowhead.com/forever/item=22336"
+   "link": "https://www.wowhead.com/forever/item=22336",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "draconian-deflector",
@@ -4504,7 +4658,10 @@
    "defense": 10,
    "blockValue": null,
    "wowheadId": 12602,
-   "link": "https://www.wowhead.com/forever/item=12602"
+   "link": "https://www.wowhead.com/forever/item=12602",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "antique-bulwark",
@@ -4728,7 +4885,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 275006,
-   "link": "https://www.wowhead.com/forever/item=275006"
+   "link": "https://www.wowhead.com/forever/item=275006",
+   "runs": [
+    "kroldok"
+   ]
   },
   {
    "id": "krol-dok-warplate-chest",
@@ -4759,7 +4919,10 @@
    "defense": 13,
    "blockValue": null,
    "wowheadId": 275005,
-   "link": "https://www.wowhead.com/forever/item=275005"
+   "link": "https://www.wowhead.com/forever/item=275005",
+   "runs": [
+    "kroldok"
+   ]
   },
   {
    "id": "krol-dok-warplate-pauldrons",
@@ -4883,7 +5046,10 @@
    "defense": 6,
    "blockValue": null,
    "wowheadId": 13177,
-   "link": "https://www.wowhead.com/forever/item=13177"
+   "link": "https://www.wowhead.com/forever/item=13177",
+   "runs": [
+    "lbrs"
+   ]
   },
   {
    "id": "clobrok-s-block-rock",
@@ -4985,6 +5151,9 @@
    "link": "https://www.wowhead.com/forever/item=267090",
    "rewardQuests": [
     "token-of-vengeance"
+   ],
+   "runs": [
+    "kroldok"
    ]
   },
   {
@@ -5174,7 +5343,10 @@
    "defense": 8,
    "blockValue": null,
    "wowheadId": 287023,
-   "link": "https://www.wowhead.com/forever/item=287023"
+   "link": "https://www.wowhead.com/forever/item=287023",
+   "runs": [
+    "alcaz"
+   ]
   },
   {
    "id": "razor-gauntlets",
@@ -5236,7 +5408,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 276742,
-   "link": "https://www.wowhead.com/forever/item=276742"
+   "link": "https://www.wowhead.com/forever/item=276742",
+   "runs": [
+    "alcaz"
+   ]
   },
   {
    "id": "twilight-lord-girdle",
@@ -5267,7 +5442,10 @@
    "defense": null,
    "blockValue": 6,
    "wowheadId": 273846,
-   "link": "https://www.wowhead.com/forever/item=273846"
+   "link": "https://www.wowhead.com/forever/item=273846",
+   "runs": [
+    "bfd"
+   ]
   },
   {
    "id": "master-cannoneer-boots",
@@ -5298,7 +5476,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 13381,
-   "link": "https://www.wowhead.com/forever/item=13381"
+   "link": "https://www.wowhead.com/forever/item=13381",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "boar-signet",
@@ -5332,6 +5513,9 @@
    "link": "https://www.wowhead.com/forever/item=274078",
    "rewardQuests": [
     "willix"
+   ],
+   "runs": [
+    "rfk"
    ]
   },
   {
@@ -5397,7 +5581,10 @@
    "defense": null,
    "blockValue": 11,
    "wowheadId": 275000,
-   "link": "https://www.wowhead.com/forever/item=275000"
+   "link": "https://www.wowhead.com/forever/item=275000",
+   "runs": [
+    "kroldok"
+   ]
   },
   {
    "id": "flame-seared-signet",
@@ -5493,6 +5680,9 @@
    "link": "https://www.wowhead.com/forever/item=10455",
    "rewardQuests": [
     "essence-of-eranikus"
+   ],
+   "runs": [
+    "st"
    ]
   },
   {
@@ -5555,7 +5745,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 13361,
-   "link": "https://www.wowhead.com/forever/item=13361"
+   "link": "https://www.wowhead.com/forever/item=13361",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "flurry-axe",
@@ -5617,7 +5810,10 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": 13375,
-   "link": "https://www.wowhead.com/forever/item=13375"
+   "link": "https://www.wowhead.com/forever/item=13375",
+   "runs": [
+    "strat-ud"
+   ]
   },
   {
    "id": "petrified-bark-shield",
@@ -5648,7 +5844,10 @@
    "defense": null,
    "blockValue": 24,
    "wowheadId": 18352,
-   "link": "https://www.wowhead.com/forever/item=18352"
+   "link": "https://www.wowhead.com/forever/item=18352",
+   "runs": [
+    "dm-west"
+   ]
   },
   {
    "id": "barrier-shield",
@@ -5679,7 +5878,10 @@
    "defense": null,
    "blockValue": 23,
    "wowheadId": 18499,
-   "link": "https://www.wowhead.com/forever/item=18499"
+   "link": "https://www.wowhead.com/forever/item=18499",
+   "runs": [
+    "dm-north"
+   ]
   },
   {
    "id": "intricately-runed-shield",
@@ -5710,7 +5912,10 @@
    "defense": null,
    "blockValue": 23,
    "wowheadId": 18696,
-   "link": "https://www.wowhead.com/forever/item=18696"
+   "link": "https://www.wowhead.com/forever/item=18696",
+   "runs": [
+    "scholo"
+   ]
   },
   {
    "id": "bloodfur-bulwark",
@@ -5741,7 +5946,10 @@
    "defense": null,
    "blockValue": 15,
    "wowheadId": 280063,
-   "link": "https://www.wowhead.com/forever/item=280063"
+   "link": "https://www.wowhead.com/forever/item=280063",
+   "runs": [
+    "blackmaw"
+   ]
   },
   {
    "id": "avalanchion-s-stony-hide",
@@ -6254,7 +6462,11 @@
      "name": "Stratholme Holy Water",
      "need": 5,
      "source": "Supply crates in both sides of Stratholme; binds on pickup (cannot be bought)",
-     "wowheadId": 13180
+     "wowheadId": 13180,
+     "runs": [
+      "strat-live",
+      "strat-ud"
+     ]
     },
     {
      "id": "manna-biscuit",
@@ -6434,7 +6646,11 @@
      "group": true,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "ma4c",
@@ -6482,7 +6698,11 @@
      "group": true,
      "materials": [],
      "note": "Classic seal order: 1 Wisdom, 2 Justice, 3 Righteousness, 4 Light. The guide warns Forever reworked seals, so the order may differ (UNVERIFIED). Train top-rank seals. Cleanse ready for wave 3 disease. One attempt per scryer; on failure abandon and retake for a new satchel.",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "scholo"
+     ],
+     "runsAny": false
     }
    ]
   },
@@ -6521,7 +6741,11 @@
      "name": "Stratholme Holy Water",
      "need": 5,
      "source": "Supply crates in both sides of Stratholme; binds on pickup (cannot be bought)",
-     "wowheadId": 13180
+     "wowheadId": 13180,
+     "runs": [
+      "strat-live",
+      "strat-ud"
+     ]
     },
     {
      "id": "manna-biscuit",
@@ -6839,7 +7063,12 @@
      "id": "t05-warbeads",
      "name": "Ogre Warbeads",
      "need": 25,
-     "source": "Ogres in Dire Maul and Blackrock Spire"
+     "source": "Ogres in Dire Maul and Blackrock Spire",
+     "runs": [
+      "dm-north",
+      "lbrs",
+      "ubrs"
+     ]
     },
     {
      "id": "t05-darkrune",
@@ -7023,7 +7252,11 @@
      "group": false,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
     },
     {
      "id": "t10",
@@ -7038,7 +7271,11 @@
      "group": true,
      "materials": [],
      "note": "Also a Lightforge Legplates and Skullforge Reaver kill.",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-ud"
+     ],
+     "runsAny": false
     },
     {
      "id": "t11",
@@ -7053,7 +7290,11 @@
      "group": false,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
     },
     {
      "id": "t12",
@@ -7073,7 +7314,11 @@
       "t05-hide"
      ],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
     },
     {
      "id": "t13",
@@ -7088,7 +7333,11 @@
      "group": false,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "t14",
@@ -7105,7 +7354,11 @@
       "t05-warbeads"
      ],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "t15",
@@ -7123,7 +7376,11 @@
       "t05-lbs"
      ],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "dm-west"
+     ],
+     "runsAny": false
     },
     {
      "id": "t16",
@@ -7138,7 +7395,11 @@
      "group": true,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
     },
     {
      "id": "t17",
@@ -7185,7 +7446,12 @@
       "t05-brazier"
      ],
      "note": "Hallowed Brazier ~127g at Argent Dawn Honored.",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "brd",
+      "ubrs"
+     ],
+     "runsAny": false
     },
     {
      "id": "t20",
@@ -7215,7 +7481,14 @@
      "group": true,
      "materials": [],
      "note": "Pick the summon that drops gear you want: Isalien (Libram of Hope), Jarien & Sothos (Legplates of Vigilance), Kormok (Band of the Steadfast Hero, Blade of Necromancy).",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "lbrs",
+      "dm-east",
+      "strat-live",
+      "scholo"
+     ],
+     "runsAny": true
     },
     {
      "id": "t22",
@@ -7262,7 +7535,14 @@
      "group": true,
      "materials": [],
      "note": null,
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "lbrs",
+      "dm-east",
+      "strat-live",
+      "scholo"
+     ],
+     "runsAny": true
     },
     {
      "id": "t25",
@@ -7295,7 +7575,11 @@
      "group": true,
      "materials": [],
      "note": "Drops Draconian Aegis of the Legion (Prot BiS shield).",
-     "verification": "guide"
+     "verification": "guide",
+     "runs": [
+      "ubrs"
+     ],
+     "runsAny": false
     },
     {
      "id": "t27",
@@ -7429,7 +7713,10 @@
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=5102"
+   "link": "https://www.wowhead.com/forever/quest=5102",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "for-the-horde",
@@ -7450,7 +7737,10 @@
     "CC_RET"
    ],
    "idVerification": "unknown",
-   "link": "https://www.wowhead.com/forever/search?q=For+The+Horde!"
+   "link": "https://www.wowhead.com/forever/search?q=For+The+Horde!",
+   "runs": [
+    "ubrs"
+   ]
   },
   {
    "id": "active-agent",
@@ -7471,7 +7761,10 @@
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=5213"
+   "link": "https://www.wowhead.com/forever/quest=5213",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "aurius-reckoning",
@@ -7491,7 +7784,10 @@
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=5125"
+   "link": "https://www.wowhead.com/forever/quest=5125",
+   "runs": [
+    "strat-live"
+   ]
   },
   {
    "id": "pariahs-instructions",
@@ -7509,7 +7805,10 @@
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=7067"
+   "link": "https://www.wowhead.com/forever/quest=7067",
+   "runs": [
+    "maraudon"
+   ]
   },
   {
    "id": "falrins-vendetta",
@@ -7529,7 +7828,10 @@
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=8949"
+   "link": "https://www.wowhead.com/forever/quest=8949",
+   "runs": [
+    "dm-west"
+   ]
   },
   {
    "id": "essence-of-eranikus",
@@ -7551,7 +7853,10 @@
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=3373"
+   "link": "https://www.wowhead.com/forever/quest=3373",
+   "runs": [
+    "st"
+   ]
   },
   {
    "id": "willix",
@@ -7574,7 +7879,10 @@
     "CDB"
    ],
    "idVerification": "classic",
-   "link": "https://www.wowhead.com/forever/quest=1144"
+   "link": "https://www.wowhead.com/forever/quest=1144",
+   "runs": [
+    "rfk"
+   ]
   },
   {
    "id": "work-well-done",
@@ -7763,5 +8071,291 @@
    "idVerification": "unknown",
    "link": "https://www.wowhead.com/forever/search?q=The+Eye+of+Command"
   }
- ]
+ ],
+ "runs": [
+  {
+   "id": "strat-live",
+   "name": "Stratholme: Main Gate (Live)",
+   "dungeon": "Stratholme",
+   "levels": "58-60",
+   "finderLevel": 55,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Eastern Plaguelands",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "strat-ud",
+   "name": "Stratholme: Service Gate (Undead)",
+   "dungeon": "Stratholme",
+   "levels": "58-60",
+   "finderLevel": 55,
+   "size": 5,
+   "key": "city",
+   "keyOptional": true,
+   "where": "Eastern Plaguelands",
+   "notes": "Without the Key to the City you enter through the Main Gate and walk through to the Undead side.",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "scholo",
+   "name": "Scholomance",
+   "dungeon": "Scholomance",
+   "levels": "58-60",
+   "finderLevel": 57,
+   "size": 5,
+   "key": "skeleton",
+   "keyOptional": false,
+   "where": "Western Plaguelands (Caer Darrow)",
+   "notes": "",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "dm-east",
+   "name": "Dire Maul East",
+   "dungeon": "Dire Maul",
+   "levels": "54-60",
+   "finderLevel": 54,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Feralas",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "dm-west",
+   "name": "Dire Maul West",
+   "dungeon": "Dire Maul",
+   "levels": "56-60",
+   "finderLevel": 54,
+   "size": 5,
+   "key": "crescent",
+   "keyOptional": false,
+   "where": "Feralas",
+   "notes": "",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "dm-north",
+   "name": "Dire Maul North (tribute)",
+   "dungeon": "Dire Maul",
+   "levels": "56-60",
+   "finderLevel": 54,
+   "size": 5,
+   "key": "crescent",
+   "keyOptional": false,
+   "where": "Feralas",
+   "notes": "Tribute run: kill the bosses but leave the guards alive, so King Gordok's tribute chest is worth more.",
+   "sources": [
+    "FG_LVL",
+    "CC_KEYS"
+   ]
+  },
+  {
+   "id": "lbrs",
+   "name": "Lower Blackrock Spire",
+   "dungeon": "Lower Blackrock Spire",
+   "levels": "55-60",
+   "finderLevel": 53,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Blackrock Mountain",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "ubrs",
+   "name": "Upper Blackrock Spire",
+   "dungeon": "Upper Blackrock Spire",
+   "levels": "59-60",
+   "finderLevel": 53,
+   "size": 10,
+   "key": "seal",
+   "keyOptional": false,
+   "where": "Blackrock Mountain",
+   "notes": "Up to 10 players. One person with the Seal of Ascension opens the door.",
+   "sources": [
+    "FG_LVL",
+    "CC_UBRS",
+    "LEP_UBRS"
+   ]
+  },
+  {
+   "id": "brd",
+   "name": "Blackrock Depths",
+   "dungeon": "Blackrock Depths",
+   "levels": "52-60",
+   "finderLevel": 48,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Blackrock Mountain",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "blackmaw",
+   "name": "Blackmaw Hold",
+   "dungeon": "Blackmaw Hold",
+   "levels": "55-60",
+   "finderLevel": 55,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Northern Azshara",
+   "notes": "Long, non-linear run (Method estimates 50-70 minutes).",
+   "sources": [
+    "FG_LVL",
+    "METHOD_BMH"
+   ]
+  },
+  {
+   "id": "shaper",
+   "name": "The Shaper's Terrace",
+   "dungeon": "The Shaper's Terrace",
+   "levels": "58-60",
+   "finderLevel": 60,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Un'Goro Crater",
+   "notes": "Group Finder lists it from level 60.",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "kroldok",
+   "name": "Krol'dok Stronghold",
+   "dungeon": "Krol'dok Stronghold",
+   "levels": "40-45",
+   "finderLevel": 40,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "The Riverglades",
+   "notes": "Far below your level. Blizzard calls it a 5-player dungeon; one source says the client allows 10.",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "alcaz",
+   "name": "Alcaz Prison",
+   "dungeon": "Alcaz Prison",
+   "levels": "48-53",
+   "finderLevel": 48,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Alcaz Island, Dustwallow Marsh",
+   "notes": "Below your level.",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "maraudon",
+   "name": "Maraudon",
+   "dungeon": "Maraudon",
+   "levels": "46-55",
+   "finderLevel": 42,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Desolace",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "st",
+   "name": "Sunken Temple",
+   "dungeon": "Temple of Atal'Hakkar",
+   "levels": "50-60",
+   "finderLevel": 45,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Swamp of Sorrows",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "rfk",
+   "name": "Razorfen Kraul",
+   "dungeon": "Razorfen Kraul",
+   "levels": "29-38",
+   "finderLevel": 24,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "The Barrens",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  },
+  {
+   "id": "bfd",
+   "name": "Blackfathom Deeps",
+   "dungeon": "Blackfathom Deeps",
+   "levels": "24-32",
+   "finderLevel": 22,
+   "size": 5,
+   "key": null,
+   "keyOptional": false,
+   "where": "Ashenvale",
+   "notes": "",
+   "sources": [
+    "FG_LVL"
+   ]
+  }
+ ],
+ "keys": {
+  "crescent": {
+   "name": "Crescent Key",
+   "wowheadId": 18249,
+   "how": "Drops from Pusillin, the imp you chase through Dire Maul East. One holder (or a Rogue) opens the door."
+  },
+  "skeleton": {
+   "name": "Skeleton Key",
+   "wowheadId": 13704,
+   "how": "The Key to Scholomance quest chain (Chillwind Camp, Western Plaguelands, for Alliance)."
+  },
+  "city": {
+   "name": "Key to the City",
+   "wowheadId": 12382,
+   "how": "Drops from Magistrate Barthilas in Stratholme. Opens the Service Gate; without it you go in the Main Gate and walk through."
+  },
+  "seal": {
+   "name": "Seal of Ascension",
+   "wowheadId": 12344,
+   "how": "Three gemstones from Lower Blackrock Spire bosses, then the Emberstrife quest. One holder per group opens the door."
+  }
+ }
 }
