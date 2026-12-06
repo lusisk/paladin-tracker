@@ -7,6 +7,7 @@ A local, no-account tracker for a Retribution / AoE farming / Protection Paladin
 | File | What it is |
 |---|---|
 | `public/` | The deployable site: `index.html` (the tracker), `items.json`, `downloads/` (addon zip). |
+| `build/verify_ids.py` | Checks every item ID in `items.json` against Wowhead's WoW Forever data. |
 | `vercel.json`, `DEPLOY.md` | Vercel config and deploy steps. |
 | `tracker.html` | The app. Open it in any modern browser. The research database is embedded in a separate `<script type="application/json" id="research-db">` block, so it works offline from `file://`. |
 | `items.json` | The researched database on its own: 183 items, three gear profiles with the guides' target sets, the Charger chains (Alliance and Forsaken), the Tier 0.5 chain, gold costs and source links. |
@@ -14,7 +15,7 @@ A local, no-account tracker for a Retribution / AoE farming / Protection Paladin
 | `REPORT.md` | The research report and roadmap. |
 | `addon/PaladinTrackerExport/` | Small in-game addon (`/pte`) that exports your equipped gear and the real WoW Forever item tooltips for the comparison feature. |
 | `build/build_db.py` | Source of `items.json`. Edit this to change research data. |
-| `build/tracker.template.html` | App source without data. |
+| `build/tracker.template.html` | App source without data: styles, page shell, the data engine, then the interface layer. |
 | `build/build.sh` | Rebuilds `items.json` and re-embeds it into `tracker.html`. |
 
 ## Launch
@@ -29,18 +30,28 @@ Press `/` anywhere to jump to the quick search.
 
 ## Set up once
 
-1. **Data & settings**: pick your faction (hides the other faction's mount chain and flags faction-locked items), enter your gold, and tick Blacksmith if you are one (Warder's pieces are Blacksmith-only).
-2. **Gear profiles**: for each profile (Retribution, AoE Farming, Protection) choose what you're wearing per slot, or type it into the free-text box if it isn't in the database.
+1. **Settings and data**: pick your faction (hides the other faction's mount chain and flags faction-locked items), enter your gold, and tick Blacksmith if you are one (Warder's pieces are Blacksmith-only).
+2. **Gear**: for each profile (Retribution, AoE Farming, Protection) click each slot and choose what you're wearing, paste its Wowhead link, or type its name.
 
 ## Wowhead data (tooltips, stats, drop chances)
 
 When you're online, the tracker loads real WoW Forever item data from Wowhead (cached in your browser, key `wowf-paladin-whcache-v1`):
-- **Hover tooltips** on item names (Wowhead's own tooltip; switch to the built-in one under Data & settings → Hover tooltips).
+- **Hover tooltips** on item names (Wowhead's own tooltip; switch to the built-in one under Settings and data → Hover tooltips).
 - **Stats for comparisons** without needing the addon's `/pte items`.
 - **Drop chances** (e.g. "22.17% drop") on item cards and in item details.
-- **Equip by link**: in Gear profiles, paste a Wowhead link (`https://www.wowhead.com/forever/item=11669/...`) or just an item ID into a slot's text box. The item and its stats are looked up automatically.
+- **Equip by link**: in Gear, click a slot and paste a Wowhead link (`https://www.wowhead.com/forever/item=11669/...`) or just an item ID. The item and its stats are looked up automatically.
 
 Priority of stat sources: in-game export (`/pte`) > Wowhead > guide text.
+
+## Adding items as the guides grow
+
+**In the tracker** (no code): Items → **Add items**.
+- **One item**: paste a Wowhead WoW Forever link or item ID, pick the profiles, role and priority, optionally type the source. Name, slot, stats and drop chance come from Wowhead.
+- **Scan a guide page**: open the guide in your browser, press Ctrl+U (view source), Ctrl+A, Ctrl+C, and paste. Every Wowhead item link is found, items already in the tracker are skipped, items that don't exist in WoW Forever yet are flagged, and you add the rest in one go.
+
+Items you add are saved with your progress, so "Copy progress as text" and Export carry them to your other devices. Remove one from its details panel. (The guide site blocks automated requests, which is why the scan works from pasted page source.)
+
+**In the research database** (permanent, for everyone using the repo): add `I(...)` entries in `build/build_db.py`, run `./build/build.sh`, then `python3 build/verify_ids.py` to check every item ID against Wowhead's WoW Forever names.
 
 ## Compare upgrades against what you wear
 
@@ -48,26 +59,27 @@ The addon is optional now that Wowhead data loads automatically, but it's still 
 
 1. **Install the addon**: copy the `PaladinTrackerExport` folder into the `Interface/AddOns` folder of your WoW Forever installation (the same place your other addons live). It's written for interface 16001 (WoW Forever 1.60.1). If the addon list says "out of date" after a patch, tick "Load out of date AddOns".
 2. **Export your gear**: put on your Retribution set, remove buffs, and type `/pte`. A window opens with the export: press Ctrl+A, then Ctrl+C.
-3. **Import**: in the tracker go to Data & settings → *Import from WoW*, paste, tick **Retribution** only, click Import. Repeat with your AoE and Prot sets, ticking only that profile each time.
+3. **Import**: in the tracker go to Settings and data → *Import from WoW*, paste, tick **Retribution** only, click Import. Repeat with your AoE and Prot sets, ticking only that profile each time.
 4. **Optional:** `/pte items` exports the in-game tooltips for every database item. Normally not needed, since Wowhead data covers this.
 
-Then in **Gear profiles**, each target and alternative shows a badge like `▲ 37.1` (better) or `▼ 4.0` (worse) against what you're wearing in that slot; hover it for the exact stat changes. The card at the top lists the best upgrade for each slot.
+Then in **Gear**, each target and alternative shows a score like `+37.1` (better) or `−4.0` (worse) against what you're wearing in that slot; hover it for the exact stat changes. The card at the top lists the best upgrade for each slot.
 
 **How the score works**: (new item stats - equipped item stats) × weights. Hit, expertise and defense only count up to their caps (Ret: 8% hit, 6.5% expertise; Prot: 8% hit, 6.5% expertise, 440 defense), using the sum of your equipped items plus a "base" (Precision's 3% hit, 300 base + 20 Anticipation defense). Procs, on-use effects and set bonuses are listed but **not** scored, so judge those yourself (Soulforge's 6-piece, Krol'dok's 4-piece, Skullflame, Crest of Retribution).
 
-**The weights are assumptions.** Guides publish only a priority order (Ret: hit to 8% > expertise to 6.5% > spell power > strength = AP > intellect > crit), not numbers. The defaults follow that order; edit them under Data & settings → Comparison weights (JSON), or reset to defaults.
+**The weights are assumptions.** Guides publish only a priority order (Ret: hit to 8% > expertise to 6.5% > spell power > strength = AP > intellect > crit), not numbers. The defaults follow that order; edit them under Settings and data → Comparison weights (JSON), or reset to defaults.
 
 ## Daily use
 
-- **Mark items**: every item has three buttons: `✓ Have` (acquired), `⏳ Farming` (actively working on it), `✕ Skip` (no longer needed). Click again to undo. Acquired status is shared: get Libram of Law once and it counts for Ret and Prot.
-- **Equip**: in Gear profiles, picking an item from a slot's list equips it in that profile only and marks it acquired. Other profiles keep their own equipment.
-- **Item details**: click any item name for stats, how to get it, drop type, whether it's obtainable now, verification level, Wowhead and guide links, other options for that slot, a partial-progress field ("40/75 Reals", "3 Strat runs") and personal notes.
-- **Item database**: filter by spec, slot, source, status, priority, verification, shared items, guide targets only, or hide other-faction items.
-- **Farming planner**: outstanding items grouped by source, then by boss, ranked by a combined value score (priority × which profiles benefit). The top three are starred. Filter by dungeons, questline, quests, Pix Xizzix, professions, world/AH, PvP or reputation. It updates as you mark items.
-- **Questlines**: the Charger chain for your faction and the Tier 0.5 chain. Tick steps as you complete them; track each material separately with − / + / type a number / ✓ to fill. Steps show NPCs, locations, gold, group requirements, needed materials and warnings (including unverified bits like the Scholomance seal order).
-- **Quest check**: for one-time quest rewards (Mark of Fordring, Blackhand's Breadth, Mark of the Chosen and others), checks whether your character already did the quest. Copy line 1 into WoW chat and press Enter, then each following line. Chat prints DONE or not done per quest. Record the result with the buttons (not done / done and have item X / done, took another reward / done, item thrown away). Items you can no longer get are marked **Unobtainable** everywhere, and alternatives stay visible in Gear profiles. For quests without a known ID, paste the number from the Wowhead Forever quest URL into the ID box and it's added to the script.
-- **Dashboard**: overall %, per-profile %, Charger and Tier 0.5 %, target items acquired vs remaining, the next objective, top outstanding and shared upgrades, top farming targets, and fixed gold still to pay vs your gold.
-- **Gold**: fixed fees from the guides, what's variable (unknown market prices), and the Pix Xizzix shopping list in Reals.
+- **Overview** answers "what now": the next items to get, the best instance to run, and your next Charger and Tier 0.5 quest steps (tick them right there). Below that are progress bars, gold, and priority and shared-upgrade lists.
+- **Mark items**: the round button on each row means "I have this". The ⋯ menu marks an item as farming or not needed. Every change shows a toast with **Undo**. Acquired status is shared by all setups.
+- **Item details**: click any item name. A drawer opens with the item's WoW Forever tooltip, status buttons, how it compares with what you wear in each setup, how to get it, drop chance, notes and partial progress, and other options for the slot. The URL changes too (`#/items?item=naglering`), so the back button and bookmarks work. Esc closes it.
+- **Gear**: switch between Retribution, AoE farming and Protection. Click a slot to pick what you wear from a searchable list (sorted by upgrade value), paste a Wowhead link, or type a name. Each guide target shows its upgrade score against what you wear. "Other options" expand per slot and stay open while you work.
+- **Items**: search, filter by setup, status, slot (more filters: source, priority, confidence, shared, guide targets, other faction), and sort. **Add items** opens a dialog to add one item from a Wowhead link or scan a guide page.
+- **Farming plan**: missing items grouped by source and boss, ranked by value. The top three are marked "Best value".
+- **Questlines**: the Charger chain for your faction and the Tier 0.5 chain, with the next step highlighted, materials counters and gold left.
+- **Quest check**: one-time quest rewards. Copy the lines into WoW chat, then record each result in its dropdown. Items you can no longer get are marked "Can't get anymore" everywhere.
+- **Gold**: fixed fees, market costs to check, and the Pix Xizzix shopping list in Reals.
+- **Keyboard**: `/` or Ctrl+K opens search (arrow keys and Enter pick an item), Esc closes the drawer, dialogs and menus, and menus work with arrow keys.
 
 ### How percentages work
 
@@ -83,9 +95,9 @@ Clearing site data/cookies for local files will erase it, so export a backup now
 
 ## Export / import / reset
 
-- **Export progress JSON** (Data & settings): downloads `paladin-progress-YYYY-MM-DD.json`.
-- **Import progress JSON**: replaces your progress with the file. It never touches the research database. If you accidentally pick `items.json`, it's refused.
-- **Reset progress…**: two confirmations, then clears progress only.
+- **Download backup** (Settings and data): downloads `paladin-progress-YYYY-MM-DD.json`.
+- **Restore from backup**: replaces your progress with the file. It never touches the research database. If you accidentally pick `items.json`, it's refused.
+- **Reset progress**: asks for confirmation, clears progress only, and offers Undo.
 
 ## Progress file format
 
@@ -109,13 +121,13 @@ Clearing site data/cookies for local files will erase it, so export a backup now
 }
 ```
 
-`status` is `farming`, `acquired` or `notneeded` (no entry means needed). Items marked from Quest check also carry `unobtainable` (the reason) and `setBy` (the quest that set it, so "Not done yet" can undo it). `game` holds what the addon exported (character sheet and tooltip lines by item ID); `equipped.<profile>.<slot>.gid` is the in-game item ID. `weights` is null for the defaults or your edited weights. `rq` holds quest-check results (`state`: empty, `took:<itemId>`, `other` or `lost`) and any quest IDs you pasted (`qid`). Item ids are the slugs in `items.json`. Slot keys: head, neck, shoulders, back, chest, wrists, hands, waist, legs, feet, ring1, ring2, trinket1, trinket2, weapon, offhand, relic.
+`status` is `farming`, `acquired` or `notneeded` (no entry means needed). Items marked from Quest check also carry `unobtainable` (the reason) and `setBy` (the quest that set it, so "Not done yet" can undo it). `game` holds what the addon exported (character sheet and tooltip lines by item ID); `equipped.<profile>.<slot>.gid` is the in-game item ID. `weights` is null for the defaults or your edited weights. `customItems` holds items you added (same fields as database items, ids like `wh-19406`). `rq` holds quest-check results (`state`: empty, `took:<itemId>`, `other` or `lost`) and any quest IDs you pasted (`qid`). Item ids are the slugs in `items.json`. Slot keys: head, neck, shoulders, back, chest, wrists, hands, waist, legs, feet, ring1, ring2, trinket1, trinket2, weapon, offhand, relic.
 
 ## Updating the research database
 
 Two ways:
 
-1. **No tools**: edit `items.json` in a text editor, then in the tracker go to Data & settings → **Load updated items.json**. It's stored separately from your progress (key `wowf-paladin-db-override-v1`); **Revert to embedded** undoes it. Keep item `id`s stable or progress for renamed items won't match.
+1. **No tools**: edit `items.json` in a text editor, then in the tracker go to Settings and data → **Load updated items.json**. It's stored separately from your progress (key `wowf-paladin-db-override-v1`); **Use the built-in database** undoes it. Keep item `id`s stable or progress for renamed items won't match.
 2. **Rebuild**: edit `build/build_db.py` (each item is one `I(...)` call; target sets are in `PROFILES`, quests in `QUESTLINES`, costs in `GOLD`), then run `./build/build.sh`. It validates that every target-set item exists, matches its slot and belongs to that profile, then regenerates `items.json` and `tracker.html`.
 
 Item fields: `id`, `name`, `slot`, `profiles` (`{ret|aoe|prot: role}`; roles bis, realistic, alt, budget, swap, prereq, avoid, bv, defcap, enh), `priority`, `source` (`group`, `type`, `boss`, `how`, `dropType`), `stats`, `why`, `notes`, `faction` (`both`/`A`/`H`), `verification` (`guide`/`verified`/`unverified`/`rec`), `sources` (keys into `meta.sources`), `availableNow`, `cost`, `hit`, `defense`, `blockValue`, `wowheadId`, `link`.

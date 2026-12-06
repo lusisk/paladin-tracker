@@ -362,6 +362,17 @@ for nm, wid, note, pf in [
 ]:
     I(nm, "Enhancement", pf, "Medium", "Enchants & consumables", "consumable", note, wid=wid, src=[A] + ([P] if "prot" in pf else []), avail="Yes, now (AH/crafters; prices unknown).", drop="Crafted / AH")
 
+# ---------------------------------------------------------------- IDs for items the guides list without IDs in my first pass
+# Taken from the Ret guide's Wowhead links / Lightforge set listing, and verified: Wowhead's WoW Forever
+# tooltip API returns exactly this item name for each ID (see build/verify_ids.py).
+_EXTRA = json.load(open(os.path.join(os.path.dirname(__file__), "extra_ids.json")))
+for _it in ITEMS:
+    if not _it["wowheadId"] and _it["name"] in _EXTRA:
+        _it["wowheadId"] = _EXTRA[_it["name"]]; _it["link"] = WH.format(_it["wowheadId"])
+for _it in ITEMS:
+    if _it["name"] == "Enchant Necklace - Deflection": _it["spellId"] = 1249060; _it["link"] = "https://www.wowhead.com/forever/spell=1249060"
+    if _it["name"] == "Enchant Bracer - Superior Deflection": _it["spellId"] = 1248665; _it["link"] = "https://www.wowhead.com/forever/spell=1248665"
+
 # ---------------------------------------------------------------- ONE-TIME REWARD QUESTS (for the in-game completion check)
 CLASSIC_ID = "Classic quest ID. Forever kept Classic IDs for the quests checked (e.g. the Charger chain), so this should work, but it is not confirmed for this quest."
 def RQ(rid, name, rewards, *, qid=None, faction="both", other=None, giver=None, loss=None, notes="", src=None, idver=None):
@@ -557,10 +568,10 @@ GOLD = {
 }
 
 DB = {
-  "meta": {"name": "WoW Forever Paladin progression database", "version": "1.2.0", "researched": "2026-12-06",
+  "meta": {"name": "WoW Forever Paladin progression database", "version": "1.3.0", "researched": "2026-12-06",
            "verificationLevels": {"guide": "Stated in a ConquestCapped guide", "verified": "Stated in a guide and cross-checked with a second source", "rec": "Tracker author's recommendation", "unverified": "Listed by a guide without details, or not confirmed for Forever"},
            "caveats": [
-             "All 136 item IDs were checked against Wowhead's WoW Forever tooltip data (names match). Item stats in this file are the guides' text; the tracker loads live WoW Forever stats and drop chances from Wowhead.",
+             "All item IDs were checked against Wowhead's WoW Forever tooltip data (names match). Item stats in this file are the guides' text; the tracker loads live WoW Forever stats and drop chances from Wowhead.",
              "Drop chances shown in the tracker come from Wowhead's WoW Forever data (player-reported samples). Figures in this file are the guides' own.",
              "Classic-era source hints are marked UNVERIFIED and should not be trusted for Forever until checked.",
              "Priorities are the tracker's recommendation for Ret > AoE > Prot > Mount, not the guides'.",
