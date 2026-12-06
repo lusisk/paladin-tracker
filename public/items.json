@@ -1,7 +1,7 @@
 {
  "meta": {
   "name": "WoW Forever Paladin progression database",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "researched": "2026-12-06",
   "verificationLevels": {
    "guide": "Stated in a ConquestCapped guide",
@@ -10,7 +10,7 @@
    "unverified": "Listed by a guide without details, or not confirmed for Forever"
   },
   "caveats": [
-   "All 136 item IDs were checked against Wowhead's WoW Forever tooltip data (names match). Item stats in this file are the guides' text; the tracker loads live WoW Forever stats and drop chances from Wowhead.",
+   "All item IDs were checked against Wowhead's WoW Forever tooltip data (names match). Item stats in this file are the guides' text; the tracker loads live WoW Forever stats and drop chances from Wowhead.",
    "Drop chances shown in the tracker come from Wowhead's WoW Forever data (player-reported samples). Figures in this file are the guides' own.",
    "Classic-era source hints are marked UNVERIFIED and should not be trusted for Forever until checked.",
    "Priorities are the tracker's recommendation for Ret > AoE > Prot > Mount, not the guides'."
@@ -427,8 +427,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Bracers"
+   "wowheadId": 16722,
+   "link": "https://www.wowhead.com/forever/item=16722"
   },
   {
    "id": "lightforge-belt",
@@ -460,8 +460,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Belt"
+   "wowheadId": 16723,
+   "link": "https://www.wowhead.com/forever/item=16723"
   },
   {
    "id": "lightforge-gauntlets",
@@ -493,8 +493,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Gauntlets"
+   "wowheadId": 16724,
+   "link": "https://www.wowhead.com/forever/item=16724"
   },
   {
    "id": "lightforge-boots",
@@ -526,8 +526,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Boots"
+   "wowheadId": 16725,
+   "link": "https://www.wowhead.com/forever/item=16725"
   },
   {
    "id": "lightforge-legplates",
@@ -559,8 +559,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Legplates"
+   "wowheadId": 16728,
+   "link": "https://www.wowhead.com/forever/item=16728"
   },
   {
    "id": "lightforge-spaulders",
@@ -592,8 +592,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Spaulders"
+   "wowheadId": 16729,
+   "link": "https://www.wowhead.com/forever/item=16729"
   },
   {
    "id": "lightforge-helm",
@@ -625,8 +625,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Helm"
+   "wowheadId": 16727,
+   "link": "https://www.wowhead.com/forever/item=16727"
   },
   {
    "id": "lightforge-breastplate",
@@ -658,8 +658,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Lightforge+Breastplate"
+   "wowheadId": 16726,
+   "link": "https://www.wowhead.com/forever/item=16726"
   },
   {
    "id": "soulforge-bracers",
@@ -1236,8 +1236,8 @@
    "hit": 1,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Beads+of+Ogre+Might",
+   "wowheadId": 22150,
+   "link": "https://www.wowhead.com/forever/item=22150",
    "rewardQuests": [
     "falrins-vendetta"
    ]
@@ -1270,8 +1270,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Amulet+of+the+Darkmoon"
+   "wowheadId": 19491,
+   "link": "https://www.wowhead.com/forever/item=19491"
   },
   {
    "id": "star-of-mystaria",
@@ -1301,8 +1301,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Star+of+Mystaria"
+   "wowheadId": 12103,
+   "link": "https://www.wowhead.com/forever/item=12103"
   },
   {
    "id": "pendant-of-celerity",
@@ -1332,8 +1332,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Pendant+of+Celerity"
+   "wowheadId": 22340,
+   "link": "https://www.wowhead.com/forever/item=22340"
   },
   {
    "id": "lionheart-helm",
@@ -1427,8 +1427,8 @@
    "hit": 2,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Mask+of+the+Unforgiven"
+   "wowheadId": 13404,
+   "link": "https://www.wowhead.com/forever/item=13404"
   },
   {
    "id": "scarlet-executioner-s-guise",
@@ -1458,8 +1458,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Scarlet+Executioner%27s+Guise"
+   "wowheadId": 284086,
+   "link": "https://www.wowhead.com/forever/item=284086"
   },
   {
    "id": "eye-of-rend",
@@ -1489,8 +1489,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Eye+of+Rend"
+   "wowheadId": 12587,
+   "link": "https://www.wowhead.com/forever/item=12587"
   },
   {
    "id": "highlander-s-lamellar-spaulders",
@@ -1520,8 +1520,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Highlander%27s+Lamellar+Spaulders"
+   "wowheadId": 20058,
+   "link": "https://www.wowhead.com/forever/item=20058"
   },
   {
    "id": "defiler-s-lamellar-spaulders",
@@ -1551,8 +1551,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Defiler%27s+Lamellar+Spaulders"
+   "wowheadId": 20184,
+   "link": "https://www.wowhead.com/forever/item=20184"
   },
   {
    "id": "truestrike-shoulders",
@@ -1582,8 +1582,8 @@
    "hit": 1.5,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Truestrike+Shoulders"
+   "wowheadId": 12927,
+   "link": "https://www.wowhead.com/forever/item=12927"
   },
   {
    "id": "arcanoweave-cloak",
@@ -1679,8 +1679,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Cloak+of+the+Honor+Guard"
+   "wowheadId": 20073,
+   "link": "https://www.wowhead.com/forever/item=20073"
   },
   {
    "id": "deathguard-s-cloak",
@@ -1710,8 +1710,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Deathguard%27s+Cloak"
+   "wowheadId": 20068,
+   "link": "https://www.wowhead.com/forever/item=20068"
   },
   {
    "id": "cape-of-the-black-baron",
@@ -1741,8 +1741,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Cape+of+the+Black+Baron"
+   "wowheadId": 13340,
+   "link": "https://www.wowhead.com/forever/item=13340"
   },
   {
    "id": "timbermaw-tunic",
@@ -1772,8 +1772,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Timbermaw+Tunic"
+   "wowheadId": 252484,
+   "link": "https://www.wowhead.com/forever/item=252484"
   },
   {
    "id": "savage-gladiator-chain",
@@ -1803,8 +1803,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Savage+Gladiator+Chain"
+   "wowheadId": 11726,
+   "link": "https://www.wowhead.com/forever/item=11726"
   },
   {
    "id": "berserker-bracers",
@@ -1834,8 +1834,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Berserker+Bracers"
+   "wowheadId": 19578,
+   "link": "https://www.wowhead.com/forever/item=19578"
   },
   {
    "id": "battleborn-armbraces",
@@ -1865,8 +1865,8 @@
    "hit": 1,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Battleborn+Armbraces"
+   "wowheadId": 12936,
+   "link": "https://www.wowhead.com/forever/item=12936"
   },
   {
    "id": "spike-crested-bracers",
@@ -1896,8 +1896,8 @@
    "hit": 0.9,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Spike+Crested+Bracers"
+   "wowheadId": 280061,
+   "link": "https://www.wowhead.com/forever/item=280061"
   },
   {
    "id": "storm-gauntlets",
@@ -1958,8 +1958,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Raider+Gauntlets"
+   "wowheadId": 272095,
+   "link": "https://www.wowhead.com/forever/item=272095"
   },
   {
    "id": "devilsaur-gauntlets",
@@ -1989,8 +1989,8 @@
    "hit": 1,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Devilsaur+Gauntlets"
+   "wowheadId": 15063,
+   "link": "https://www.wowhead.com/forever/item=15063"
   },
   {
    "id": "vindicator-s-belt",
@@ -2054,8 +2054,8 @@
    "hit": 1,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Brigam+Girdle"
+   "wowheadId": 13142,
+   "link": "https://www.wowhead.com/forever/item=13142"
   },
   {
    "id": "champion-s-legplates",
@@ -2149,8 +2149,8 @@
    "hit": 1,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Outrider%27s+Plate+Legguards"
+   "wowheadId": 22651,
+   "link": "https://www.wowhead.com/forever/item=22651"
   },
   {
    "id": "legplates-of-reinforced-crystal",
@@ -2180,8 +2180,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Legplates+of+Reinforced+Crystal"
+   "wowheadId": 280024,
+   "link": "https://www.wowhead.com/forever/item=280024"
   },
   {
    "id": "devilsaur-leggings",
@@ -2211,8 +2211,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Devilsaur+Leggings"
+   "wowheadId": 15062,
+   "link": "https://www.wowhead.com/forever/item=15062"
   },
   {
    "id": "furbolg-berserker-s-boots",
@@ -2242,8 +2242,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Furbolg+Berserker%27s+Boots"
+   "wowheadId": 287033,
+   "link": "https://www.wowhead.com/forever/item=287033"
   },
   {
    "id": "battlechaser-s-greaves",
@@ -2273,8 +2273,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Battlechaser%27s+Greaves"
+   "wowheadId": 12555,
+   "link": "https://www.wowhead.com/forever/item=12555"
   },
   {
    "id": "channeler-s-ring",
@@ -2622,8 +2622,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Hand+of+Justice"
+   "wowheadId": 11815,
+   "link": "https://www.wowhead.com/forever/item=11815"
   },
   {
    "id": "counterattack-lodestone",
@@ -2653,8 +2653,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Counterattack+Lodestone"
+   "wowheadId": 18537,
+   "link": "https://www.wowhead.com/forever/item=18537"
   },
   {
    "id": "seal-of-the-dawn",
@@ -2684,8 +2684,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Seal+of+the+Dawn",
+   "wowheadId": 13209,
+   "link": "https://www.wowhead.com/forever/item=13209",
    "rewardQuests": [
     "active-agent"
    ]
@@ -2718,8 +2718,8 @@
    "hit": 0.7,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Rune+of+the+Guard+Captain",
+   "wowheadId": 19120,
+   "link": "https://www.wowhead.com/forever/item=19120",
    "rewardQuests": [
     "job-opening"
    ]
@@ -2752,8 +2752,8 @@
    "hit": 0.7,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Cleansed+Vilebranch+Medallion"
+   "wowheadId": 270275,
+   "link": "https://www.wowhead.com/forever/item=270275"
   },
   {
    "id": "burst-of-knowledge",
@@ -2783,8 +2783,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Burst+of+Knowledge"
+   "wowheadId": 11832,
+   "link": "https://www.wowhead.com/forever/item=11832"
   },
   {
    "id": "nightfall",
@@ -3031,8 +3031,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Darkspear+Raider%27s+Reaper"
+   "wowheadId": 272079,
+   "link": "https://www.wowhead.com/forever/item=272079"
   },
   {
    "id": "arcanite-reaper",
@@ -3160,8 +3160,8 @@
    "hit": null,
    "defense": null,
    "blockValue": null,
-   "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Libram+of+Invocation"
+   "wowheadId": 249442,
+   "link": "https://www.wowhead.com/forever/item=249442"
   },
   {
    "id": "museum-keeper-s-chain",
@@ -5994,7 +5994,8 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Enchant+Necklace+-+Deflection"
+   "link": "https://www.wowhead.com/forever/spell=1249060",
+   "spellId": 1249060
   },
   {
    "id": "enchant-bracer-superior-deflection",
@@ -6027,7 +6028,8 @@
    "defense": null,
    "blockValue": null,
    "wowheadId": null,
-   "link": "https://www.wowhead.com/forever/search?q=Enchant+Bracer+-+Superior+Deflection"
+   "link": "https://www.wowhead.com/forever/spell=1248665",
+   "spellId": 1248665
   },
   {
    "id": "enchant-gloves-agility",
