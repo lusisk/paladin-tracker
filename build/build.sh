@@ -15,6 +15,16 @@ db = json.loads(db)
 ids = sorted({i["wowheadId"] for i in db["items"] if i.get("wowheadId")})
 open("addon/PaladinTrackerExport/ItemIDs.lua", "w").write("-- Generated from items.json by build/build.sh. Item IDs the tracker can compare.\nPaladinTrackerItemIDs = {\n" + ",\n".join(", ".join(str(x) for x in ids[i:i+12]) for i in range(0, len(ids), 12)) + ",\n}\n")
 print("addon item list:", len(ids))
+qids = set()
+for q in db.get("rewardQuests", []):
+    if q.get("questId"): qids.add(q["questId"])
+    if q.get("lossCheck"): qids.add(q["lossCheck"]["questId"])
+for ql in db["questlines"].values():
+    for st in ql["steps"]:
+        if st.get("questId"): qids.add(st["questId"])
+qids = sorted(qids)
+open("addon/PaladinTrackerExport/QuestIDs.lua", "w").write("-- Generated from items.json by build/build.sh. Quest IDs /pte checks (reward quests and questline steps).\nPaladinTrackerQuestIDs = {\n" + ",\n".join(", ".join(str(x) for x in qids[i:i+12]) for i in range(0, len(qids), 12)) + ",\n}\n")
+print("addon quest list:", len(qids))
 import os, shutil, zipfile
 os.makedirs("public/downloads", exist_ok=True)
 shutil.copyfile("tracker.html", "public/index.html")

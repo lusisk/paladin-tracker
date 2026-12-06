@@ -8349,30 +8349,91 @@ function topUpgrades(pk,limit){
   const best={}; out.forEach(x=>{ const k=x.pos; if(!best[k]||best[k].c.score<x.c.score) best[k]=x; });
   return Object.values(best).sort((a,b)=>b.c.score-a.c.score).slice(0,limit);
 }
-function importGame(text, profiles){
-  let d; try{ d=JSON.parse(text.trim()); }catch(e){ return "That isn't a valid export. Copy the whole text from the /pte window (Ctrl+A, Ctrl+C)."; }
-  if(!d||d.pte!==1) return "That isn't a Paladin Tracker Export.";
+function gameGear(list){ return (list||[]).filter(x=>x&&x.slot&&x.id); }
+function sameGear(a,b){ const k=l=>gameGear(l).map(x=>x.slot+":"+x.id).sort().join(","); return k(a)===k(b); }
+function applyGearTo(pk, list, byWid){
+  P.equipped[pk]={};
+  gameGear(list).forEach(x=>{ P.game.items[x.id]={name:x.name,lines:x.lines,link:x.link};
+    if(!DB.profiles[pk].positions.includes(x.slot)) return; const it=byWid[x.id];
+    P.equipped[pk][x.slot]={gid:x.id, itemId:it?it.id:undefined, custom:x.name}; });
+}
+// wearAs: "auto" | "ret" | "aoe" | "prot" | "none" (only used for the full export)
+function importGame(text, profiles, wearAs){
+  let d; try{ d=JSON.parse(text.trim()); }catch(e){ return {ok:false, msg:"That isn't a valid export. Copy the whole text from the /pte window (Ctrl+A, Ctrl+C)."}; }
+  if(!d||(d.pte!==1&&d.pte!==2)) return {ok:false, msg:"That isn't a Paladin Tracker Export."};
   P.game=P.game||{items:{}}; P.game.items=P.game.items||{};
-  if(d.kind==="items"){ (d.items||[]).forEach(x=>{ P.game.items[x.id]={name:x.name,lines:x.lines}; }); P.game.itemsAt=new Date().toISOString(); save(); return `Imported tooltips for ${(d.items||[]).length} items.`; }
+  const byWid={}; DB.items.forEach(it=>{ if(it.wowheadId) byWid[it.wowheadId]=it; });
+  if(d.kind==="items"){ (d.items||[]).forEach(x=>{ P.game.items[x.id]={name:x.name,lines:x.lines}; }); P.game.itemsAt=new Date().toISOString(); save(); return {ok:true, msg:`Imported tooltips for ${(d.items||[]).length} items.`}; }
   if(d.kind==="equipped"){
     P.game.character=d.character||null; P.game.importedAt=new Date().toISOString();
-    const byWid={}; DB.items.forEach(it=>{ if(it.wowheadId) byWid[it.wowheadId]=it; });
-    let n=0;
-    (d.equipped||[]).forEach(x=>{ P.game.items[x.id]={name:x.name,lines:x.lines,link:x.link};
-      profiles.forEach(pk=>{ if(!DB.profiles[pk].positions.includes(x.slot)) return; const it=byWid[x.id];
-        P.equipped[pk]=P.equipped[pk]||{}; P.equipped[pk][x.slot]={gid:x.id, itemId:it?it.id:undefined, custom:x.name};
-        if(it) P.items[it.id]={...(P.items[it.id]||{}),status:"acquired"}; });
-      n++; });
-    save(); return `Imported ${n} equipped items into ${profiles.map(p=>PNAME[p]).join(", ")||"no profile"}.`;
+    profiles.forEach(pk=>applyGearTo(pk, d.equipped, byWid));
+    gameGear(d.equipped).forEach(x=>{ const it=byWid[x.id]; if(it) P.items[it.id]={...(P.items[it.id]||{}),status:"acquired"}; });
+    save(); return {ok:true, msg:`Imported ${gameGear(d.equipped).length} equipped items into ${profiles.map(p=>PNAME[p]).join(", ")||"no profile"}.`};
   }
-  return "Unknown export type.";
+  if(d.kind!=="full") return {ok:false, msg:"Unknown export type."};
+
+  const lines=[]; const sets=d.sets||{};
+  P.game.character=d.character||null; P.game.importedAt=new Date().toISOString();
+  if(d.character&&d.character.faction&&!P.settings.faction){ const f={Alliance:"A",Horde:"H"}[d.character.faction]; if(f){ P.settings.faction=f; lines.push(`Faction set to ${d.character.faction}.`); } }
+  if(d.character&&typeof d.character.gold==="number"){ P.settings.gold=d.character.gold; lines.push(`Gold on hand: ${d.character.gold}g.`); }
+
+  // gear sets
+  const setDone=[];
+  ["ret","aoe","prot"].forEach(pk=>{ const s=sets[pk]; if(!s) return; applyGearTo(pk, s.items, byWid); setDone.push(`${PNAME[pk]} (${s.source||"saved"})`); });
+  let wear=wearAs||"auto";
+  if(wear==="auto"){ const matches=["ret","aoe","prot"].some(pk=>sets[pk]&&sameGear(sets[pk].items,d.equipped)); wear = (!matches && !sets.ret) ? "ret" : "none"; }
+  if(wear!=="none" && DB.profiles[wear] && gameGear(d.equipped).length){ applyGearTo(wear, d.equipped, byWid); setDone.push(`${PNAME[wear]} (what you're wearing)`); }
+  lines.push(setDone.length ? `Gear: ${setDone.join(", ")}.` : "Gear: no sets saved. In game, wear a set and type /pte save ret (or aoe, prot).");
+
+  // what you own: equipped, sets, bags, bank
+  const own={}, add=(id,n,where)=>{ own[id]=own[id]||{bags:0,bank:0,worn:0}; own[id][where]+=n; };
+  gameGear(d.equipped).forEach(x=>add(x.id,1,"worn"));
+  Object.values(sets).forEach(s=>gameGear(s.items).forEach(x=>{ if(!own[x.id]) add(x.id,0,"worn"); }));
+  (d.bags||[]).forEach(([id,n])=>add(id,n,"bags"));
+  const bankSeen=!!(d.bank&&d.bank.items); if(bankSeen) d.bank.items.forEach(([id,n])=>add(id,n,"bank"));
+  P.game.inv={ own, bankAt: bankSeen&&d.bank.scannedAt ? new Date(d.bank.scannedAt*1000).toISOString() : null, at:new Date().toISOString() };
+  if(!bankSeen) lines.push("Bank: not included yet. Open your bank once in game, then run /pte again.");
+
+  // questline materials and steps
+  const q=d.quests||{}; let steps=0, mats=0;
+  Object.entries(DB.questlines).forEach(([qk,ql])=>{ if(!factionOk(ql)) return;
+    P.quests[qk]=P.quests[qk]||{steps:{},mats:{}};
+    ql.steps.forEach(st=>{ if(st.questId&&q[st.questId]===true&&!P.quests[qk].steps[st.id]){ P.quests[qk].steps[st.id]=true; steps++; } });
+    ql.materials.forEach(m=>{ if(!m.wowheadId) return;
+      const used=ql.steps.some(st=>(st.materials||[]).includes(m.id)&&P.quests[qk].steps[st.id]); if(used) return;
+      const o=own[m.wowheadId]; const n=o?o.bags+o.bank:0; if((P.quests[qk].mats[m.id]||0)!==n){ P.quests[qk].mats[m.id]=n; mats++; } });
+  });
+  if(steps) lines.push(`Questlines: ${steps} step${steps===1?"":"s"} ticked off.`);
+  if(mats) lines.push(`Materials: ${mats} count${mats===1?"":"s"} updated from your bags${bankSeen?" and bank":""}.`);
+
+  // one-time reward quests
+  const rqOut={done:0,gone:0,bank:0};
+  (DB.rewardQuests||[]).forEach(rq=>{ if(!factionOk(rq)) return; const qid=rqQid(rq); if(!qid||!(qid in q)) return;
+    const cur=P.rq[rq.id]||{}, manual=cur.state&&!cur.auto;
+    if(q[qid]===false){ if(cur.state&&cur.auto) applyRq(rq,"notdone",{quiet:true}); return; }
+    rqOut.done++;
+    const took=rq.rewards.find(r=>ITEM[r]&&ITEM[r].wowheadId&&own[ITEM[r].wowheadId]);
+    if(took){ if(cur.state!=="took:"+took) applyRq(rq,"took:"+took,{quiet:true,auto:true}); return; }
+    if(manual) return;
+    if(rq.lossCheck&&q[rq.lossCheck.questId]===true){ applyRq(rq,"lost",{quiet:true,auto:true}); rqOut.gone++; return; }
+    if(bankSeen){ applyRq(rq,"gone",{quiet:true,auto:true}); rqOut.gone++; }
+    else { applyRq(rq,"checkbank",{quiet:true,auto:true}); rqOut.bank++; }
+  });
+  lines.push(`Reward quests: ${rqOut.done} of ${Object.keys(q).length?(DB.rewardQuests||[]).filter(r=>factionOk(r)&&rqQid(r)&&(rqQid(r) in q)).length:0} already done`+(rqOut.gone?`, ${rqOut.gone} with the reward gone (marked Can't get anymore)`:"")+(rqOut.bank?`, ${rqOut.bank} to confirm once your bank is included`:"")+".");
+  let newly=0;
+  Object.keys(own).forEach(wid=>{ const it=byWid[wid]; if(!it) return; const e=P.items[it.id]||{};
+    if(e.status!=="acquired"){ newly++; P.items[it.id]={...e,status:"acquired"}; delete P.items[it.id].unobtainable; delete P.items[it.id].setBy; } });
+  lines.splice(lines.findIndex(l=>l.startsWith("Gear:"))+1,0,`Items: ${newly} tracked item${newly===1?"":"s"} newly marked as Have (from what you wear, your bags${bankSeen?" and bank":""}).`);
+  P.game.lastImport={at:new Date().toISOString(), lines};
+  save(); return {ok:true, msg:"Imported from WoW", lines};
 }
 
 /* ================= reward quest check ================= */
 function rqById(id){ return (DB.rewardQuests||[]).find(q=>q.id===id); }
 function rqState(id){ return (P.rq[id]&&P.rq[id].state)||""; }
 function rqQid(q){ const o=P.rq[q.id]&&P.rq[q.id].qid; return o?parseInt(o):q.questId; }
-function rqResolved(it){ return (it.rewardQuests||[]).some(q=>rqState(q)); }
+function rqResolved(it){ return (it.rewardQuests||[]).some(q=>rqState(q)&&rqState(q)!=="checkbank"); }
+function rqNeedsBank(it){ return (it.rewardQuests||[]).some(q=>rqState(q)==="checkbank"); }
 const QC_FN = 'local f=C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted ';
 const QC_SETUP = '/run QRC=function(t)'+QC_FN+'for q,n in pairs(t)do print(n..": "..(f(q) and "DONE" or "not done"))end end';
 function luaStr(x){ return '"'+String(x).replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"'; }
@@ -8390,14 +8451,16 @@ function qcLines(){
   flush(); return lines;
 }
 function qcSingle(id,name){ return '/run '+QC_FN+'print('+luaStr(name)+',f('+id+'))'; }
-function applyRq(q, out){
+function applyRq(q, out, opts={}){
   // undo anything this quest set before
   Object.keys(P.items).forEach(id=>{ const e=P.items[id]; if(e.setBy===q.id){ delete e.setBy; delete e.unobtainable; if(e.status==="notneeded"||e.status==="acquired") delete e.status; if(!e.status&&!e.note&&!e.progress) delete P.items[id]; } });
-  P.rq[q.id]=P.rq[q.id]||{}; P.rq[q.id].state = out==="notdone" ? "" : out;
+  P.rq[q.id]=P.rq[q.id]||{}; P.rq[q.id].state = out==="notdone" ? "" : out; if(opts.auto) P.rq[q.id].auto=true; else delete P.rq[q.id].auto;
   const mark=(id,status,why)=>{ P.items[id]=P.items[id]||{}; if(P.items[id].status==="acquired"&&status!=="acquired") return; P.items[id].status=status; P.items[id].setBy=q.id; if(why) P.items[id].unobtainable=why; };
   if (out.startsWith("took:")){ const took=out.slice(5); q.rewards.forEach(r=> r===took ? mark(r,"acquired") : mark(r,"notneeded",`You took ${ITEM[took]?ITEM[took].name:"another reward"} from ${q.name} (one choice per character).`)); }
   else if (out==="lost") q.rewards.forEach(r=>mark(r,"notneeded",`${q.name} is already completed and the reward is gone. Quest rewards can't be re-earned.`));
   else if (out==="other") q.rewards.forEach(r=>mark(r,"notneeded",`You took a different reward from ${q.name}.`));
+  else if (out==="gone") q.rewards.forEach(r=>mark(r,"notneeded",`${q.name} is done, and none of its rewards are in your gear, bags or bank (checked by the addon). Quest rewards can't be re-earned.`));
+  if(opts.quiet) return;
   save("Saved quest result"); render();
 }
 
@@ -8537,8 +8600,11 @@ function statusChips(it){
   else if (pd.progress) out.push(`<span class="chip">${esc(pd.progress)}</span>`);
   if (isEquippedAnywhere(it.id).length) out.push(`<span class="chip accent" title="Equipped in ${esc(isEquippedAnywhere(it.id).map(p=>PNAME[p]).join(", "))}">Equipped</span>`);
   if (pd.unobtainable) out.push(`<span class="chip bad" title="${esc(pd.unobtainable)}">Can't get anymore</span>`);
+  else if (rqNeedsBank(it) && s!=="acquired") out.push(`<span class="chip warn" title="You've done the quest but the reward isn't in your gear or bags. Open your bank in game, then /pte and import again.">Quest done: check bank</span>`);
   else if ((it.rewardQuests||[]).length && !rqResolved(it) && s!=="acquired") out.push(`<a class="chip warn" href="${hrefFor("qcheck")}" title="One-time quest reward. Check in game whether you already did the quest.">Quest reward: check</a>`);
   if (!factionOk(it)) out.push(`<span class="chip">${it.faction==="A"?"Alliance only":"Horde only"}</span>`);
+  const o=it.wowheadId&&P.game&&P.game.inv&&P.game.inv.own[it.wowheadId];
+  if (o&&!o.worn&&!o.bags&&o.bank) out.push(`<span class="chip" title="Found in your bank by the addon">In bank</span>`);
   if (it.custom) out.push(`<span class="chip">Added by you</span>`);
   return out.join("");
 }
@@ -8960,16 +9026,18 @@ function viewQuestCheck(){
   const qs=(DB.rewardQuests||[]).filter(factionOk), lines=qcLines();
   const codeRow=(t,i)=>`<div class="row" style="align-items:stretch;flex-wrap:nowrap"><code class="block" id="qcl${i}" style="flex:1">${esc(t)}</code><button type="button" class="btn sm" data-act="copy" data-src="qcl${i}" aria-label="Copy line">${svg("copy")}Copy</button></div>`;
   return `<section class="panel" aria-labelledby="h-qc"><header><h2 id="h-qc">Did you already do these quests?</h2><p>Quest rewards can't be earned twice. Check before you farm for one.</p></header>
+    <p class="note small" style="margin-bottom:12px">With the addon, <code>/pte</code> checks all of these for you and fills in the results below when you <a href="${hrefFor("data")}">import it</a>. It also looks for the reward in your gear, bags and bank. Quests with an unknown ID still need a manual check.</p>
+    <details data-key="qc-manual"><summary class="small" style="cursor:pointer;margin-bottom:8px">Check without the addon (chat commands)</summary>
     <ol class="steps" style="margin-bottom:10px">
       <li><span></span><div><b>Paste the first line into WoW chat</b><div class="small muted">It sets up a helper until your next /reload or logout.</div></div></li>
       <li><span></span><div><b>Paste each following line</b><div class="small muted">Chat prints DONE or not done for each quest. Each line fits WoW's 255-character limit, so you can save them as macros too.</div></div></li>
       <li><span></span><div><b>Record the result below</b><div class="small muted">Items you can no longer get are marked everywhere in the tracker.</div></div></li>
     </ol>
     <div class="stack">${lines.map((t,i)=>codeRow(t,i)).join("")}</div>
-    <p class="xs dim" style="margin-top:8px">Uses C_QuestLog.IsQuestFlaggedCompleted, falling back to the older IsQuestFlaggedCompleted. "not done" also appears for a wrong ID, so be careful with IDs marked as unconfirmed.</p></section>
+    <p class="xs dim" style="margin-top:8px">Uses C_QuestLog.IsQuestFlaggedCompleted, falling back to the older IsQuestFlaggedCompleted. "not done" also appears for a wrong ID, so be careful with IDs marked as unconfirmed.</p></details></section>
   <section class="panel flush" aria-labelledby="h-qcl"><header><h2 id="h-qcl">Quests with rewards you track</h2><p>${qs.length} quests</p></header>
    <div style="padding:0 var(--s5) var(--s3)">${qs.map(q=>{ const st=rqState(q.id), qid=rqQid(q);
-     const opts=[["notdone","Not done yet"],...q.rewards.map(r=>["took:"+r,`Done, I have ${ITEM[r].name}`]),...(q.otherChoices.length?[["other","Done, took another reward"]]:[]),["lost","Done, the item is gone"]];
+     const opts=[["notdone","Not done yet"],...q.rewards.map(r=>["took:"+r,`Done, I have ${ITEM[r].name}`]),...(q.otherChoices.length?[["other","Done, took another reward"]]:[]),["lost","Done, the item is gone"],...(st==="gone"?[["gone","Done, reward not found (from WoW)"]]:[]),...(st==="checkbank"?[["checkbank","Done, check your bank (from WoW)"]]:[])];
      return `<div style="padding:14px 0;border-top:1px solid var(--line)">
        <div class="spread"><div><b>${esc(q.name)}</b>${q.giver?`<div class="xs muted">${esc(q.giver)}</div>`:""}</div>
          <select data-act="rqsel" data-rq="${q.id}" aria-label="Result for ${esc(q.name)}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${(st||"notdone")===v?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
@@ -9021,11 +9089,15 @@ function viewData(){
     <button type="button" class="btn primary" data-act="export">Download backup</button><button type="button" class="btn" data-act="import">Restore from backup</button><button type="button" class="btn danger" data-act="reset">Reset progress</button></div>
     <p class="xs muted" style="margin-top:8px">Restoring replaces your progress only; the item database is never changed.</p>`)}
   ${sec("ingame","Import from WoW",`With the Paladin Tracker Export addon. <a href="downloads/PaladinTrackerExport-addon.zip" download>Download the addon</a>.`,`<div class="stack">
-    <p class="small muted">In game, type /pte to export what you're wearing, or /pte items for every tracked item's tooltip. Copy the window's text and paste it here.</p>
-    <textarea id="gameImport" placeholder='{"pte":1,...}' aria-label="Addon export"></textarea>
-    <div class="row small">Set what I'm wearing for <label class="check"><input type="checkbox" class="gi-p" value="ret" checked> Retribution</label><label class="check"><input type="checkbox" class="gi-p" value="aoe"> AoE farming</label><label class="check"><input type="checkbox" class="gi-p" value="prot"> Protection</label></div>
+    <ol class="small muted" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+      <li>Once per set: wear it and type <code>/pte save ret</code>, <code>/pte save aoe</code> or <code>/pte save prot</code>. Equipment Manager sets with Ret, AoE or Prot in the name work without this.</li>
+      <li>Open your bank once so the addon can see it.</li>
+      <li>Type <code>/pte</code>, press Ctrl+A, Ctrl+C, and paste below.</li></ol>
+    <textarea id="gameImport" placeholder='{"pte":2,...}' aria-label="Addon export"></textarea>
+    <label class="field"><span>What you're wearing right now</span><select id="giWear"><option value="auto">Decide for me (Retribution if you have no saved Ret set)</option><option value="ret">My Retribution gear</option><option value="aoe">My AoE farming gear</option><option value="prot">My Protection gear</option><option value="none">Ignore it, use saved sets only</option></select></label>
+    <details data-key="gi-old"><summary class="xs muted" style="cursor:pointer">Older addon version (1.x)</summary><div class="row small" style="margin-top:6px">Set what I'm wearing for <label class="check"><input type="checkbox" class="gi-p" value="ret" checked> Retribution</label><label class="check"><input type="checkbox" class="gi-p" value="aoe"> AoE farming</label><label class="check"><input type="checkbox" class="gi-p" value="prot"> Protection</label></div></details>
     <div><button type="button" class="btn primary" data-act="gameimport">Import</button></div>
-    <p class="xs muted">Wear one set at a time and tick only that setup. ${Object.keys((P.game&&P.game.items)||{}).length} in-game tooltips stored.</p></div>`)}
+    ${P.game&&P.game.lastImport?`<div class="note small"><b>Last import, ${esc(new Date(P.game.lastImport.at).toLocaleString())}</b><ul style="margin:6px 0 0;padding-left:18px">${P.game.lastImport.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`:""}</div>`)}
   ${sec("weights","Comparison weights",esc(DEFAULT_WEIGHTS._note),`<details data-key="weights"><summary class="small" style="cursor:pointer">Edit weights (JSON)</summary>
     <textarea id="weightsEd" style="min-height:220px;font:12px ui-monospace,Menlo,Consolas,monospace;margin-top:8px">${esc(JSON.stringify(W(),null,1))}</textarea>
     <div class="row" style="margin-top:8px"><button type="button" class="btn" data-act="saveweights">Save weights</button><button type="button" class="btn ghost" data-act="resetweights">Restore defaults</button></div></details>
@@ -9120,7 +9192,9 @@ document.addEventListener("click", async e => {
     [...document.querySelectorAll(".sc-item:checked")].map(x=>+x.value).forEach(wid=>{ const c=customFromWh(wid,{profiles:Object.fromEntries(profs.map(p=>[p,role])),priority:pri}); if(c&&!P.customItems.some(x=>x.wowheadId===wid)){ P.customItems.push(c); n++; } });
     SCAN.ids=SCAN.ids.filter(x=>!P.customItems.some(c=>c.wowheadId===x)); save(); render(); openAddItems("scan"); toast(`Added ${n} item${n===1?"":"s"}`,{undo:()=>restore(snap)}); return; }
   if (a==="whrefresh"){ toast("Reloading item data from Wowhead"); const n=await fetchWowhead(DB.items.map(i=>i.wowheadId).filter(Boolean).concat(...["ret","aoe","prot"].map(pk=>Object.values(P.equipped[pk]||{}).map(x=>x&&x.gid).filter(Boolean))),true); toast(`Loaded ${n} items from Wowhead`); return; }
-  if (a==="gameimport"){ const profs=[...document.querySelectorAll(".gi-p:checked")].map(x=>x.value); const snap=snapshot(); const msg=importGame(document.getElementById("gameImport").value, profs); render(); if(/^Imported/.test(msg)) toast(msg,{undo:()=>restore(snap)}); else uiAlert("Import didn't work", msg); return; }
+  if (a==="gameimport"){ const profs=[...document.querySelectorAll(".gi-p:checked")].map(x=>x.value); const wear=(document.getElementById("giWear")||{}).value||"auto"; const snap=snapshot();
+    const r=importGame(document.getElementById("gameImport").value, profs, wear); if(!r.ok){ uiAlert("Import didn't work", r.msg); return; }
+    render(); toast(r.lines?"Imported from WoW. Summary below.":r.msg,{undo:()=>restore(snap)}); if(r.lines){ const el=document.getElementById("ingame"); if(el) el.scrollIntoView({block:"start"}); } return; }
   if (a==="saveweights"){ try{ const w=JSON.parse(document.getElementById("weightsEd").value); if(!w.ret||!w.prot||!w.aoe) throw new Error("It needs ret, prot and aoe sections."); P.weights=w; save(); render(); toast("Weights saved"); }catch(err){ uiAlert("Weights not saved", "The JSON isn't valid: "+err.message); } return; }
   if (a==="resetweights"){ P.weights=null; save(); render(); toast("Default weights restored"); return; }
   if (a==="mat"||a==="matmax"){ const q=t.dataset.q; P.quests[q]=P.quests[q]||{steps:{},mats:{}}; const m=DB.questlines[q].materials.find(x=>x.id===id);

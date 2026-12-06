@@ -1,16 +1,21 @@
 -- Paladin Tracker Export
--- /pte        export equipped gear + character sheet
--- /pte items  export tooltips for every item in the tracker database (takes a few seconds)
+-- /pte              export everything: gear sets, bags, bank, quest checks (one paste)
+-- /pte save ret     remember what you're wearing as your Retribution set (also: aoe, prot)
+-- /pte sets         list saved sets
+-- /pte clear prot   forget a saved set
+-- /pte items        export tooltips for every tracked item (rarely needed)
 local ADDON = ...
 PaladinTrackerExportDB = PaladinTrackerExportDB or {}
+PaladinTrackerExportCharDB = PaladinTrackerExportCharDB or {}
 
 local SLOTS = {
   {1,"head"},{2,"neck"},{3,"shoulders"},{15,"back"},{5,"chest"},{9,"wrists"},{10,"hands"},{6,"waist"},
   {7,"legs"},{8,"feet"},{11,"ring1"},{12,"ring2"},{13,"trinket1"},{14,"trinket2"},{16,"weapon"},{17,"offhand"},{18,"relic"},
 }
+local SET_NAMES = { ret = "Retribution", aoe = "AoE farming", prot = "Protection" }
 local GII = GetItemInfo or (C_Item and C_Item.GetItemInfo)
 
-local function say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cffe8b04bPaladin Tracker Export:|r " .. msg) end
+local function say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cffe8b04bPaladin Tracker:|r " .. msg) end
 local function after(sec, fn)
   if C_Timer and C_Timer.After then return C_Timer.After(sec, fn) end
   local f, t = CreateFrame("Frame"), 0
@@ -21,6 +26,14 @@ local function safe(fn, ...)
   local r = { pcall(fn, ...) }
   if r[1] then return select(2, unpack(r)) end
 end
+local function ago(ts)
+  if not ts then return "never" end
+  local s = time() - ts
+  if s < 3600 then return math.max(1, math.floor(s / 60)) .. " min ago" end
+  if s < 86400 then return math.floor(s / 3600) .. " h ago" end
+  return math.floor(s / 86400) .. " days ago"
+end
+local function idOf(link) return link and tonumber(link:match("item:(%d+)")) end
 
 -- ---------- JSON ----------
 local function jstr(s)
@@ -57,10 +70,93 @@ local function scanInventory(slot)
   tip:SetInventoryItem("player", slot)
   return readTip()
 end
-local function scanItem(id)
+local function scanLink(link)
   tip:SetOwner(WorldFrame, "ANCHOR_NONE"); tip:ClearLines()
-  tip:SetHyperlink("item:" .. id)
+  tip:SetHyperlink(link)
   return readTip()
+end
+local function scanBag(bag, slot)
+  tip:SetOwner(WorldFrame, "ANCHOR_NONE"); tip:ClearLines()
+  if tip.SetBagItem then tip:SetBagItem(bag, slot) end
+  return readTip()
+end
+
+-- ---------- containers (bags and bank) ----------
+-- Works with both the modern C_Container API and the old global functions.
+local function numSlots(bag)
+  if C_Container and C_Container.GetContainerNumSlots then return safe(C_Container.GetContainerNumSlots, bag) or 0 end
+  return safe(GetContainerNumSlots, bag) or 0
+end
+local function slotInfo(bag, slot)
+  if C_Container and C_Container.GetContainerItemInfo then
+    local i = safe(C_Container.GetContainerItemInfo, bag, slot)
+    if i then return i.itemID or idOf(i.hyperlink), i.stackCount or 1, i.hyperlink end
+    return nil
+  end
+  local _, count, _, _, _, _, link, _, _, id = safe(GetContainerItemInfo, bag, slot)
+  if link then return id or idOf(link), count or 1, link end
+end
+local function bagList(kind)
+  local out, E = {}, Enum and Enum.BagIndex
+  if E then
+    for k, v in pairs(E) do
+      if kind == "bags" and (k == "Backpack" or k:match("^Bag_%d+$") or k == "ReagentBag") then out[#out + 1] = v end
+      if kind == "bank" and (k == "Bank" or k:match("^BankBag_%d+$") or k:match("^CharacterBankTab_%d+$") or k == "Reagentbank") then out[#out + 1] = v end
+    end
+  end
+  if #out == 0 then
+    local nb, nbank = NUM_BAG_SLOTS or 4, NUM_BANKBAGSLOTS or 6
+    if kind == "bags" then for b = 0, nb do out[#out + 1] = b end
+    else out[1] = BANK_CONTAINER or -1; for b = nb + 1, nb + nbank do out[#out + 1] = b end end
+  end
+  table.sort(out)
+  return out
+end
+-- returns { {id=, count=, link=, bag=, slot=}, ... } and the number of slots that exist
+local function readContainers(kind)
+  local items, slots = {}, 0
+  for _, bag in ipairs(bagList(kind)) do
+    local n = numSlots(bag)
+    slots = slots + n
+    for s = 1, n do
+      local id, count, link = slotInfo(bag, s)
+      if id then items[#items + 1] = { id = id, count = count, link = link, bag = bag, slot = s } end
+    end
+  end
+  return items, slots
+end
+
+-- The bank can only be read while it's open, so remember it every time you visit.
+local function rememberBank()
+  local items, slots = readContainers("bank")
+  if slots == 0 then return end
+  local keep = {}
+  for i, x in ipairs(items) do keep[i] = { id = x.id, count = x.count, link = x.link } end
+  PaladinTrackerExportCharDB.bank = { at = time(), items = keep }
+end
+local ev = CreateFrame("Frame")
+local bankOpen = false
+for _, e in ipairs({ "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED", "BAG_UPDATE_DELAYED",
+                     "PLAYER_INTERACTION_MANAGER_FRAME_SHOW", "PLAYER_INTERACTION_MANAGER_FRAME_HIDE" }) do
+  pcall(ev.RegisterEvent, ev, e)
+end
+ev:SetScript("OnEvent", function(_, e, arg)
+  local banker = Enum and Enum.PlayerInteractionType and Enum.PlayerInteractionType.Banker
+  if e == "BANKFRAME_OPENED" or (e == "PLAYER_INTERACTION_MANAGER_FRAME_SHOW" and banker and arg == banker) then
+    bankOpen = true; after(0.5, rememberBank)
+  elseif e == "BANKFRAME_CLOSED" or (e == "PLAYER_INTERACTION_MANAGER_FRAME_HIDE" and banker and arg == banker) then
+    bankOpen = false
+  elseif bankOpen and (e == "PLAYERBANKSLOTS_CHANGED" or e == "BAG_UPDATE_DELAYED") then
+    rememberBank()
+  end
+end)
+
+-- ---------- quests ----------
+local function questDone(id)
+  local f = (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) or IsQuestFlaggedCompleted
+  if not f then return nil end
+  local ok, r = pcall(f, id)
+  if ok then return r and true or false end
 end
 
 -- ---------- copy window ----------
@@ -89,13 +185,15 @@ local function show(text, title)
   frame.eb:SetText(text); frame:Show(); frame.eb:SetFocus(); frame.eb:HighlightText()
 end
 
--- ---------- exports ----------
+-- ---------- character ----------
 local function charJson()
   local s = {}
   local function add(k, v) s[#s + 1] = jstr(k) .. ":" .. (type(v) == "string" and jstr(v) or jnum(v)) end
   add("name", UnitName("player")); add("level", UnitLevel("player"))
   add("class", select(2, UnitClass("player"))); add("race", select(2, UnitRace("player")))
+  add("faction", safe(UnitFactionGroup, "player"))
   add("build", select(4, GetBuildInfo()))
+  add("gold", math.floor((safe(GetMoney) or 0) / 10000))
   local names = { "str", "agi", "sta", "int", "spi" }
   for i = 1, 5 do local _, v = UnitStat("player", i); add(names[i], v) end
   local db, dm = safe(UnitDefense, "player"); if db then add("defense", db + (dm or 0)) end
@@ -108,22 +206,147 @@ local function charJson()
   return "{" .. table.concat(s, ",") .. "}"
 end
 
-local function exportEquipped()
-  local parts = {}
+-- ---------- gear ----------
+-- one equipped item as a plain table (slot, id, name, link, tooltip lines)
+local function equippedNow()
+  local list = {}
   for _, s in ipairs(SLOTS) do
     local id = GetInventoryItemID("player", s[1])
     if id then
       local link = GetInventoryItemLink("player", s[1]) or ""
-      local name = GII(id) or ""
-      parts[#parts + 1] = string.format('{"slot":%s,"id":%d,"name":%s,"link":%s,"lines":%s}',
-        jstr(s[2]), id, jstr(name), jstr(link:match("item:[%-%d:]+") or ""), jarr(scanInventory(s[1])))
+      list[#list + 1] = { slot = s[2], id = id, name = GII(id) or "", link = link:match("item:[%-%d:]+") or "", lines = scanInventory(s[1]) }
     end
   end
-  local out = '{"pte":1,"kind":"equipped","exportedAt":' .. jnum(time()) .. ',"character":' .. charJson() .. ',"equipped":[' .. table.concat(parts, ",") .. "]}"
-  show(out, "Equipped gear")
-  say("exported " .. #parts .. " equipped items. Tip: remove buffs first so the character sheet values are clean.")
+  return list
+end
+local function gearJson(list)
+  local parts = {}
+  for i, x in ipairs(list) do
+    parts[i] = string.format('{"slot":%s,"id":%d,"name":%s,"link":%s,"lines":%s}', jstr(x.slot), x.id, jstr(x.name), jstr(x.link), jarr(x.lines or {}))
+  end
+  return "[" .. table.concat(parts, ",") .. "]"
 end
 
+-- Equipment Manager sets named like "Ret", "AoE"/"Farm", "Prot"/"Tank" are read live, no swapping needed.
+local function setKeyFromName(name)
+  local n = (" " .. (name or ""):lower() .. " ")
+  if n:find("%Wret") then return "ret" end
+  if n:find("aoe") or n:find("farm") then return "aoe" end
+  if n:find("%Wprot") or n:find("tank") then return "prot" end
+end
+local function findItem(id, bags, bank)
+  for _, s in ipairs(SLOTS) do
+    if GetInventoryItemID("player", s[1]) == id then
+      local link = GetInventoryItemLink("player", s[1]) or ""
+      return link:match("item:[%-%d:]+") or "", scanInventory(s[1])
+    end
+  end
+  for _, x in ipairs(bags) do
+    if x.id == id then return (x.link or ""):match("item:[%-%d:]+") or "", scanBag(x.bag, x.slot) end
+  end
+  for _, x in ipairs(bank) do
+    if x.id == id and x.link then local l = x.link:match("item:[%-%d:]+") or ("item:" .. id); return l, scanLink(l) end
+  end
+  return "item:" .. id, scanLink("item:" .. id)
+end
+local function managerSets(bags, bank)
+  local out = {}
+  local CE = C_EquipmentSet
+  if not (CE and CE.GetEquipmentSetIDs and CE.GetEquipmentSetInfo and CE.GetItemIDs) then return out end
+  for _, setID in ipairs(safe(CE.GetEquipmentSetIDs) or {}) do
+    local name = safe(CE.GetEquipmentSetInfo, setID)
+    local key = setKeyFromName(name)
+    if key and not out[key] then
+      local ids, list = safe(CE.GetItemIDs, setID) or {}, {}
+      for _, s in ipairs(SLOTS) do
+        local id = ids[s[1]]
+        if id and id > 0 then
+          local link, lines = findItem(id, bags, bank)
+          list[#list + 1] = { slot = s[2], id = id, name = GII(id) or "", link = link, lines = lines }
+        end
+      end
+      out[key] = { source = "Equipment Manager set \"" .. name .. "\"", at = time(), items = list }
+    end
+  end
+  return out
+end
+
+-- ---------- full export ----------
+local function exportAll()
+  local bags = readContainers("bags")
+  local bankSnap = PaladinTrackerExportCharDB.bank
+  local bank = (bankSnap and bankSnap.items) or {}
+  local saved = PaladinTrackerExportCharDB.sets or {}
+  local fromManager = managerSets(bags, bank)
+
+  local setParts, summary = {}, {}
+  for _, key in ipairs({ "ret", "aoe", "prot" }) do
+    local s = fromManager[key] or saved[key]
+    if s then
+      setParts[#setParts + 1] = string.format('%s:{"source":%s,"savedAt":%s,"items":%s}', jstr(key), jstr(s.source or "saved with /pte save"), jnum(s.at), gearJson(s.items))
+      summary[#summary + 1] = SET_NAMES[key] .. (fromManager[key] and " (Equipment Manager)" or " (saved " .. ago(s.at) .. ")")
+    end
+  end
+
+  local function counts(list)
+    local c, order, parts = {}, {}, {}
+    for _, x in ipairs(list) do
+      if not c[x.id] then order[#order + 1] = x.id; c[x.id] = 0 end
+      c[x.id] = c[x.id] + (x.count or 1)
+    end
+    for i, id in ipairs(order) do parts[i] = "[" .. id .. "," .. c[id] .. "]" end
+    return "[" .. table.concat(parts, ",") .. "]", #order
+  end
+  local bagJson, nBag = counts(bags)
+  local bankJson = "null"
+  if bankSnap then bankJson = '{"scannedAt":' .. jnum(bankSnap.at) .. ',"items":' .. counts(bank) .. "}" end
+
+  local qParts, nq, nDone = {}, 0, 0
+  for _, id in ipairs(PaladinTrackerQuestIDs or {}) do
+    local d = questDone(id)
+    if d ~= nil then
+      nq = nq + 1; if d then nDone = nDone + 1 end
+      qParts[#qParts + 1] = '"' .. id .. '":' .. (d and "true" or "false")
+    end
+  end
+
+  local out = '{"pte":2,"kind":"full","exportedAt":' .. jnum(time())
+    .. ',"character":' .. charJson()
+    .. ',"equipped":' .. gearJson(equippedNow())
+    .. ',"sets":{' .. table.concat(setParts, ",") .. "}"
+    .. ',"bags":' .. bagJson
+    .. ',"bank":' .. bankJson
+    .. ',"quests":{' .. table.concat(qParts, ",") .. "}}"
+  show(out, "Paladin Tracker export")
+
+  say("exported what you're wearing, " .. nBag .. " different items in your bags, and " .. nq .. " quest checks (" .. nDone .. " done).")
+  say("Gear sets: " .. (#summary > 0 and table.concat(summary, ", ") or "none saved yet. Wear a set and type /pte save ret (or aoe, prot)."))
+  if bankSnap then say("Bank: as of your last visit, " .. ago(bankSnap.at) .. ".")
+  else say("Bank: not seen yet. Open your bank once, then run /pte again to include it.") end
+end
+
+-- ---------- saved sets ----------
+local function saveSet(key)
+  if not SET_NAMES[key] then return say("use /pte save ret, /pte save aoe or /pte save prot.") end
+  PaladinTrackerExportCharDB.sets = PaladinTrackerExportCharDB.sets or {}
+  local list = equippedNow()
+  PaladinTrackerExportCharDB.sets[key] = { source = "saved with /pte save", at = time(), items = list }
+  say("saved " .. #list .. " items as your " .. SET_NAMES[key] .. " set. Run /pte to export everything.")
+end
+local function listSets()
+  local sets = PaladinTrackerExportCharDB.sets or {}
+  for _, key in ipairs({ "ret", "aoe", "prot" }) do
+    local s = sets[key]
+    say(SET_NAMES[key] .. ": " .. (s and (#s.items .. " items, saved " .. ago(s.at)) or "not saved (wear it and type /pte save " .. key .. ")"))
+  end
+end
+local function clearSet(key)
+  if PaladinTrackerExportCharDB.sets and PaladinTrackerExportCharDB.sets[key] then
+    PaladinTrackerExportCharDB.sets[key] = nil; say("forgot your " .. SET_NAMES[key] .. " set.")
+  else say("no saved set called " .. tostring(key) .. ".") end
+end
+
+-- ---------- item tooltips (legacy) ----------
 local function exportItems()
   local ids = PaladinTrackerItemIDs or {}
   if #ids == 0 then return say("no item list found (ItemIDs.lua missing).") end
@@ -142,7 +365,7 @@ local function exportItems()
       local name = GII(id)
       if name then
         got = got + 1
-        parts[#parts + 1] = string.format('{"id":%d,"name":%s,"lines":%s}', id, jstr(name), jarr(scanItem(id)))
+        parts[#parts + 1] = string.format('{"id":%d,"name":%s,"lines":%s}', id, jstr(name), jarr(scanLink("item:" .. id)))
       end
     end
     show('{"pte":1,"kind":"items","exportedAt":' .. jnum(time()) .. ',"items":[' .. table.concat(parts, ",") .. "]}", "Item tooltips")
@@ -151,8 +374,21 @@ local function exportItems()
   after(1, finish)
 end
 
+local function help()
+  say("/pte  export everything (gear sets, bags, bank, quests) for one paste")
+  say("/pte save ret|aoe|prot  remember what you're wearing as that set")
+  say("/pte sets  list saved sets    /pte clear ret|aoe|prot  forget one")
+  say("Tip: Equipment Manager sets with Ret, AoE/Farm or Prot/Tank in the name are picked up automatically.")
+end
+
 SLASH_PALADINTRACKEREXPORT1 = "/pte"
 SlashCmdList.PALADINTRACKEREXPORT = function(msg)
   msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
-  if msg == "items" then exportItems() else exportEquipped() end
+  local cmd, arg = msg:match("^(%S*)%s*(.*)$")
+  if cmd == "" then exportAll()
+  elseif cmd == "save" then saveSet(arg)
+  elseif cmd == "sets" then listSets()
+  elseif cmd == "clear" then clearSet(arg)
+  elseif cmd == "items" then exportItems()
+  else help() end
 end
