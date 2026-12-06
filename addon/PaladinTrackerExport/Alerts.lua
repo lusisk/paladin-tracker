@@ -89,9 +89,21 @@ function NS.diffCounts(old, new)
   table.sort(up)
   return up
 end
+-- Something you needed is now yours: remember it for the next export, and cross it off the wanted list
+-- (materials stay on it, since you usually need several).
+function NS.won(id, link)
+  local db = cdb()
+  db.won = db.won or {}
+  for _, w in ipairs(db.won) do if w.id == id then return end end
+  local info = PaladinTrackerItemInfo and PaladinTrackerItemInfo[id]
+  local name = (link and link:match("%[(.-)%]")) or (info and info.n) or NS.safe(GetItemInfo, id) or ("item " .. id)
+  db.won[#db.won + 1] = { id = id, name = name, at = time() }
+  local w = db.wanted
+  if w and w.items and w.items[id] and not w.items[id]:find("material") then w.items[id] = nil end
+end
 local function checkBags()
   local now = NS.countWanted()
-  if baseline then for _, id in ipairs(NS.diffCounts(baseline, now)) do NS.alert("got", id) end end
+  if baseline then for _, id in ipairs(NS.diffCounts(baseline, now)) do if NS.alert("got", id) then NS.won(id) end end end
   baseline = now
 end
 NS.resetBaseline = function() baseline = NS.countWanted() end

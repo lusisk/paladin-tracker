@@ -895,6 +895,10 @@ function importGame(text, profiles, wearAs){
   Object.keys(own).forEach(wid=>{ const it=byWid[wid]; if(!it) return; const e=P.items[it.id]||{};
     if(e.status!=="acquired"){ newly++; P.items[it.id]={...e,status:"acquired"}; delete P.items[it.id].unobtainable; delete P.items[it.id].setBy; } });
   lines.splice(lines.findIndex(l=>l.startsWith("Gear:"))+1,0,`Items: ${newly} tracked item${newly===1?"":"s"} newly marked as Have (from what you wear, your bags${bankSeen?" and bank":""}).`);
+  if (Array.isArray(d.won) && d.won.length){
+    const names=d.won.map(w=>{ const it=byWid[w.id]; if(it&&status(it.id)!=="acquired"){ P.items[it.id]={...(P.items[it.id]||{}),status:"acquired"}; delete P.items[it.id].unobtainable; } return w.name; });
+    lines.splice(lines.findIndex(l=>l.startsWith("Gear:"))+1,0,`Won in game since your last export: ${names.join(", ")}. Marked as Have.`);
+  }
   P.game.lastImport={at:new Date().toISOString(), lines};
   save(); return {ok:true, msg:"Imported from WoW", lines};
 }

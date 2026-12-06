@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Paladin Tracker Export
 ## Notes: Exports your gear sets, bags, bank and quest checks for the WoW Forever Paladin Progression Tracker, and alerts you when an item you need drops. /pte
-## Version: 2.1.0
+## Version: 2.2.0
 ## SavedVariables: PaladinTrackerExportDB
 ## SavedVariablesPerCharacter: PaladinTrackerExportCharDB
 

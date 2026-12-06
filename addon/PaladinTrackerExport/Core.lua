@@ -379,6 +379,12 @@ function NS.buildExport()
     if name then repParts[#repParts + 1] = string.format('"%d":{"name":%s,"standing":%s,"value":%s,"max":%s}', r[1], jstr(name), jstr(standing), jnum(val), jnum(max)) end
   end
 
+  local wonParts, wonNames = {}, {}
+  for i, w in ipairs(PaladinTrackerExportCharDB.won or {}) do
+    wonParts[i] = string.format('{"id":%d,"name":%s,"at":%s}', w.id, jstr(w.name), jnum(w.at)); wonNames[i] = w.name
+  end
+  local wonJson = "[" .. table.concat(wonParts, ",") .. "]"
+
   local out = '{"pte":2,"kind":"full","exportedAt":' .. jnum(time())
     .. ',"character":' .. charJson()
     .. ',"equipped":' .. gearJson(equippedNow())
@@ -387,18 +393,22 @@ function NS.buildExport()
     .. ',"bank":' .. bankJson
     .. ',"quests":{' .. table.concat(qParts, ",") .. "}"
     .. ',"questLog":[' .. table.concat(logParts, ",") .. "]"
-    .. ',"reps":{' .. table.concat(repParts, ",") .. "}}"
+    .. ',"reps":{' .. table.concat(repParts, ",") .. "}"
+    .. ',"won":' .. wonJson .. "}"
   local lines = {
     "exported what you're wearing, " .. nBag .. " different items in your bags, " .. nq .. " quest checks (" .. nDone .. " done) and " .. #logParts .. " quests in your log.",
     "Gear sets: " .. (#summary > 0 and table.concat(summary, ", ") or "none saved yet. Wear a set and type /pte save ret (or aoe, prot)."),
     bankSnap and ("Bank: as of your last visit, " .. ago(bankSnap.at) .. ".") or "Bank: not seen yet. Open your bank once, then run /pte again to include it.",
   }
-  return out, lines
+  if #wonNames > 0 then lines[#lines + 1] = "Won since your last export: " .. table.concat(wonNames, ", ") .. ". The import marks them as Have." end
+  return out, lines, #wonNames
 end
 local function exportAll()
   local out, lines = NS.buildExport()
   show(out, "Paladin Tracker export")
   for _, l in ipairs(lines) do say(l) end
+  -- they're in this export now; the export text also stays saved in case you paste it later
+  PaladinTrackerExportCharDB.won = nil
 end
 
 -- ---------- saved sets ----------

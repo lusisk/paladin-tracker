@@ -153,7 +153,23 @@ check(len(rw()) == n3, "with a wanted list, items not on it don't alert")
 G.LOOT[2] = "|cffa335ee|Hitem:17774::::|h[Mark of the Chosen]|h|r"; G.NOW = G.NOW + 100; G.FIRE("LOOT_OPENED"); check(len(rw()) == n3 + 1 and "Prot BiS" in rw()[-1], "and items on it do")
 pte("alerts off"); G.NOW = G.NOW + 100; n4 = len(rw()); G.FIRE("LOOT_OPENED"); check(len(rw()) == n4, "/pte alerts off silences alerts")
 pte("alerts on"); pte("sound off"); s0 = len(list(G.SOUNDS.values())); G.NOW = G.NOW + 100; G.FIRE("LOOT_OPENED"); check(len(list(G.SOUNDS.values())) == s0 and len(rw()) == n4 + 1, "/pte sound off keeps the message, drops the sound")
-pte("sound on"); pte("want clear"); check("cleared" in chat()[-1], "/pte want clear")
+pte("sound on")
+# winning: a needed item lands in your bags -> crossed off the wanted list, listed as won, cleared after the export
+pte("want"); G.PTEFrame.onSave("PTW1|17774:Prot BiS|13180:Charger material, 2 of 5")
+G.CONT[3] = lua.table(); G.CONT[3][1] = lua.table(17774, 1); G.CONT[3][2] = lua.table(13180, 1); G.NOW = G.NOW + 100
+G.FIRE("BAG_UPDATE_DELAYED")
+wl = G.PaladinTrackerExportCharDB.wanted["items"]
+check(wl[17774] is None and wl[13180] is not None, "won item crossed off the wanted list; materials stay")
+won = [w.name for w in G.PaladinTrackerExportCharDB.won.values()]
+wids = {w.id for w in G.PaladinTrackerExportCharDB.won.values()}
+check({17774, 13180} <= wids and "Mark of the Chosen" in won, f"won list kept: {won}")
+pte("")
+ex = json.loads(G.EDITTEXT); WONEXPORT = G.EDITTEXT
+check({17774, 13180} <= {w["id"] for w in ex["won"]}, "export includes what you won")
+check(any("Won since your last export: " in c for c in chat()[-5:]), "/pte says what you won")
+check(G.PaladinTrackerExportCharDB.won is None, "won list cleared after the export")
+pte(""); check(json.loads(G.EDITTEXT)["won"] == [], "next export starts empty")
+pte("want clear"); check("cleared" in chat()[-1], "/pte want clear")
 
 # ---------- in-game self-test ----------
 pte("test")
@@ -175,6 +191,10 @@ with sync_playwright() as p:
     pg.route("**/tooltips.js", lambda r: r.abort()); pg.route("**nether.wowhead.com/**", lambda r: r.abort()); pg.route("**fonts.g*/**", lambda r: r.abort())
     errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(f"file://{ROOT}/tracker.html#/settings"); time.sleep(0.3)
+    pg.fill("#gameImport", WONEXPORT); pg.click("[data-act=gameimport]"); time.sleep(0.3)
+    wt = pg.locator("#ingame").inner_text()
+    check("Won in game since your last export:" in wt and "Mark of the Chosen" in wt and "Marked as Have" in wt, "import summary lists what you won")
+    pg.evaluate("localStorage.clear()"); pg.reload(); time.sleep(0.3)
     pg.fill("#gameImport", EXPORT); pg.click("[data-act=gameimport]"); time.sleep(0.3)
     P = pg.evaluate("JSON.parse(localStorage.getItem('wowf-paladin-progress-v1'))")
     txt = pg.locator("#ingame").inner_text()
