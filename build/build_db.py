@@ -54,6 +54,8 @@ PIX_AV = "Requires level 60 (Pix Xizzix items) plus Reals from level 55+ dungeon
 
 # ---------------------------------------------------------------- Tier 0 (prerequisites for Tier 0.5)
 T0 = "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it."
+LF_HANDIN = {"Lightforge Bracers": "t1", "Lightforge Belt": "t8", "Lightforge Gauntlets": "t8", "Lightforge Boots": "t17",
+             "Lightforge Legplates": "t17", "Lightforge Spaulders": "t17", "Lightforge Helm": "t29", "Lightforge Breastplate": "t29"}
 for nm, sl, grp, bs, dt, stage in [
     ("Lightforge Bracers", "Wrists", SCHOLO, "Dungeon trash", "Random BoE trash drop", "Stage 1 (starts the chain)"),
     ("Lightforge Belt", "Waist", STRAT, "Dungeon trash", "Random BoE trash drop", "Stage 2"),
@@ -64,9 +66,9 @@ for nm, sl, grp, bs, dt, stage in [
     ("Lightforge Helm", "Head", SCHOLO, "Darkmaster Gandling", "Boss drop, BoP", "Stage 4"),
     ("Lightforge Breastplate", "Chest", UBRS, "General Drakkisath", "Boss drop, BoP", "Stage 4"),
 ]:
-    I(nm, sl, {"ret": "prereq", "prot": "prereq"}, "Critical", grp, "dungeon",
+    I(nm, sl, {"ret": "prereq", "prot": "spare"}, "Critical", grp, "dungeon",
       f"Drops in {grp}. Handed in at Tier 0.5 {stage}.", boss=bs, drop=dt,
-      why=T0 + " Needed for both Retribution and Protection Soulforge pieces.",
+      why=T0 + " You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
       notes="BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
       ver="verified", src=["LEP_T0", "CC_T05"], avail="Yes (group, level 58+). Tier 0.5 chain starts at 58 with the bracers.")
 
@@ -612,6 +614,8 @@ RUNS = [
   RUN("bfd", "Blackfathom Deeps", "Blackfathom Deeps", "24-32", 22, where="Ashenvale"),
 ]
 _RUN_IDS = {r["id"] for r in RUNS}
+for it in ITEMS:
+    if it["name"] in LF_HANDIN: it["handIn"] = {"questline": "tier05", "step": LF_HANDIN[it["name"]]}
 # item -> runs. Boss names decide the wing; "classic" = wing taken from the Classic loot table (unverified for Forever).
 def runs_for(it):
     g, b = it["source"]["group"], (it["source"].get("boss") or "") + " " + it["source"]["how"]

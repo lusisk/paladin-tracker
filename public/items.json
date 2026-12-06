@@ -427,7 +427,7 @@
    "slot": "Wrists",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -438,7 +438,7 @@
     "dropType": "Random BoE trash drop"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -453,6 +453,10 @@
    "blockValue": null,
    "wowheadId": 16722,
    "link": "https://www.wowhead.com/forever/item=16722",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t1"
+   },
    "runs": [
     "scholo"
    ]
@@ -463,7 +467,7 @@
    "slot": "Waist",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -474,7 +478,7 @@
     "dropType": "Random BoE trash drop"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -489,6 +493,10 @@
    "blockValue": null,
    "wowheadId": 16723,
    "link": "https://www.wowhead.com/forever/item=16723",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t8"
+   },
    "runs": [
     "strat-live",
     "strat-ud"
@@ -500,7 +508,7 @@
    "slot": "Hands",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -511,7 +519,7 @@
     "dropType": "Boss drop, BoE"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -526,6 +534,10 @@
    "blockValue": null,
    "wowheadId": 16724,
    "link": "https://www.wowhead.com/forever/item=16724",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t8"
+   },
    "runs": [
     "strat-live"
    ]
@@ -536,7 +548,7 @@
    "slot": "Feet",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -547,7 +559,7 @@
     "dropType": "Boss drop, BoP"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -562,6 +574,10 @@
    "blockValue": null,
    "wowheadId": 16725,
    "link": "https://www.wowhead.com/forever/item=16725",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t17"
+   },
    "runs": [
     "strat-live"
    ]
@@ -572,7 +588,7 @@
    "slot": "Legs",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -583,7 +599,7 @@
     "dropType": "Boss drop, BoP"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -598,6 +614,10 @@
    "blockValue": null,
    "wowheadId": 16728,
    "link": "https://www.wowhead.com/forever/item=16728",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t17"
+   },
    "runs": [
     "strat-ud"
    ]
@@ -608,7 +628,7 @@
    "slot": "Shoulders",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -619,7 +639,7 @@
     "dropType": "Boss drop, BoP"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -634,6 +654,10 @@
    "blockValue": null,
    "wowheadId": 16729,
    "link": "https://www.wowhead.com/forever/item=16729",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t17"
+   },
    "runs": [
     "ubrs"
    ]
@@ -644,7 +668,7 @@
    "slot": "Head",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -655,7 +679,7 @@
     "dropType": "Boss drop, BoP"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -670,6 +694,10 @@
    "blockValue": null,
    "wowheadId": 16727,
    "link": "https://www.wowhead.com/forever/item=16727",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t29"
+   },
    "runs": [
     "scholo"
    ]
@@ -680,7 +708,7 @@
    "slot": "Chest",
    "profiles": {
     "ret": "prereq",
-    "prot": "prereq"
+    "prot": "spare"
    },
    "priority": "Critical",
    "source": {
@@ -691,7 +719,7 @@
     "dropType": "Boss drop, BoP"
    },
    "stats": "Not listed in the guides. Check the in-game tooltip.",
-   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. Needed for both Retribution and Protection Soulforge pieces.",
+   "why": "Lightforge (Tier 0) is handed in during the Tier 0.5 questline. You need the piece, not to wear it. You do the chain once and pick the Retribution version. A second copy is only worth keeping to wear on Protection (rec).",
    "notes": "BoE pieces (bracers, belt, gauntlets) can also be bought on the Auction House. Price unknown; check in-game. Drop rates for Forever are not published.",
    "faction": "both",
    "verification": "verified",
@@ -706,6 +734,10 @@
    "blockValue": null,
    "wowheadId": 16726,
    "link": "https://www.wowhead.com/forever/item=16726",
+   "handIn": {
+    "questline": "tier05",
+    "step": "t29"
+   },
    "runs": [
     "ubrs"
    ]
