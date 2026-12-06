@@ -185,7 +185,13 @@ details.run .rbody{padding:0 var(--s4) var(--s3) calc(var(--s4) + 50px)}
 details.run.locked{opacity:.75}
 details.run[open]>summary{border-bottom:1px solid var(--line)}
 .rh{font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px}
-ul.tasks{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-bottom:4px}
+.task{border:1px solid var(--line-2);border-radius:var(--r-ctl);padding:8px 10px;background:var(--bg-2);display:flex;flex-direction:column;gap:3px}
+.task-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.task-k{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--line-2);color:var(--muted)}
+.task.k-quest-step .task-k{background:#2a2140;color:#c9b4ff} .task.k-key .task-k{background:#3a2e12;color:#f0cf7a}
+.task.k-material .task-k{background:#13283a;color:#9fd0ff} .task.k-currency .task-k{background:#1c2f22;color:#9fe2b9}
+.task-t{font-weight:600;color:inherit}
 .keys{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px var(--s4);margin-bottom:12px}
 .keys h2{margin:0}
 .keyq{display:inline-flex;gap:8px;align-items:center}
@@ -1428,6 +1434,22 @@ function openAddItems(tab){
    <footer><button type="button" class="btn" data-dlg="cancel">Close</button>${UI.addTab==="one"?`<button type="button" class="btn primary" data-act="addone">Add item</button>`:pending.some(id=>gameItem(id))?`<button type="button" class="btn primary" data-act="scanadd">Add ticked items</button>`:""}</footer></div>`, "wide");
 }
 
+// one boxed entry in a run's "Also here": what it is, what it belongs to, what to do
+function taskCard(t){
+  let kind, title, part="", body=t.sub||"", st="";
+  if (t.kind==="step"){
+    const s=t.step, key=s.keyItem&&DB.keys[s.keyItem], cs=chainStates(t.qk)[DB.questlines[t.qk].steps.indexOf(s)];
+    st=stateChip(cs);
+    if (key){ kind="Key"; title=key.name; part=s.questId?`Quest: ${s.title}`:"Drop"; body=s.task; }
+    else { kind="Quest step"; title=s.title; part=`${qlShort(t.qk)}${t.next&&DB.questlines[t.qk].linear!==false?", up next":""}`; body=s.task+(s.runsAny?` Any one of: ${s.runs.map(id=>DB.runs.find(z=>z.id===id).name).join(", ")}.`:""); }
+    if (!t.v) part+= part?". Valued on its own under Quest chains":"";
+  } else if (t.kind==="mat"){ kind="Material"; title=t.label; part=qlShort(t.qk); }
+  else if (t.kind==="reals"){ kind="Currency"; title=t.label; }
+  else { kind="Other"; title=t.label; }
+  const href=t.qk?hrefFor("quest",t.qk):null;
+  return `<div class="task k-${kind.toLowerCase().replace(/ /g,"-")}"><div class="task-h"><span class="task-k">${kind}</span>${href?`<a href="${href}" class="task-t">${esc(title)}</a>`:`<span class="task-t">${esc(title)}</span>`}${st}</div>
+    ${part?`<div class="xs muted">${esc(part)}</div>`:""}${body?`<div class="small">${esc(body)}</div>`:""}</div>`;
+}
 function viewFarm(){
   const focus=["all","ret","aoe","prot"].includes(UI.farmFocus)?UI.farmFocus:"all";
   const plan=runPlan(focus), qplan=questPlan(focus), ready=plan.filter(x=>!x.blockers.length), later=plan.filter(x=>x.blockers.length), top=ready.length?ready[0].value:1, lvl=charLevel();
@@ -1451,7 +1473,7 @@ function viewFarm(){
       <div class="rbody">
         <div class="row small" style="gap:6px;margin-bottom:8px"><span class="chip">Levels ${esc(r.levels)}</span>${sizeChip(r)}${x.below?'<span class="chip ok">Well below your level</span>':""}${x.blockers.map(b=>`<span class="chip bad">${esc(b)}</span>`).join("")}${keyChip(x)}<span class="muted">${esc(r.where)}</span></div>
         ${r.notes?`<p class="small muted" style="margin:0 0 8px">${esc(r.notes)}</p>`:""}
-        ${x.tasks.length?`<h3 class="rh">Also here</h3><ul class="tasks">${x.tasks.map(t=>`<li><b>${esc(t.label)}</b>${t.kind==="step"?' <a class="xs" href="'+hrefFor("quest",t.qk)+'">'+esc(qlShort(t.qk))+'</a>':""}<div class="xs muted">${esc(t.sub||"")}</div></li>`).join("")}</ul>`:""}
+        ${x.tasks.length?`<h3 class="rh">Also here</h3><div class="tasks">${x.tasks.map(taskCard).join("")}</div>`:""}
         ${Object.entries(bosses).map(([b,ys])=>`<h3 class="rh">${esc(b)}</h3><div class="list">${ys.map(y=>itemRow(y.it,{noSource:true, extra:`${!y.d.known?'<span class="xs dim">drop % unknown</span>':""}${runsToGet(y.d)?`<span class="xs muted">${runsToGet(y.d)}</span>`:""}${y.u.f<1?`<span class="xs dim" title="${esc(y.u.note)}">not an upgrade</span>`:""}`})).join("")}</div>`).join("")}
       </div></details>`; };
   const outside=farmingGroups().map(g=>({...g, items:g.items.filter(it=>!(it.runs||[]).length&&!(it.rewardQuests||[]).length&&it.source.type!=="questline"&&scoreFor(it,focus)>0)})).filter(g=>g.items.length);
