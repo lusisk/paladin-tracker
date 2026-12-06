@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Paladin Tracker Export
+## Notes: Exports your equipped gear and item tooltips for the WoW Forever Paladin Progression Tracker. /pte
+## Version: 1.0.0
+## SavedVariables: PaladinTrackerExportDB
+
+ItemIDs.lua
+Core.lua

@@ -1,0 +1,10 @@
+{
+  "schema": "wowf-paladin-progress",
+  "version": 1,
+  "updatedAt": null,
+  "settings": { "faction": "", "gold": 450, "blacksmith": false },
+  "items": {},
+  "equipped": { "ret": {}, "aoe": {}, "prot": {} },
+  "quests": {},
+  "notes": ""
+}
