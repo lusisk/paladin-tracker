@@ -673,6 +673,10 @@ RUNS = [
   RUN("bfd", "Blackfathom Deeps", "Blackfathom Deeps", "24-32", 22, where="Ashenvale"),
 ]
 _RUN_IDS = {r["id"] for r in RUNS}
+# Tarnished Undermine Reals: every boss level 55+ in these five dungeons, one per boss per day (ConquestCapped, 27 Nov 2026)
+REALS_RUNS = {"brd", "lbrs", "ubrs", "dm-east", "dm-west", "dm-north", "scholo", "strat-live", "strat-ud"}
+for r in RUNS:
+    r["reals"] = r["id"] in REALS_RUNS
 for it in ITEMS:
     if it["name"] in LF_HANDIN: it["handIn"] = {"questline": "tier05", "step": LF_HANDIN[it["name"]]}
 # item -> runs. Boss names decide the wing; "classic" = wing taken from the Classic loot table (unverified for Forever).

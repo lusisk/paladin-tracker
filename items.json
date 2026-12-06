@@ -8861,7 +8861,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "strat-ud",
@@ -8877,7 +8878,8 @@
    "sources": [
     "FG_LVL",
     "CC_KEYS"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "scholo",
@@ -8893,7 +8895,8 @@
    "sources": [
     "FG_LVL",
     "CC_KEYS"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "dm-east",
@@ -8908,7 +8911,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "dm-west",
@@ -8924,7 +8928,8 @@
    "sources": [
     "FG_LVL",
     "CC_KEYS"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "dm-north",
@@ -8940,7 +8945,8 @@
    "sources": [
     "FG_LVL",
     "CC_KEYS"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "lbrs",
@@ -8955,7 +8961,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "ubrs",
@@ -8972,7 +8979,8 @@
     "FG_LVL",
     "CC_UBRS",
     "LEP_UBRS"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "brd",
@@ -8987,7 +8995,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": true
   },
   {
    "id": "blackmaw",
@@ -9003,7 +9012,8 @@
    "sources": [
     "FG_LVL",
     "METHOD_BMH"
-   ]
+   ],
+   "reals": false
   },
   {
    "id": "shaper",
@@ -9018,7 +9028,8 @@
    "notes": "Group Finder lists it from level 60.",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": false
   },
   {
    "id": "kroldok",
@@ -9033,7 +9044,8 @@
    "notes": "Far below your level. Blizzard calls it a 5-player dungeon; one source says the client allows 10.",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": false
   },
   {
    "id": "alcaz",
@@ -9048,7 +9060,8 @@
    "notes": "Below your level.",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": false
   },
   {
    "id": "maraudon",
@@ -9063,7 +9076,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": false
   },
   {
    "id": "st",
@@ -9078,7 +9092,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": false
   },
   {
    "id": "rfk",
@@ -9093,7 +9108,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": false
   },
   {
    "id": "bfd",
@@ -9108,7 +9124,8 @@
    "notes": "",
    "sources": [
     "FG_LVL"
-   ]
+   ],
+   "reals": false
   }
  ],
  "keys": {

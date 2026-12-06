@@ -558,7 +558,7 @@ function hereText(qk){ const pos=chainPosition(qk); if(!pos) return ""; if(pos.d
 const CHAIN_W = { tier05: 6, ubrs_seal: 5, ony_alliance: 4, mount_alliance: 3, mount_horde: 3, keys: 2 };   // Ret T0.5 path > mount (Ret > AoE > Prot > Mount)
 function charLevel(){ return (P.game&&P.game.character&&P.game.character.level)||null; }
 function hasKey(k){ const set=(P.settings.keys||{})[k]; if(set!==undefined) return set; const kd=(DB.keys||{})[k]; const o=kd&&P.game&&P.game.inv&&P.game.inv.own[kd.wowheadId]; return o?true:undefined; }
-function realsOn(r){ const [lo,hi]=r.levels.split("-").map(Number); return lo>=50&&hi>=60; }
+function realsOn(r){ return !!r.reals; }
 // how much an item is worth to you right now (1 = as listed, more = big upgrade, less = not better than what you wear)
 // The whole Tier 0.5 chain is worth about one top Ret item; that value is split over the Lightforge pieces still needed.
 const T05_VALUE = PRI_W.Critical;
@@ -609,7 +609,7 @@ function runPlan(focus){
         tasks.push({kind:"mat", mid:m.id, qk, v:counts?(CHAIN_W[qk]||2)*0.4:0, label:`${m.name}: ${have} of ${m.need}`, sub:m.source}); });
     });
     // keys you can pick up here for other runs
-    if (focus==="all" && pixLeft && realsOn(r)) tasks.push({kind:"reals", v:0.5, label:"Tarnished Undermine Reals", sub:"Each boss drops one, once a day. Spend them at Pix Xizzix."});
+    if (focus==="all" && pixLeft && realsOn(r)) tasks.push({kind:"reals", v:0.5, label:"Tarnished Undermine Reals", sub:`Every boss of level 55+ drops one for each player, once a day per boss${r.id==="brd"?" (the early, lower-level BRD bosses don't count)":""}. Cap 250; spend them at Pix Xizzix.`});
     const effort=r.size>5?0.75:1;
     const value=(items.reduce((a,x)=>a+x.v,0)+tasks.reduce((a,t)=>a+t.v,0))*effort;
     const blockers=[], warns=[];
