@@ -638,6 +638,18 @@ function questPlan(focus){
 function runsToGet(d){ if(!d.known||d.p>=1) return ""; const n=Math.ceil(Math.log(0.5)/Math.log(1-d.p)); return n>1?`about ${n} runs for a 50% chance`:""; }
 
 
+/* ================= wanted list for the addon's drop alerts ================= */
+// PTW1|<itemId>:<label>|...  Only what you still need: outstanding items for the setups that want them, plus questline materials you're short on.
+function wantedListText(){
+  const parts=[], seen=new Set(), clean=t=>String(t).replace(/[|:\n]/g," ").trim().slice(0,40);
+  DB.items.filter(it=>it.wowheadId&&it.slot!=="Enhancement"&&factionOk(it)&&outstanding(it)&&!(P.items[it.id]||{}).unobtainable).forEach(it=>{
+    const roles=wantedBy(it).map(pk=>`${SPEC_SHORT[pk]} ${ROLE_SHORT[it.profiles[pk]]||it.profiles[pk]}`).join(", ");
+    if(!seen.has(it.wowheadId)){ seen.add(it.wowheadId); parts.push(`${it.wowheadId}:${clean(roles||"on your list")}`); } });
+  Object.entries(DB.questlines).filter(([,q])=>factionOk(q)).forEach(([qk,q])=>q.materials.forEach(m=>{ if(!m.wowheadId||seen.has(m.wowheadId)) return;
+    const have=((P.quests[qk]||{}).mats||{})[m.id]||0; if(have>=m.need) return; seen.add(m.wowheadId); parts.push(`${m.wowheadId}:${clean(`${qlShort(qk)} material, ${have} of ${m.need}`)}`); }));
+  return {text:"PTW1|"+parts.join("|"), count:parts.length};
+}
+
 /* ================= gold farms ================= */
 function slotOk(pk,pos,id){ const eq=(P.equipped[pk]||{})[pos]; return isSettled(pk,pos) || status(id)==="acquired" || !!(eq&&eq.itemId===id); }
 function farmReady(f){
@@ -1625,7 +1637,9 @@ function viewData(){
     <textarea id="gameImport" placeholder='{"pte":2,...}' aria-label="Addon export"></textarea>
     <label class="field"><span>What you're wearing right now</span><select id="giWear"><option value="auto">Decide for me (Retribution if you have no saved Ret set)</option><option value="ret">My Retribution gear</option><option value="aoe">My AoE farming gear</option><option value="prot">My Protection gear</option><option value="none">Ignore it, use saved sets only</option></select></label>
     <details data-key="gi-old"><summary class="xs muted" style="cursor:pointer">Older addon version (1.x)</summary><div class="row small" style="margin-top:6px">Set what I'm wearing for <label class="check"><input type="checkbox" class="gi-p" value="ret" checked> Retribution</label><label class="check"><input type="checkbox" class="gi-p" value="aoe"> AoE farming</label><label class="check"><input type="checkbox" class="gi-p" value="prot"> Protection</label></div></details>
-    <div><button type="button" class="btn primary" data-act="gameimport">Import</button></div>
+    <div class="row"><button type="button" class="btn primary" data-act="gameimport">Import</button>
+      <button type="button" class="btn" data-act="copywanted" title="Paste it in game with /pte want. The addon then only alerts for these.">${svg("copy")}Copy wanted list for the addon (${wantedListText().count} items)</button></div>
+    <p class="xs muted" style="margin:0">Drop alerts: after an import, copy the wanted list and paste it in game with <code>/pte want</code>, so the addon only alerts for what you still need. <code>/pte test</code> checks that alerts work.</p>
     ${P.game&&P.game.lastImport?`<div class="note small"><b>Last import, ${esc(new Date(P.game.lastImport.at).toLocaleString())}</b><ul style="margin:6px 0 0;padding-left:18px">${P.game.lastImport.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`:""}</div>`)}
   ${sec("weights","Comparison weights",esc(DEFAULT_WEIGHTS._note),`<details data-key="weights"><summary class="small" style="cursor:pointer">Edit weights (JSON)</summary>
     <textarea id="weightsEd" style="min-height:220px;font:12px ui-monospace,Menlo,Consolas,monospace;margin-top:8px">${esc(JSON.stringify(W(),null,1))}</textarea>
@@ -1669,6 +1683,7 @@ document.addEventListener("click", async e => {
   if (a==="item"){ e.preventDefault(); closeMenu(); closeDialog(); openItem(id); return; }
   if (a==="closedrawer"){ closeDrawer(); return; }
   if (a==="have"){ setStatus(id,"acquired"); return; }
+  if (a==="copywanted"){ const w=wantedListText(); try{ await navigator.clipboard.writeText(w.text); toast(`Copied ${w.count} items. In game: /pte want, paste, Save.`); }catch(e){ uiAlert("Copy this text", w.text); } return; }
   if (a==="farmfocus"){ UI.farmFocus=t.dataset.f; saveUI(); render(); return; }
   if (a==="settle"||a==="unsettle"){ const pk=UI.profile, pos=t.dataset.pos, snap=snapshot(); P.settled=P.settled||{}; P.settled[pk]=P.settled[pk]||{};
     if(a==="settle"){ const eq=(P.equipped[pk]||{})[pos]||{}; const g=eq.gid?gameItem(eq.gid):null; P.settled[pk][pos]={name:(g&&g.name)||(eq.itemId&&ITEM[eq.itemId]&&ITEM[eq.itemId].name)||eq.custom||"", at:new Date().toISOString()}; }

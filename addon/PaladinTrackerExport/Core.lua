@@ -4,7 +4,10 @@
 -- /pte sets         list saved sets
 -- /pte clear prot   forget a saved set
 -- /pte items        export tooltips for every tracked item (rarely needed)
-local ADDON = ...
+-- /pte want         paste the wanted list from the tracker (drop alerts)
+-- /pte test         run the in-game self-test
+local ADDON, NS = ...
+NS = NS or {}
 PaladinTrackerExportDB = PaladinTrackerExportDB or {}
 PaladinTrackerExportCharDB = PaladinTrackerExportCharDB or {}
 
@@ -34,6 +37,7 @@ local function ago(ts)
   return math.floor(s / 86400) .. " days ago"
 end
 local function idOf(link) return link and tonumber(link:match("item:(%d+)")) end
+NS.say, NS.after, NS.safe, NS.ago, NS.idOf = say, after, safe, ago, idOf
 
 -- ---------- JSON ----------
 local function jstr(s)
@@ -126,6 +130,8 @@ local function readContainers(kind)
   return items, slots
 end
 
+NS.readContainers = readContainers
+
 -- The bank can only be read while it's open, so remember it every time you visit.
 local function rememberBank()
   local items, slots = readContainers("bank")
@@ -153,6 +159,9 @@ end)
 
 -- ---------- quests ----------
 local function questDone(id)
+  return NS.questDone(id)
+end
+function NS.questDone(id)
   local f = (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) or IsQuestFlaggedCompleted
   if not f then return nil end
   local ok, r = pcall(f, id)
@@ -200,8 +209,8 @@ end
 
 -- ---------- copy window ----------
 local frame
-local function show(text, title)
-  PaladinTrackerExportDB.last = text
+local function show(text, title, onSave)
+  if not onSave then PaladinTrackerExportDB.last = text end
   if not frame then
     local ok, f = pcall(CreateFrame, "Frame", "PTEFrame", UIParent, "BasicFrameTemplateWithInset")
     if not ok or not f then f = CreateFrame("Frame", "PTEFrame", UIParent) end
@@ -218,11 +227,18 @@ local function show(text, title)
     if not f.CloseButton then
       local c = CreateFrame("Button", nil, f, "UIPanelCloseButton"); c:SetPoint("TOPRIGHT", 0, 0)
     end
+    local sb = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    sb:SetSize(90, 22); sb:SetPoint("TOPRIGHT", -30, -26); sb:SetText("Save")
+    sb:SetScript("OnClick", function() if f.onSave then f.onSave(f.eb:GetText()); f:Hide() end end)
+    f.save = sb
     frame = f
   end
-  frame.label:SetText((title or "Export") .. ": press Ctrl+A, then Ctrl+C, then paste into the tracker")
-  frame.eb:SetText(text); frame:Show(); frame.eb:SetFocus(); frame.eb:HighlightText()
+  frame.onSave = onSave
+  if onSave then frame.save:Show() else frame.save:Hide() end
+  frame.label:SetText(onSave and (title .. ": paste with Ctrl+V, then click Save") or ((title or "Export") .. ": press Ctrl+A, then Ctrl+C, then paste into the tracker"))
+  frame.eb:SetText(text or ""); frame:Show(); frame.eb:SetFocus(); if not onSave then frame.eb:HighlightText() end
 end
+NS.show = show
 
 -- ---------- character ----------
 local function charJson()
@@ -247,6 +263,11 @@ end
 
 -- ---------- gear ----------
 -- one equipped item as a plain table (slot, id, name, link, tooltip lines)
+NS.equippedIds = function()
+  local t = {}
+  for _, s in ipairs(SLOTS) do local id = GetInventoryItemID("player", s[1]); if id then t[#t + 1] = id end end
+  return t
+end
 local function equippedNow()
   local list = {}
   for _, s in ipairs(SLOTS) do
@@ -311,7 +332,8 @@ local function managerSets(bags, bank)
 end
 
 -- ---------- full export ----------
-local function exportAll()
+-- returns the export text and the chat summary lines
+function NS.buildExport()
   local bags = readContainers("bags")
   local bankSnap = PaladinTrackerExportCharDB.bank
   local bank = (bankSnap and bankSnap.items) or {}
@@ -366,12 +388,17 @@ local function exportAll()
     .. ',"quests":{' .. table.concat(qParts, ",") .. "}"
     .. ',"questLog":[' .. table.concat(logParts, ",") .. "]"
     .. ',"reps":{' .. table.concat(repParts, ",") .. "}}"
+  local lines = {
+    "exported what you're wearing, " .. nBag .. " different items in your bags, " .. nq .. " quest checks (" .. nDone .. " done) and " .. #logParts .. " quests in your log.",
+    "Gear sets: " .. (#summary > 0 and table.concat(summary, ", ") or "none saved yet. Wear a set and type /pte save ret (or aoe, prot)."),
+    bankSnap and ("Bank: as of your last visit, " .. ago(bankSnap.at) .. ".") or "Bank: not seen yet. Open your bank once, then run /pte again to include it.",
+  }
+  return out, lines
+end
+local function exportAll()
+  local out, lines = NS.buildExport()
   show(out, "Paladin Tracker export")
-
-  say("exported what you're wearing, " .. nBag .. " different items in your bags, " .. nq .. " quest checks (" .. nDone .. " done) and " .. #logParts .. " quests in your log.")
-  say("Gear sets: " .. (#summary > 0 and table.concat(summary, ", ") or "none saved yet. Wear a set and type /pte save ret (or aoe, prot)."))
-  if bankSnap then say("Bank: as of your last visit, " .. ago(bankSnap.at) .. ".")
-  else say("Bank: not seen yet. Open your bank once, then run /pte again to include it.") end
+  for _, l in ipairs(lines) do say(l) end
 end
 
 -- ---------- saved sets ----------
@@ -425,6 +452,8 @@ end
 
 local function help()
   say("/pte  export everything (gear sets, bags, bank, quests) for one paste")
+  say("/pte want  paste your wanted list from the tracker (drop alerts)    /pte want clear")
+  say("/pte alerts on|off    /pte sound on|off    /pte test  self-test    /pte test alert  sample alert")
   say("/pte save ret|aoe|prot  remember what you're wearing as that set")
   say("/pte sets  list saved sets    /pte clear ret|aoe|prot  forget one")
   say("Tip: Equipment Manager sets with Ret, AoE/Farm or Prot/Tank in the name are picked up automatically.")
@@ -439,5 +468,8 @@ SlashCmdList.PALADINTRACKEREXPORT = function(msg)
   elseif cmd == "sets" then listSets()
   elseif cmd == "clear" then clearSet(arg)
   elseif cmd == "items" then exportItems()
+  elseif cmd == "want" and NS.wantCommand then NS.wantCommand(arg)
+  elseif (cmd == "alerts" or cmd == "sound") and NS.toggle then NS.toggle(cmd, arg)
+  elseif cmd == "test" and NS.selfTest then NS.selfTest(arg)
   else help() end
 end

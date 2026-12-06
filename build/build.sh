@@ -15,6 +15,18 @@ db = json.loads(db)
 ids = sorted({i["wowheadId"] for i in db["items"] if i.get("wowheadId")})
 open("addon/PaladinTrackerExport/ItemIDs.lua", "w").write("-- Generated from items.json by build/build.sh. Item IDs the tracker can compare.\nPaladinTrackerItemIDs = {\n" + ",\n".join(", ".join(str(x) for x in ids[i:i+12]) for i in range(0, len(ids), 12)) + ",\n}\n")
 print("addon item list:", len(ids))
+# labels for in-game alerts: what each tracked item is for, e.g. "Ret BiS, Prot alternative"
+SPEC = {"ret": "Ret", "aoe": "AoE", "prot": "Prot"}
+ROLE = {"bis": "BiS", "realistic": "realistic", "alt": "alternative", "budget": "budget", "swap": "swap", "prereq": "T0.5 hand-in",
+        "spare": "spare", "avoid": "avoidance set", "bv": "block-value set", "defcap": "def-cap set", "enh": "enchant"}
+def lua_s(x): return '"' + str(x).replace("\\", "\\\\").replace('"', '\\"') + '"'
+info = []
+for it in db["items"]:
+    if not it.get("wowheadId") or it.get("slot") == "Enhancement": continue
+    roles = ", ".join(f"{SPEC[p]} {ROLE.get(r, r)}" for p, r in it["profiles"].items() if p in SPEC)
+    info.append(f"  [{it['wowheadId']}] = {{ n = {lua_s(it['name'])}, r = {lua_s(roles)}, p = {lua_s(it['priority'])}, f = {lua_s(it.get('faction','both'))} }},")
+open("addon/PaladinTrackerExport/ItemInfo.lua", "w").write("-- Generated from items.json by build/build.sh. What each tracked item is for (used by drop alerts).\nPaladinTrackerItemInfo = {\n" + "\n".join(info) + "\n}\n")
+print("addon item labels:", len(info))
 qids = set()
 for q in db.get("rewardQuests", []):
     if q.get("questId"): qids.add(q["questId"])

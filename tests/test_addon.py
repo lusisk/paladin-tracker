@@ -9,7 +9,7 @@ def check(c, m):
 lua = lua51.LuaRuntime(unpack_returned_tuples=True)
 lua.execute(r'''
 local tipLines = {}
-CHAT = {}; EDITTEXT = nil; EVENTS = {}; HANDLER = nil
+CHAT = {}; EDITTEXT = nil; EVENTS = {}; FRAMES = {}; RAIDWARN = {}; SOUNDS = {}
 _G.DEFAULT_CHAT_FRAME = { AddMessage = function(self, m) CHAT[#CHAT+1] = m end }
 local function setTip(l) tipLines = l; for i=1,10 do _G["PTEScanTipTextLeft"..i].text = l[i]; _G["PTEScanTipTextRight"..i].text=nil end end
 local function frameObj(name)
@@ -24,8 +24,9 @@ local function frameObj(name)
   o.SetInventoryItem = function(self, unit, slot) setTip({"Worn "..INV[slot], "+"..(INV[slot]%40).." Strength"}) end
   o.SetBagItem = function(self, bag, slot) local x = CONT[bag] and CONT[bag][slot]; setTip({"Bag "..x[1], "+7 Stamina"}) end
   o.SetHyperlink = function(self, l) setTip({"Link "..l, "+3 Agility"}) end
-  o.RegisterEvent = function(self, e) if e:match("^PLAYER_INTERACTION") then error("unknown event") end EVENTS[e] = true end
-  o.SetScript = function(self, k, fn) if k == "OnEvent" then HANDLER = fn end end
+  o.RegisterEvent = function(self, e) if e:match("^PLAYER_INTERACTION") then error("unknown event") end EVENTS[e] = true; if not rawget(self, "events") then rawset(self, "events", {}) end; rawget(self, "events")[e] = true; FRAMES[#FRAMES+1] = self end
+  o.SetScript = function(self, k, fn) if k == "OnEvent" then rawset(self, "onevent", fn) end; if k == "OnClick" then rawset(self, "onclick", fn) end end
+  o.SetSize = function() end
   if name then _G[name] = o end
   return o
 end
@@ -68,10 +69,21 @@ function UnitStat(u, i) return 50, 100+i end
 NOW = 1765000000
 function time() return NOW end
 SlashCmdList = {}
+function FIRE(e, ...) local done = {} for _, f in ipairs(FRAMES) do if not done[f] and rawget(f, "events")[e] and rawget(f, "onevent") then done[f] = true; rawget(f, "onevent")(f, e, ...) end end end
+function GetTime() return NOW end
+RaidWarningFrame = {}; ChatTypeInfo = { RAID_WARNING = {} }
+function RaidNotice_AddMessage(f, text) RAIDWARN[#RAIDWARN+1] = text end
+function PlaySound(id) SOUNDS[#SOUNDS+1] = id end
+SOUNDKIT = { RAID_WARNING = 8959 }
+LOOT = {}
+function GetNumLootItems() return #LOOT end
+function GetLootSlotLink(i) return LOOT[i] end
+function GetLootRollItemLink(id) return "|cffa335ee|Hitem:13965::::|h[Blackhand's Breadth]|h|r" end
 ''')
-for f in ["ItemIDs.lua", "QuestIDs.lua"]:
-    lua.execute(open(f"{ROOT}/addon/PaladinTrackerExport/{f}").read())
-lua.execute(open(f"{ROOT}/addon/PaladinTrackerExport/Core.lua").read().replace("local ADDON = ...", "local ADDON = 'PaladinTrackerExport'"))
+loader = lua.eval("function(src, name, ns) local fn = assert(loadstring(src, name)); return fn('PaladinTrackerExport', ns) end")
+NS = lua.table()
+for f in ["ItemIDs.lua", "ItemInfo.lua", "QuestIDs.lua", "Core.lua", "Alerts.lua", "SelfTest.lua"]:
+    loader(open(f"{ROOT}/addon/PaladinTrackerExport/{f}").read(), f, NS)
 G = lua.globals(); pte = G.SlashCmdList.PALADINTRACKEREXPORT
 chat = lambda: list(G.CHAT.values())
 
@@ -98,8 +110,8 @@ check(d["questLog"] == [{"id":8933,"title":"Just Compensation","complete":False}
 check(d["reps"]["529"] == {"name":"Argent Dawn","standing":"Friendly","value":1200,"max":6000}, "Argent Dawn standing exported")
 
 # visit the bank, then export again later
-G.BANKOPEN = True; G.HANDLER(None, "BANKFRAME_OPENED"); G.RUN_TIMERS(); G.BANKOPEN = False
-G.HANDLER(None, "BANKFRAME_CLOSED")
+G.BANKOPEN = True; G.FIRE("BANKFRAME_OPENED"); G.RUN_TIMERS(); G.BANKOPEN = False
+G.FIRE("BANKFRAME_CLOSED")
 G.NOW = 1765000000 + 7200
 pte("")
 d = json.loads(G.EDITTEXT)
@@ -110,7 +122,50 @@ pte("sets"); check("Retribution: 3 items" in chat()[-3] and "not saved" in chat(
 pte("clear ret"); pte("sets"); check("not saved" in chat()[-3], "/pte clear forgets a set")
 pte("save ret")
 pte(""); EXPORT = G.EDITTEXT
-pte("help"); check(chat()[-4].startswith("|cffe8b04bPaladin Tracker:|r /pte  export everything"), "help text")
+pte("help"); check(any(c.startswith("|cffe8b04bPaladin Tracker:|r /pte  export everything") for c in chat()[-7:]) and any("/pte test" in c for c in chat()[-7:]), "help text")
+
+# ---------- drop and pickup alerts ----------
+rw = lambda: list(G.RAIDWARN.values())
+G.FIRE("PLAYER_ENTERING_WORLD"); G.RUN_TIMERS()
+G.LOOT[1] = "|cff1eff00|Hitem:2589::::|h[Linen Cloth]|h|r"; G.LOOT[2] = "|cff0070dd|Hitem:15411::::|h[Mark of Fordring]|h|r"
+n0 = len(rw()); G.FIRE("LOOT_OPENED")
+check(len(rw()) == n0 + 1 and "Mark of Fordring" in rw()[-1] and "Ret BiS" in rw()[-1], "loot window: alert for Mark of Fordring only (Ret BiS)")
+G.FIRE("LOOT_READY"); check(len(rw()) == n0 + 1, "same item not alerted twice within 30 s")
+check(len(list(G.SOUNDS.values())) >= 1, "alert plays a sound")
+G.FIRE("START_LOOT_ROLL", 7); check("Blackhand's Breadth" in rw()[-1] and "roll" in chat()[-1], "group roll alert")
+G.FIRE("CHAT_MSG_LOOT", "Bob receives loot: |cffa335ee|Hitem:17774::::|h[Mark of the Chosen]|h|r."); check("Mark of the Chosen" in rw()[-1] and "went to Bob" in rw()[-1], "someone else's loot alert")
+n1 = len(rw()); G.FIRE("CHAT_MSG_LOOT", "You receive loot: |cffa335ee|Hitem:12640::::|h[x]|h|r."); check(len(rw()) == n1, "own loot message ignored (the bag check handles it)")
+G.FIRE("ENCOUNTER_LOOT_RECEIVED", 1, 13965, None, 1, "Kris"); check(len(rw()) == n1, "boss loot to yourself not double-alerted")
+# pickup: a needed item appears in bags
+G.CONT[2] = lua.table(); G.CONT[2][1] = lua.table(15411, 1)
+G.FIRE("BAG_UPDATE_DELAYED"); check("Got it" in chat()[-1] and "Mark of Fordring" in chat()[-1], "pickup alert when a needed item lands in your bags")
+n2 = len(rw()); G.FIRE("BAG_UPDATE_DELAYED"); check(len(rw()) == n2, "no repeat pickup alert without a new item")
+# wanted list: only what you still need
+items = G.NS_parseWanted if False else None
+loaderNS = NS
+res = lua.eval("function(ns, t) local items, n = ns.parseWanted(t); return items, n end")(NS, "PTW1|17774:Prot BiS|13180:Charger material, 2 of 5")
+check(res[1] == 2 and res[0][13180] == "Charger material, 2 of 5", "wanted list parses")
+check(lua.eval("function(ns) return select(2, ns.parseWanted('hello')) end")(NS).startswith("That isn't"), "bad paste explained")
+pte("want"); G.PTEFrame.onSave("PTW1|17774:Prot BiS")
+check("saved 1 items" in chat()[-1], "/pte want saves the list")
+G.LOOT[2] = "|cff0070dd|Hitem:15411::::|h[Mark of Fordring]|h|r"; G.NOW = G.NOW + 100; n3 = len(rw()); G.FIRE("LOOT_OPENED")
+check(len(rw()) == n3, "with a wanted list, items not on it don't alert")
+G.LOOT[2] = "|cffa335ee|Hitem:17774::::|h[Mark of the Chosen]|h|r"; G.NOW = G.NOW + 100; G.FIRE("LOOT_OPENED"); check(len(rw()) == n3 + 1 and "Prot BiS" in rw()[-1], "and items on it do")
+pte("alerts off"); G.NOW = G.NOW + 100; n4 = len(rw()); G.FIRE("LOOT_OPENED"); check(len(rw()) == n4, "/pte alerts off silences alerts")
+pte("alerts on"); pte("sound off"); s0 = len(list(G.SOUNDS.values())); G.NOW = G.NOW + 100; G.FIRE("LOOT_OPENED"); check(len(list(G.SOUNDS.values())) == s0 and len(rw()) == n4 + 1, "/pte sound off keeps the message, drops the sound")
+pte("sound on"); pte("want clear"); check("cleared" in chat()[-1], "/pte want clear")
+
+# ---------- in-game self-test ----------
+pte("test")
+rep_text = G.EDITTEXT; print(rep_text)
+check("Self-test" in rep_text or "self-test" in rep_text, "self-test report window")
+check("FAIL" not in rep_text and "All checks passed" in chat()[-1], "self-test passes against the mock client")
+pte("test alert"); check("[TEST]" in rw()[-1], "/pte test alert shows a sample alert")
+# self-test catches a broken environment
+saved = G.GetLootSlotLink; G.GetLootSlotLink = None
+fails = lua.eval("function(ns) return (ns.selfTest('')) end")(NS)
+check(fails == 1 and "1 check(s) failed" in chat()[-2] and "Loot window API" in chat()[-1], "self-test reports a missing API as a failure")
+G.GetLootSlotLink = saved
 print("export size KB:", round(len(EXPORT) / 1024, 1))
 
 # ---------- import into the tracker ----------

@@ -63,6 +63,10 @@ Items you add are saved with your progress, so "Copy progress as text" and Expor
 4. **Export**: type `/pte`, press Ctrl+A, Ctrl+C.
 5. **Import**: Settings and data → *Import from WoW*, paste, Import. A summary lists everything it changed, and Undo reverts it.
 
+**Drop alerts.** The addon tells you when something you need shows up: an on-screen raid-warning message, a sound and a chat line when it's in a loot window, up for a group roll, or looted by someone else, and a "Got it" alert when one lands in your bags from any source (loot, quest reward, mail, Auction House, trade). Out of the box it alerts for every tracked item for your faction. For alerts on only what you still need: after an import, click **Copy wanted list for the addon** in Settings and data, then in game `/pte want`, paste, Save. Repeat after imports when your list changes. `/pte want clear` goes back to every tracked item. `/pte alerts on|off` and `/pte sound on|off` toggle them.
+
+**Self-test.** `/pte test` checks the game APIs the addon uses, that its data loaded, that it can read your bags and quests, fakes a drop and a pickup (you'll see and hear a [TEST] alert), and checks the export. It prints PASS/FAIL in chat and opens a copyable report. `/pte test alert` just shows a sample alert.
+
 Other commands: `/pte sets` (what's saved), `/pte clear prot` (forget a set), `/pte items` (tooltips for every tracked item; rarely needed now that Wowhead data loads automatically), `/pte help`.
 
 How quest results are decided: quest not done → left open. Done and a reward is in your gear, bags or bank → "took that reward". Done, Eranikus follow-up also done → trinket gone. Done and no reward found → marked "can't get anymore", but only once the bank has been included; before that it says "Quest done: check bank" and writes nothing off. Results you set by hand are never overwritten unless the addon finds the reward. Quests with no known ID still need the manual check on the Quest check page.
