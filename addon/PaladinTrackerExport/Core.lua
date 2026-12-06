@@ -159,6 +159,45 @@ local function questDone(id)
   if ok then return r and true or false end
 end
 
+-- quests currently in your log: { {id=, title=, complete=} }
+local function questLog()
+  local out = {}
+  if C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo then
+    for i = 1, (safe(C_QuestLog.GetNumQuestLogEntries) or 0) do
+      local q = safe(C_QuestLog.GetInfo, i)
+      if q and not q.isHeader and q.questID and q.questID > 0 then
+        local c = safe(C_QuestLog.IsComplete, q.questID)
+        out[#out + 1] = { id = q.questID, title = q.title or "", complete = c and true or false }
+      end
+    end
+  elseif GetNumQuestLogEntries and GetQuestLogTitle then
+    for i = 1, (safe(GetNumQuestLogEntries) or 0) do
+      local title, _, _, isHeader, _, isComplete, _, id = safe(GetQuestLogTitle, i)
+      if title and not isHeader then out[#out + 1] = { id = id or 0, title = title, complete = (isComplete == 1 or isComplete == true) } end
+    end
+  end
+  return out
+end
+
+-- reputation standing by faction ID, falling back to the name
+local STANDING = { "Hated", "Hostile", "Unfriendly", "Neutral", "Friendly", "Honored", "Revered", "Exalted" }
+local function repInfo(id, wantName)
+  if C_Reputation and C_Reputation.GetFactionDataByID then
+    local d = safe(C_Reputation.GetFactionDataByID, id)
+    if d and d.name then return d.name, STANDING[d.reaction] or tostring(d.reaction), (d.currentStanding or 0) - (d.currentReactionThreshold or 0), (d.nextReactionThreshold or 0) - (d.currentReactionThreshold or 0) end
+  end
+  if GetFactionInfoByID then
+    local name, _, standing, lo, hi, val = safe(GetFactionInfoByID, id)
+    if name then return name, STANDING[standing] or tostring(standing), (val or 0) - (lo or 0), (hi or 0) - (lo or 0) end
+  end
+  if GetNumFactions and GetFactionInfo then
+    for i = 1, (safe(GetNumFactions) or 0) do
+      local name, _, standing, lo, hi, val = safe(GetFactionInfo, i)
+      if name == wantName then return name, STANDING[standing] or tostring(standing), (val or 0) - (lo or 0), (hi or 0) - (lo or 0) end
+    end
+  end
+end
+
 -- ---------- copy window ----------
 local frame
 local function show(text, title)
@@ -310,16 +349,26 @@ local function exportAll()
     end
   end
 
+  local logParts = {}
+  for i, q in ipairs(questLog()) do logParts[i] = string.format('{"id":%d,"title":%s,"complete":%s}', q.id, jstr(q.title), q.complete and "true" or "false") end
+  local repParts = {}
+  for _, r in ipairs({ { 529, "Argent Dawn" } }) do
+    local name, standing, val, max = repInfo(r[1], r[2])
+    if name then repParts[#repParts + 1] = string.format('"%d":{"name":%s,"standing":%s,"value":%s,"max":%s}', r[1], jstr(name), jstr(standing), jnum(val), jnum(max)) end
+  end
+
   local out = '{"pte":2,"kind":"full","exportedAt":' .. jnum(time())
     .. ',"character":' .. charJson()
     .. ',"equipped":' .. gearJson(equippedNow())
     .. ',"sets":{' .. table.concat(setParts, ",") .. "}"
     .. ',"bags":' .. bagJson
     .. ',"bank":' .. bankJson
-    .. ',"quests":{' .. table.concat(qParts, ",") .. "}}"
+    .. ',"quests":{' .. table.concat(qParts, ",") .. "}"
+    .. ',"questLog":[' .. table.concat(logParts, ",") .. "]"
+    .. ',"reps":{' .. table.concat(repParts, ",") .. "}}"
   show(out, "Paladin Tracker export")
 
-  say("exported what you're wearing, " .. nBag .. " different items in your bags, and " .. nq .. " quest checks (" .. nDone .. " done).")
+  say("exported what you're wearing, " .. nBag .. " different items in your bags, " .. nq .. " quest checks (" .. nDone .. " done) and " .. #logParts .. " quests in your log.")
   say("Gear sets: " .. (#summary > 0 and table.concat(summary, ", ") or "none saved yet. Wear a set and type /pte save ret (or aoe, prot)."))
   if bankSnap then say("Bank: as of your last visit, " .. ago(bankSnap.at) .. ".")
   else say("Bank: not seen yet. Open your bank once, then run /pte again to include it.") end

@@ -22,6 +22,7 @@ for q in db.get("rewardQuests", []):
 for ql in db["questlines"].values():
     for st in ql["steps"]:
         if st.get("questId"): qids.add(st["questId"])
+        qids.update(st.get("questIds") or []); qids.update(st.get("partIds") or [])
 qids = sorted(qids)
 open("addon/PaladinTrackerExport/QuestIDs.lua", "w").write("-- Generated from items.json by build/build.sh. Quest IDs /pte checks (reward quests and questline steps).\nPaladinTrackerQuestIDs = {\n" + ",\n".join(", ".join(str(x) for x in qids[i:i+12]) for i in range(0, len(qids), 12)) + ",\n}\n")
 print("addon quest list:", len(qids))

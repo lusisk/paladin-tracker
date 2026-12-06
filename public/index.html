@@ -162,6 +162,13 @@ label.check{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .have.farming{border-color:var(--farm);border-style:dashed}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;display:block;margin-top:4px}
 .slot .settled .target{opacity:.55}
+.farm .gph{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.farm .gph b{font-size:18px}
+.farm.locked{opacity:.8}
+ul.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+ul.checks .ok{color:var(--ok)} ul.checks .bad{color:var(--bad)} ul.checks .warn{color:var(--warn,#e8b04b)}
+.here{border-color:#7a3d5c}
+.here .here-t{font-size:18px;font-weight:600;margin:2px 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .runs{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
 details.run>summary{list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) 220px;gap:14px;align-items:center;padding:14px var(--s4);cursor:pointer}
 details.run>summary::-webkit-details-marker{display:none}
@@ -439,6 +446,18 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
     "title": "Method.gg: Tarnished Undermine Reals (vendor location)",
     "url": "https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items"
    },
+   "CC_ATT": {
+    "title": "ConquestCapped: WoW Forever attunements and keys (updated 2 Dec 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-attunements/"
+   },
+   "WT_ONY_A": {
+    "title": "Warcraft Tavern: Onyxia's Lair attunement, Alliance (WoW Forever)",
+    "url": "https://www.warcrafttavern.com/forever/guides/onyxias-lair-attunement-alliance/"
+   },
+   "METHOD_ONY": {
+    "title": "Method: Onyxia's Lair attunement in WoW Forever",
+    "url": "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet"
+   },
    "FG_LVL": {
     "title": "WoW Forever Guides: dungeon level ranges (guide range, Group Finder level, door level)",
     "url": "https://wowforeverguides.com/dungeons/by-level"
@@ -462,6 +481,18 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "WT_ATTUNE": {
     "title": "Warcraft Tavern: keys and attunements (braziers, Crescent Key)",
     "url": "https://warcrafttavern.com/wow-classic/guides/wow-classic-keys-and-attunements"
+   },
+   "CC_AOEFARM": {
+    "title": "ConquestCapped: WoW Forever Paladin AoE Farming Guide (updated 2 Dec 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/paladin-aoe-farming/"
+   },
+   "CC_SOLO": {
+    "title": "ConquestCapped: WoW Forever Solo Dungeon Gold Farming at Level 60 (28 Nov 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/"
+   },
+   "CC_MARA": {
+    "title": "ConquestCapped: WoW Forever Maraudon Solo Farm (updated 4 Dec 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/maraudon-solo-farm/"
    }
   }
  },
@@ -6876,6 +6907,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Stormwind City",
      "task": "The Tome of Nobility from Duthorian Rall. Free; teaches Apprentice Riding.",
      "questId": 1661,
+     "questIds": [
+      1661
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=1661",
      "npc": "Duthorian Rall (Cathedral of Light ~50.6, 47.5)",
@@ -6891,6 +6926,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Stormwind City",
      "task": "Talk to Duthorian Rall, then Lord Grayson Shadowbreaker (Cathedral of Light ~48.5, 50.0). Accept both branches.",
      "questId": 7638,
+     "questIds": [
+      7638
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7638",
      "npc": "Lord Grayson Shadowbreaker",
@@ -6906,6 +6945,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Ironforge, Mystic Ward",
      "task": "Pay High Priest Rohan 150g for Rohan's Exorcism Censer.",
      "questId": 7637,
+     "questIds": [
+      7637
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7637",
      "npc": "High Priest Rohan",
@@ -6921,6 +6964,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Ironforge -> Stormwind",
      "task": "Return the censer to Grayson.",
      "questId": 7639,
+     "questIds": [
+      7639
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7639",
      "npc": "Lord Grayson Shadowbreaker",
@@ -6936,6 +6983,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Eastern Plaguelands (Terrordale, NW)",
      "task": "Kill 25 Terrordale Spirits: stand in a green circle and use the censer (1-3 spirits per use). Best spot SE of the ruined town near the Terrorweb Tunnel exit (~21.6, 34.8). ~30 min solo.",
      "questId": 7640,
+     "questIds": [
+      7640
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7640",
      "npc": null,
@@ -6951,6 +7002,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Stormwind, Dwarven District",
      "task": "Speak with Grimand Elmore (~59.6, 34.0; may walk to the forge).",
      "questId": 7641,
+     "questIds": [
+      7641
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7641",
      "npc": "Grimand Elmore",
@@ -6966,6 +7021,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Stormwind",
      "task": "Hand in 40 Runecloth, 6 Arcanite Bar, 10 Arthas' Tears, 5 Stratholme Holy Water and 150g.",
      "questId": 7642,
+     "questIds": [
+      7642
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7642",
      "npc": "Grimand Elmore",
@@ -6986,6 +7045,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Stormwind",
      "task": "Grimand forges the Arcanite Barding; take it to Grayson (he keeps it until Terrordale is done).",
      "questId": 7648,
+     "questIds": [
+      7648
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7648",
      "npc": null,
@@ -7001,6 +7064,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Southshore, Hillsbrad Foothills",
      "task": "Merideth Carlson (stable master, ~52.0, 55.6): 20 Enriched Manna Biscuits + 50g. Free replacement if lost.",
      "questId": 7645,
+     "questIds": [
+      7645
+     ],
+     "partIds": [],
      "extraGold": 12.6,
      "link": "https://www.wowhead.com/forever/quest=7645",
      "npc": "Merideth Carlson",
@@ -7018,6 +7085,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Dire Maul West, Feralas",
      "task": "Kill Tendris Warpwood (clear Ironbark Protectors first). Feed the ghost horse. Crescent Key or a Rogue needed for the door. Everyone in the group gets the spirit.",
      "questId": 7643,
+     "questIds": [
+      7643
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7643",
      "npc": "Tendris Warpwood",
@@ -7037,6 +7108,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Dire Maul -> Stormwind",
      "task": "Starts automatically; return the blessed barding to Grayson.",
      "questId": 7644,
+     "questIds": [
+      7644
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7644",
      "npc": null,
@@ -7052,6 +7127,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Stormwind",
      "task": "Hand in 1 Azerothian Diamond + 1 Pristine Black Diamond. Accept Judgment and Redemption at once (Lord Grayson's Satchel).",
      "questId": 7646,
+     "questIds": [
+      7646
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7646",
      "npc": null,
@@ -7070,6 +7149,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Scholomance (Great Ossuary / Rattlegore's room)",
      "task": "Full group. Clear the room incl. Rattlegore, use the scryer, judge 4 spirit waves with the right seal, kill Death Knight Darkreaver, judge Charger's Lost Soul, give it and the barding to Darkreaver's Fallen Charger. Teaches Summon Charger + Journeyman Riding.",
      "questId": 7647,
+     "questIds": [
+      7647
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7647",
      "npc": null,
@@ -7155,6 +7238,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Bandarion Keep, Tirisfal Glades",
      "task": "Report to Danitha (97022), then A Paladin's Steed. Free warhorse + Apprentice Riding.",
      "questId": 94971,
+     "questIds": [
+      94971
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=94971",
      "npc": "Danitha Morr (22.0, 44.6)",
@@ -7170,6 +7257,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Bandarion Keep",
      "task": "From Alodan the Hopeful, Breton Samuels or Garen Largo at level 60; talk to Danitha Morr.",
      "questId": 97174,
+     "questIds": [
+      97174
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97174",
      "npc": "Danitha Morr",
@@ -7185,6 +7276,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Orgrimmar",
      "task": "Pay High Priest Zayus 150g for the censer.",
      "questId": 97175,
+     "questIds": [
+      97175
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97175",
      "npc": "High Priest Zayus",
@@ -7200,6 +7295,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Terrordale, Eastern Plaguelands",
      "task": "Destroy 25 Terrordale Spirits with the censer.",
      "questId": 97176,
+     "questIds": [
+      97176
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97176",
      "npc": null,
@@ -7215,6 +7314,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Bandarion Keep",
      "task": "Return the censer to Danitha.",
      "questId": 97177,
+     "questIds": [
+      97177
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97177",
      "npc": null,
@@ -7230,6 +7333,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Tarren Mill, Hillsbrad Foothills",
      "task": "Talk to Ott.",
      "questId": 97178,
+     "questIds": [
+      97178
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97178",
      "npc": "Ott",
@@ -7245,6 +7352,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Tarren Mill",
      "task": "Bring 40 Runecloth, 6 Arcanite Bar, 10 Arthas' Tears, 5 Stratholme Holy Water, 150g.",
      "questId": 97179,
+     "questIds": [
+      97179
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97179",
      "npc": "Ott",
@@ -7265,6 +7376,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Bandarion Keep",
      "task": "Take the Arcanite Barding to Danitha.",
      "questId": 97180,
+     "questIds": [
+      97180
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97180",
      "npc": null,
@@ -7280,6 +7395,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Eastern Plaguelands",
      "task": "Bring Nathanos Blightcaller 20 biscuits + 50g.",
      "questId": 97186,
+     "questIds": [
+      97186
+     ],
+     "partIds": [],
      "extraGold": 12.6,
      "link": "https://www.wowhead.com/forever/quest=97186",
      "npc": "Nathanos Blightcaller",
@@ -7297,6 +7416,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Dire Maul West, Feralas",
      "task": "Free the spirit from Tendris Warpwood; give feed and barding. Group required.",
      "questId": 97182,
+     "questIds": [
+      97182
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97182",
      "npc": null,
@@ -7312,6 +7435,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Bandarion Keep",
      "task": "Return the blessed barding to Danitha.",
      "questId": 97183,
+     "questIds": [
+      97183
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97183",
      "npc": null,
@@ -7327,6 +7454,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Bandarion Keep",
      "task": "Bring 1 Azerothian Diamond + 1 Pristine Black Diamond.",
      "questId": 97184,
+     "questIds": [
+      97184
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97184",
      "npc": null,
@@ -7345,6 +7476,10 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "where": "Scholomance",
      "task": "Use the scryer, beat the 4 waves and Death Knight Darkreaver. Teaches Summon Forsaken Charger + Journeyman Riding.",
      "questId": 97185,
+     "questIds": [
+      97185
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97185",
      "npc": null,
@@ -7359,6 +7494,8 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
   "tier05": {
    "name": "Tier 0.5 (Soulforge) questline",
    "faction": "both",
+   "linear": true,
+   "idNote": "Quest IDs from Wowhead's WoW Forever data. Class-specific hand-ins use the Alliance Paladin versions (8908, 8933, 8954, 9002); Horde Paladin versions are not checked.",
    "goldTotal": 227,
    "sources": [
     "CC_T05",
@@ -7492,9 +7629,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "An Earnest Proposition",
      "where": "Deliana / Mokvar",
      "task": "Hand in Lightforge Bracers, 15 samples and 20g. Receive Soulforge bracers (pick the Retribution version).",
-     "questId": null,
+     "questId": 8908,
+     "questIds": [
+      8908
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8908",
      "npc": null,
      "gold": 20,
      "group": false,
@@ -7509,9 +7650,14 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "A Supernatural Device",
      "where": "Gadgetzan",
      "task": "Take the container to Mux Manascrambler (52.4, 27.2).",
-     "questId": null,
+     "questId": 8922,
+     "questIds": [
+      8922,
+      8923
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8922",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7524,9 +7670,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "The Ectoplasmic Distiller",
      "where": "Gadgetzan",
      "task": "Bring Delicate Arcanite Converter, 4 Greater Eternal Essence, 10 Stonescale Oil, 25 Volcanic Ash and 40g.",
-     "questId": null,
+     "questId": 8921,
+     "questIds": [
+      8921
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8921",
      "npc": null,
      "gold": 40,
      "group": false,
@@ -7544,9 +7694,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Hunting for Ectoplasm",
      "where": "Silithus, Winterspring, Eastern Plaguelands",
      "task": "Collect 12 Scorched, 12 Frozen and 12 Stable Ectoplasm.",
-     "questId": null,
+     "questId": 8924,
+     "questIds": [
+      8924
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8924",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7563,9 +7717,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "A Portable Power Source",
      "where": "Burning Steppes",
      "task": "Kill Magma Lord Bokk for the Magma Core.",
-     "questId": null,
+     "questId": 8925,
+     "questIds": [
+      8925
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8925",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7578,9 +7736,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "A Shifty Merchant",
      "where": "Darkwhisper Gorge, Winterspring",
      "task": "Buy the Fel Elemental Rod from Vi'el for 40g.",
-     "questId": null,
+     "questId": 8928,
+     "questIds": [
+      8928
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8928",
      "npc": null,
      "gold": 40,
      "group": false,
@@ -7593,9 +7755,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Return to Deliana / Mokvar",
      "where": "Gadgetzan -> home city",
      "task": "Bring the Extra-Dimensional Ghost Revealer home.",
-     "questId": null,
+     "questId": 8977,
+     "questIds": [
+      8977
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8977",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7608,9 +7774,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Just Compensation",
      "where": "Deliana / Mokvar",
      "task": "Hand in Lightforge Belt + Gauntlets. Pick the Retribution box (Soulforge Belt + Gauntlets).",
-     "questId": null,
+     "questId": 8933,
+     "questIds": [
+      8933
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8933",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7623,9 +7793,14 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "In Search of Anthion",
      "where": "Stratholme Main Gate (26.1, 11.3)",
      "task": "Speak with Anthion Harmon using the Ghost Revealer.",
-     "questId": null,
+     "questId": 8929,
+     "questIds": [
+      8929,
+      8930
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8929",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7642,9 +7817,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Dead Man's Plea",
      "where": "Stratholme (Undead side)",
      "task": "Kill Baron Rivendare within the time limit and free Ysida Harmon.",
-     "questId": null,
+     "questId": 8945,
+     "questIds": [
+      8945
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8945",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7661,9 +7840,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Proof of Life",
      "where": "Stratholme",
      "task": "Bring Ysida's Locket to Anthion.",
-     "questId": null,
+     "questId": 8946,
+     "questIds": [
+      8946
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8946",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7680,9 +7863,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Anthion's Strange Request",
      "where": "Stratholme",
      "task": "Bring 3 Dark Iron Bar, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hide.",
-     "questId": null,
+     "questId": 8947,
+     "questIds": [
+      8947
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8947",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7704,9 +7891,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Anthion's Old Friend",
      "where": "Dire Maul library",
      "task": "Take the Incomplete Banner of Provocation to Falrin Treeshaper.",
-     "questId": null,
+     "questId": 8948,
+     "questIds": [
+      8948
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8948",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7723,9 +7914,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Falrin's Vendetta",
      "where": "Dire Maul",
      "task": "Bring 25 Ogre Warbeads; choose Beads of Ogre Might (Ret) or Beads of Ogre Mojo.",
-     "questId": null,
+     "questId": 8949,
+     "questIds": [
+      8949
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8949",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7744,9 +7939,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "The Instigator's Enchantment",
      "where": "Dire Maul",
      "task": "Bring 1 Jeering Spectre's Essence (Dire Maul West), 4 Dark Rune, 8 Large Brilliant Shard.",
-     "questId": null,
+     "questId": 8950,
+     "questIds": [
+      8950
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8950",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7766,9 +7965,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "The Challenge",
      "where": "Ring of Law, Blackrock Depths",
      "task": "Plant the Banner of Provocation, defeat Theldren and gladiators; bring the Top Piece of Lord Valthalak's Amulet to Anthion.",
-     "questId": null,
+     "questId": 9015,
+     "questIds": [
+      9015
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=9015",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7785,9 +7988,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Anthion's Parting Words",
      "where": "Anthion, then Deliana / Mokvar",
      "task": "Hand in Lightforge Boots, Legplates, Spaulders. Pick the Retribution box.",
-     "questId": null,
+     "questId": 8954,
+     "questIds": [
+      8954
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8954",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7800,9 +8007,14 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Bodley's Unfortunate Fate",
      "where": "Blackrock Mountain",
      "task": "Find Bodley near the Blackrock Spire entrance with the Ghost Revealer.",
-     "questId": null,
+     "questId": 8960,
+     "questIds": [
+      8960,
+      9032
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8960",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7815,9 +8027,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Three Kings of Flame",
      "where": "BRD, UBRS, Burning Steppes",
      "task": "Bring Incendicite of Incendius (BRD), Ember of Emberseer (UBRS), Ash of Asharell (Executor Asharell, level 62 elite, cave in southern Burning Steppes ~74, 66, 5-player group) and a Hallowed Brazier.",
-     "questId": null,
+     "questId": 8961,
+     "questIds": [
+      8961
+     ],
+     "partIds": [],
      "extraGold": 127,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8961",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7837,9 +8053,16 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Components of Importance",
      "where": "Bodley",
      "task": "Bring one relic: Druidical Remains (Silithus), Starbreeze Village Relic (Winterspring), Brilliant Sword of Zealotry (Tyr's Hand, EPL) or Soul Ashes of the Banished (Purgation Isle).",
-     "questId": null,
+     "questId": 8962,
+     "questIds": [
+      8962,
+      8963,
+      8964,
+      8965
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8962",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7852,9 +8075,16 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "The Left Piece of Lord Valthalak's Amulet",
      "where": "One of four dungeons",
      "task": "Summon a boss with the Brazier of Beckoning (Mor Grayhoof LBRS, Isalien DM East, Jarien & Sothos Stratholme, Kormok Scholomance); bring back the Left Piece.",
-     "questId": null,
+     "questId": 8966,
+     "questIds": [
+      8966,
+      8967,
+      8968,
+      8969
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8966",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7874,9 +8104,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "I See Alcaz Island In Your Future...",
      "where": "Alcaz Island, Dustwallow Marsh",
      "task": "Bring 20 Bloodkelp.",
-     "questId": null,
+     "questId": 8970,
+     "questIds": [
+      8970
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8970",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7891,9 +8125,16 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "More Components of Importance",
      "where": "Bodley",
      "task": "Bring a second relic; choose Bloodkelp Elixir of Dodging or of Resistance.",
-     "questId": null,
+     "questId": 8985,
+     "questIds": [
+      8985,
+      8986,
+      8987,
+      8988
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8985",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7906,9 +8147,16 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "The Right Piece of Lord Valthalak's Amulet",
      "where": "One of four dungeons",
      "task": "Summon a boss again and bring back the Right Piece.",
-     "questId": null,
+     "questId": 8989,
+     "questIds": [
+      8989,
+      8990,
+      8991,
+      8992
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8989",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7928,9 +8176,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Final Preparations",
      "where": "Bodley",
      "task": "Bring 40 Blackrock Bracer and 1 Flask of Supreme Power.",
-     "questId": null,
+     "questId": 8994,
+     "questIds": [
+      8994
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8994",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7946,9 +8198,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Mea Culpa, Lord Valthalak",
      "where": "Upper Blackrock Spire",
      "task": "Summon and kill Lord Valthalak in The Beast's chamber (full group, real tank/healer), use the Amulet on the corpse, return to his spirit.",
-     "questId": null,
+     "questId": 8995,
+     "questIds": [
+      8995
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8995",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7965,9 +8221,13 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Return to Bodley",
      "where": "Bodley",
      "task": "Receive the Brazier of Invocation and its User's Manual.",
-     "questId": null,
+     "questId": 8996,
+     "questIds": [
+      8996
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8996",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7980,9 +8240,14 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Back to the Beginning",
      "where": "Deliana / Mokvar",
      "task": "Report back.",
-     "questId": null,
+     "questId": 8997,
+     "questIds": [
+      8997,
+      8998
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8997",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7995,15 +8260,500 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
      "title": "Saving the Best for Last",
      "where": "Deliana / Mokvar",
      "task": "Hand in Lightforge Helm + Breastplate. Pick the Retribution box (Greathelm + Breastplate). Deliana/Mokvar then sell other spec versions (price unpublished).",
-     "questId": null,
+     "questId": 9002,
+     "questIds": [
+      9002
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=9002",
      "npc": null,
      "gold": 0,
      "group": false,
      "materials": [],
      "note": null,
      "verification": "guide"
+    }
+   ]
+  },
+  "ony_alliance": {
+   "name": "Onyxia's Lair attunement (Alliance)",
+   "kind": "attunement",
+   "faction": "A",
+   "goldTotal": 0,
+   "linear": true,
+   "keyItem": "drakefire",
+   "sources": [
+    "WT_ONY_A",
+    "CC_ATT",
+    "METHOD_ONY"
+   ],
+   "prereq": "First quest from level 48, last from level 50; the raid itself is level 60 and opens 9 December 2026. Per character: every raider needs their own Drakefire Amulet in their bags. Needs Blackrock Depths twice and one Upper Blackrock Spire run (someone with the Seal of Ascension).",
+   "materials": [],
+   "steps": [
+    {
+     "id": "o1",
+     "title": "Dragonkin Menace",
+     "where": "Burning Steppes (Morgan's Vigil)",
+     "task": "Kill 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake near the cave north of Morgan's Vigil.",
+     "questId": 4182,
+     "questIds": [
+      4182
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4182",
+     "npc": "Helendis Riverhorn",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o2",
+     "title": "The True Masters",
+     "where": "Lakeshire -> Stormwind -> Burning Steppes",
+     "task": "Deliver the letter to Magistrate Solomon in Lakeshire, stop in Stormwind, talk to Ragged John in northern Burning Steppes, then report to Marshal Maxwell.",
+     "questId": 4224,
+     "questIds": [
+      4224
+     ],
+     "partIds": [
+      4183,
+      4184,
+      4185,
+      4186,
+      4223
+     ],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4224",
+     "npc": "Magistrate Solomon, Ragged John, Marshal Maxwell",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o3",
+     "title": "Marshal Windsor",
+     "where": "Blackrock Depths (Detention Block)",
+     "task": "Find Marshal Windsor in the cell at the far southeast of the Detention Block.",
+     "questId": 4241,
+     "questIds": [
+      4241
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4241",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "The Prison Cell Key drops from High Interrogator Gerstahn about half the time; Rogues can pick the lock.",
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o4",
+     "title": "Abandoned Hope",
+     "where": "Burning Steppes (Morgan's Vigil)",
+     "task": "Return to Marshal Maxwell.",
+     "questId": 4242,
+     "questIds": [
+      4242
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4242",
+     "npc": "Marshal Maxwell",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o5",
+     "title": "A Crumpled Up Note",
+     "where": "Blackrock Depths",
+     "task": "Kill mobs in BRD until A Crumpled Up Note drops; bring it to Windsor in his cell.",
+     "questId": 4264,
+     "questIds": [
+      4264
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4264",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o6",
+     "title": "A Shred of Hope",
+     "where": "Blackrock Depths",
+     "task": "Loot Windsor's lost information from Golem Lord Argelmach and General Angerforge; return to Windsor.",
+     "questId": 4282,
+     "questIds": [
+      4282
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4282",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "Same bosses as Naglering and Force of Will.",
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o7",
+     "title": "Jail Break!",
+     "where": "Blackrock Depths -> Burning Steppes",
+     "task": "Escort Marshal Windsor out of BRD (clear the way first), then turn in to Marshal Maxwell.",
+     "questId": 4322,
+     "questIds": [
+      4322
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4322",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "The escort is long and fails easily: clear the route before starting.",
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o8",
+     "title": "Stormwind Rendezvous",
+     "where": "Stormwind City",
+     "task": "Speak to Squire Rowe, then Marshal Windsor outside the city gates.",
+     "questId": 6402,
+     "questIds": [
+      6402
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6402",
+     "npc": "Squire Rowe",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o9",
+     "title": "The Great Masquerade",
+     "where": "Stormwind City",
+     "task": "Protect Reginald Windsor as he walks through Stormwind. Bolvar does most of the fighting; stay alive.",
+     "questId": 6403,
+     "questIds": [
+      6403
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6403",
+     "npc": null,
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o10",
+     "title": "The Dragon's Eye",
+     "where": "Mazthoril, Winterspring",
+     "task": "Bring the Fragment of the Dragon's Eye to Haleh at the back of the Mazthoril cave.",
+     "questId": 6501,
+     "questIds": [
+      6501
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6501",
+     "npc": "Haleh",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o11",
+     "title": "Drakefire Amulet",
+     "where": "Upper Blackrock Spire",
+     "task": "Kill General Drakkisath, loot Blood of the Black Dragon Champion, return to Haleh for the Drakefire Amulet.",
+     "questId": 6502,
+     "questIds": [
+      6502
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6502",
+     "npc": "Haleh",
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "ubrs"
+     ],
+     "runsAny": false
+    }
+   ]
+  },
+  "ubrs_seal": {
+   "name": "Seal of Ascension (UBRS key)",
+   "kind": "attunement",
+   "faction": "both",
+   "goldTotal": 0,
+   "linear": true,
+   "keyItem": "seal",
+   "sources": [
+    "CC_UBRS",
+    "CC_ATT"
+   ],
+   "prereq": "Quests start at level 57. One holder opens the UBRS door for the whole group, so you only need it if nobody in your groups has one. You need UBRS for Tier 0.5 (The Beast, Drakkisath, Valthalak) and the Onyxia attunement.",
+   "materials": [],
+   "steps": [
+    {
+     "id": "u1",
+     "title": "Loot an Unadorned Seal of Ascension",
+     "where": "Lower Blackrock Spire",
+     "task": "Drops from most orcs, ogres and trolls in LBRS (best: Bloodaxe Evoker and Smolderthorn Witch Doctor, 35%). Unique; carry it while you talk to Vaelan.",
+     "questId": null,
+     "questIds": [],
+     "partIds": [],
+     "extraGold": 0,
+     "link": null,
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "lbrs"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "u2",
+     "title": "Seal of Ascension: the three gemstones",
+     "where": "Lower Blackrock Spire (Vaelan, ledge near Hordemar City)",
+     "task": "Bring Vaelan the Gemstones of Smolderthorn (War Master Voone, 41%), Spirestone (Highlord Omokk, 32%) and Bloodaxe (Overlord Wyrmthalak, 32%). About five full runs on average.",
+     "questId": 4742,
+     "questIds": [
+      4742
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4742",
+     "npc": "Vaelan",
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "lbrs"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "u3",
+     "title": "Seal of Ascension: Emberstrife",
+     "where": "Wyrmbog, Dustwallow Marsh (56.6, 87.6)",
+     "task": "Bring Emberstrife (level 61 elite) to about 10%, place the Unforged Seal, use the Orb on him, let his Flames hit the seal, loot the Forged Seal, return to Vaelan.",
+     "questId": 4743,
+     "questIds": [
+      4743
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4743",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "The placed seal lasts 2 minutes: only place it at the 'will is faltering' message.",
+     "verification": "guide"
+    }
+   ]
+  },
+  "keys": {
+   "name": "Keys and smaller unlocks",
+   "kind": "attunement",
+   "faction": "both",
+   "goldTotal": 0,
+   "linear": false,
+   "sources": [
+    "CC_ATT",
+    "CC_KEYS"
+   ],
+   "prereq": "Independent of each other. Each one saves time on runs you'll do anyway. Ticked automatically when the key is in your bags at an import.",
+   "materials": [],
+   "steps": [
+    {
+     "id": "k1",
+     "title": "Crescent Key",
+     "where": "Dire Maul East",
+     "task": "Chase Pusillin the imp through Dire Maul East and kill him. Opens Dire Maul West and North (Tendris for the Charger, Falrin for Tier 0.5, the tribute run).",
+     "questId": null,
+     "questIds": [],
+     "partIds": [],
+     "extraGold": 0,
+     "link": null,
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "crescent",
+     "runs": [
+      "dm-east"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k2",
+     "title": "Key to the City",
+     "where": "Stratholme (Live side)",
+     "task": "Drops from Magistrate Barthilas. Opens the Service Gate straight to the Undead side.",
+     "questId": null,
+     "questIds": [],
+     "partIds": [],
+     "extraGold": 0,
+     "link": null,
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "city",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k3",
+     "title": "The Key to Scholomance",
+     "where": "Chillwind Camp, Western Plaguelands",
+     "task": "Finish the Skeleton Key chain (final quest needs level 55). Opens the Scholomance gate; one player per group is enough.",
+     "questId": 5505,
+     "questIds": [
+      5505
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=5505",
+     "npc": null,
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "skeleton"
+    },
+    {
+     "id": "k4",
+     "title": "Legends of Maraudon",
+     "where": "Maraudon",
+     "task": "Start of the Scepter of Celebras chain: collect the two scepter parts.",
+     "questId": 7044,
+     "questIds": [
+      7044
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=7044",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "maraudon"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k5",
+     "title": "The Scepter of Celebras",
+     "where": "Maraudon",
+     "task": "Free Celebras the Redeemed and get the Scepter. Ports you to Earth Song Falls: needed for the solo Maraudon gold farm.",
+     "questId": 7046,
+     "questIds": [
+      7046
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=7046",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "celebras",
+     "runs": [
+      "maraudon"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k6",
+     "title": "Dark Iron Legacy",
+     "where": "Blackrock Depths",
+     "task": "Startable at 48. Get Ironfel from Fineous Darkvire, take it to Franclorn Forgewright's statue for the Shadowforge Key.",
+     "questId": 3802,
+     "questIds": [
+      3802
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=3802",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "shadowforge",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
     }
    ]
   }
@@ -8731,12 +9481,183 @@ code.block{display:block;white-space:pre-wrap;word-break:break-all;padding:10px 
    "wowheadId": 12382,
    "how": "Drops from Magistrate Barthilas in Stratholme. Opens the Service Gate; without it you go in the Main Gate and walk through."
   },
+  "celebras": {
+   "name": "Scepter of Celebras",
+   "wowheadId": 17191,
+   "how": "One-time Maraudon quest chain. Ports you to Earth Song Falls; needed for the solo Maraudon farm.",
+   "forFarm": true
+  },
+  "shadowforge": {
+   "name": "Shadowforge Key",
+   "wowheadId": 11000,
+   "how": "Quest Dark Iron Legacy (3802), startable at 48: Fineous Darkvire's hammer Ironfel, then Franclorn Forgewright's statue in Blackrock Depths. Opens the Shadowforge doors.",
+   "forFarm": true
+  },
+  "drakefire": {
+   "name": "Drakefire Amulet",
+   "wowheadId": 16309,
+   "how": "End of the Onyxia attunement chain. Every raider needs their own in their bags.",
+   "forFarm": true
+  },
   "seal": {
    "name": "Seal of Ascension",
    "wowheadId": 12344,
    "how": "Three gemstones from Lower Blackrock Spire bosses, then the Emberstrife quest. One holder per group opens the door."
   }
- }
+ },
+ "farms": [
+  {
+   "id": "sm-aoe",
+   "name": "Scarlet Monastery: Armory and Cathedral courtyard",
+   "gph": [
+    45,
+    70
+   ],
+   "level": 60,
+   "levelSoft": true,
+   "kind": "dungeon",
+   "faction": "both",
+   "mobs": "Scarlet humanoids, about level 33 to 40",
+   "gear": {
+    "type": "set",
+    "profile": "aoe",
+    "set": "avoid",
+    "label": "AoE avoidance set",
+    "note": "Full setup. The Cathedral needs close to perfect gear: mobs there heal and hit harder."
+   },
+   "key": null,
+   "run": null,
+   "drops": "BoE items, cloth and coins. Check the weapon crate and the chest; skip the armor crate.",
+   "tips": [
+    "Armory: pull the whole wing and finish the packs in one spot.",
+    "Cathedral: pull the outside courtyard."
+   ],
+   "sources": [
+    "CC_AOEFARM"
+   ],
+   "materials": []
+  },
+  {
+   "id": "stockade",
+   "name": "The Stockade",
+   "gph": [
+    60,
+    70
+   ],
+   "level": 40,
+   "levelSoft": false,
+   "kind": "dungeon",
+   "faction": "A",
+   "mobs": "Defias prisoners, level 22 to 30",
+   "gear": {
+    "type": "items",
+    "items": [
+     "krol-dok-warplate-helmet",
+     "krol-dok-warplate-chest",
+     "krol-dok-warplate-pauldrons",
+     "krol-dok-warplate-gauntlets",
+     "krol-dok-warplate-legplates"
+    ],
+    "need": 4,
+    "label": "Krol'dok set (4 pieces)",
+    "note": "The guide runs it with the Krol'dok set from level 40."
+   },
+   "key": null,
+   "run": null,
+   "drops": "Boss weapons, cloth, recipes and craftsman's writs.",
+   "tips": [
+    "The east wing is the hardest pull because prisoners stun; the guide saves Chained Essence of Eranikus for it.",
+    "Vendor after every second run, repair after each batch of 5."
+   ],
+   "sources": [
+    "CC_AOEFARM"
+   ],
+   "materials": []
+  },
+  {
+   "id": "maraudon",
+   "name": "Maraudon bosses (solo)",
+   "gph": [
+    20,
+    45
+   ],
+   "level": 60,
+   "levelSoft": true,
+   "kind": "dungeon",
+   "faction": "both",
+   "mobs": "Princess Theradras, Rotgrip, Tinkerer Gizlock",
+   "gear": {
+    "type": "none",
+    "label": "Leveling gear with a few dungeon blues is enough"
+   },
+   "key": "celebras",
+   "run": "maraudon",
+   "drops": "Boss blues (item level 53 to 54) vendor for 1 to 4.5g each. Star Ruby and Ghost Mushroom go to the AH.",
+   "tips": [
+    "About 12 minutes a run.",
+    "Rotgrip stacks a bleed: clear it with Templar's Bulwark or Divine Shield and save the other cooldown for the next boss.",
+    "Log out and reset on dry ground, never in the water (players report being moved to Orgrimmar)."
+   ],
+   "sources": [
+    "CC_MARA",
+    "CC_SOLO",
+    "CC_AOEFARM"
+   ],
+   "materials": []
+  },
+  {
+   "id": "dalsons",
+   "name": "Western Plaguelands: Dalson's Tears",
+   "gph": [
+    20,
+    40
+   ],
+   "level": 52,
+   "levelSoft": false,
+   "kind": "open",
+   "faction": "both",
+   "mobs": "Scarlet and undead mobs, level 50 to 55",
+   "gear": {
+    "type": "none",
+    "label": "No gear requirement stated"
+   },
+   "key": null,
+   "run": null,
+   "drops": "Runecloth, plus experience (60,000 to 110,000 an hour reported).",
+   "tips": [
+    "Kill the Scarlet Invoker first in every pack.",
+    "Bring mana potions.",
+    "Since the 1 Dec patch, outdoor enemies hit 20% harder."
+   ],
+   "sources": [
+    "CC_AOEFARM"
+   ],
+   "materials": [
+    "runecloth"
+   ]
+  }
+ ],
+ "farmNotes": {
+  "limit": "Dungeons: at most 5 entries per hour. Plan runs of about 10 to 12 minutes.",
+  "reset": "Only a party leader outside the instance can reset it. Solo: keep an alt from the same account in your party, log it in after a run, wait for it to become leader, reset from its portrait, log back in at the entrance.",
+  "gph": "Gold per hour is what players reported in late November 2026; it moves with your Auction House."
+ },
+ "reps": [
+  {
+   "name": "Argent Dawn",
+   "factionId": 529,
+   "needs": [
+    {
+     "standing": "Friendly",
+     "why": "Enriched Manna Biscuits for the Charger"
+    },
+    {
+     "standing": "Honored",
+     "why": "Hallowed Brazier for Tier 0.5 (Three Kings of Flame)"
+    }
+   ]
+  }
+ ]
 }</script>
 
 <script>
@@ -8856,9 +9777,9 @@ function profileProgress(pk){
 function questProgress(qk){
   const q = DB.questlines[qk]; if (!q) return {done:0,total:0,pct:0,mats:0,matsTotal:0,matsPct:0,goldLeft:0};
   const st = (P.quests[qk] && P.quests[qk].steps) || {}; const mt = (P.quests[qk] && P.quests[qk].mats) || {};
-  const done = q.steps.filter(s => st[s.id]).length;
+  const cs = chainStates(qk); const done = cs.filter(x => x==="done").length;
   const matsDone = q.materials.filter(m => (mt[m.id]||0) >= m.need).length;
-  const goldLeft = q.steps.filter(s => !st[s.id]).reduce((a,s)=>a+(s.gold||0)+(s.extraGold||0),0);
+  const goldLeft = q.steps.filter((s,i) => cs[i]!=="done").reduce((a,s)=>a+(s.gold||0)+(s.extraGold||0),0);
   return { done, total:q.steps.length, pct:pct(done,q.steps.length), mats:matsDone, matsTotal:q.materials.length, matsPct:pct(matsDone,q.materials.length), goldLeft };
 }
 function mountKey(){ const f=P.settings.faction; if (f==="A") return "mount_alliance"; if (f==="H") return "mount_horde";
@@ -8881,8 +9802,50 @@ function farmingGroups(){
 
 
 
+/* ================= questline state ================= */
+const QL_SHORT = { mount_alliance:"Charger", mount_horde:"Charger", tier05:"Tier 0.5", ony_alliance:"Onyxia attunement", ubrs_seal:"Seal of Ascension", keys:"Keys" };
+function qlShort(qk){ return QL_SHORT[qk] || (DB.questlines[qk]&&DB.questlines[qk].name) || qk; }
+function questlineKeys(){ const f=P.settings.faction; return Object.keys(DB.questlines).filter(k=>{ const q=DB.questlines[k]; return !f||q.faction==="both"||q.faction===f; }); }
+function normTitle(t){ return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+// "done" | "turnin" | "log" | "started" | ""
+function stepState(qk, s){
+  const st=(P.quests[qk]&&P.quests[qk].steps)||{};
+  if (st[s.id]) return "done";
+  if (s.keyItem && hasKey(s.keyItem)) return "done";
+  const log=(P.game&&P.game.questLog)||[];
+  const ids=new Set([...(s.questIds||[]), ...(s.partIds||[])]);
+  const t=normTitle(s.title);
+  const inLog=log.find(q=>ids.has(q.id) || (t && normTitle(q.title)===t));
+  if (inLog) return inLog.complete ? "turnin" : "log";
+  const qd=(P.game&&P.game.questsDone)||{};
+  if ((s.partIds||[]).some(id=>qd[id])) return "started";
+  return "";
+}
+// states for a whole chain; in a linear chain anything before a step you've done or picked up counts as done
+function chainStates(qk){
+  const q=DB.questlines[qk]; const states=q.steps.map(s=>stepState(qk,s));
+  if (q.linear){ let last=-1; states.forEach((x,i)=>{ if(x) last=i; }); for(let i=0;i<last;i++) states[i]="done"; }
+  return states;
+}
+function chainStepState(qk, s){ const q=DB.questlines[qk]; return chainStates(qk)[q.steps.indexOf(s)]; }
+// where you are in a chain: first step not done (linear chains), with its state
+function chainPosition(qk){
+  const q=DB.questlines[qk]; if(!q) return null;
+  const states=chainStates(qk);
+  const i=states.findIndex(x=>x!=="done");
+  if (i<0) return {done:true, total:q.steps.length};
+  // in a non-linear list, prefer a step you're already working on
+  let j=i; if(!q.linear){ const k=states.findIndex(x=>x==="turnin"||x==="log"||x==="started"); if(k>=0) j=k; }
+  return {done:false, step:q.steps[j], index:j, state:states[j], total:q.steps.length, doneCount:states.filter(x=>x==="done").length};
+}
+const STATE_LABEL = { turnin:"Ready to turn in", log:"In your quest log", started:"Started", done:"Done" };
+function stateChip(st){ return st&&st!=="done" ? `<span class="chip ${st==="turnin"?"ok":"accent"}">${STATE_LABEL[st]}</span>` : ""; }
+function hereText(qk){ const pos=chainPosition(qk); if(!pos) return ""; if(pos.done) return `${qlShort(qk)}: all done.`;
+  const s=pos.step, w=`${s.where}${s.npc?`, ${s.npc}`:""}`;
+  return pos.state==="turnin" ? `Turn in ${s.title} (${w}).` : pos.state==="log"||pos.state==="started" ? `Working on ${s.title}: ${s.task}` : `Next: ${s.title}. Pick it up at ${w}.`; }
+
 /* ================= dungeon run planner ================= */
-const CHAIN_W = { tier05: 6, mount_alliance: 3, mount_horde: 3 };   // Ret T0.5 path > mount (Ret > AoE > Prot > Mount)
+const CHAIN_W = { tier05: 6, ubrs_seal: 5, ony_alliance: 4, mount_alliance: 3, mount_horde: 3, keys: 2 };   // Ret T0.5 path > mount (Ret > AoE > Prot > Mount)
 function charLevel(){ return (P.game&&P.game.character&&P.game.character.level)||null; }
 function hasKey(k){ const set=(P.settings.keys||{})[k]; if(set!==undefined) return set; const kd=(DB.keys||{})[k]; const o=kd&&P.game&&P.game.inv&&P.game.inv.own[kd.wowheadId]; return o?true:undefined; }
 function realsOn(r){ const [lo,hi]=r.levels.split("-").map(Number); return lo>=50&&hi>=60; }
@@ -8908,9 +9871,9 @@ function runPlan(){
       .map(it=>{ const u=upgradeFactor(it), d=dropOdds(it); return {it, u, d, v:itemScore(it)*u.f*d.p}; }).sort((a,b)=>b.v-a.v);
     const tasks=[];
     chains.forEach(([qk,q])=>{ const st=(P.quests[qk]&&P.quests[qk].steps)||{}, mt=(P.quests[qk]&&P.quests[qk].mats)||{};
-      const open=q.steps.filter(x=>!st[x.id]).slice(0,4);
-      open.forEach((x,i)=>{ if(!(x.runs||[]).includes(r.id)) return;
-        tasks.push({kind:"step", qk, step:x, next:i===0, v:(CHAIN_W[qk]||2)*(i===0?1:0.5), label:x.title, sub:`${qk==="tier05"?"Tier 0.5":"Charger"} step${i===0?", up next":""}${x.runsAny?`. Any one of: ${x.runs.map(id=>DB.runs.find(z=>z.id===id).name).join(", ")}`:""}`}); });
+      const cst=chainStates(qk), openAll=q.steps.filter((x,i)=>cst[i]!=="done"), open=q.linear===false?openAll:openAll.slice(0,4);
+      open.forEach((x,i)=>{ if(!(x.runs||[]).includes(r.id)) return; const next=i===0||q.linear===false;
+        tasks.push({kind:"step", qk, step:x, next, v:(CHAIN_W[qk]||2)*(next?1:0.5), label:x.title, sub:`${qlShort(qk)} step${i===0&&q.linear!==false?", up next":""}${cst[q.steps.indexOf(x)]?` (${STATE_LABEL[cst[q.steps.indexOf(x)]].toLowerCase()})`:""}${x.runsAny?`. Any one of: ${x.runs.map(id=>DB.runs.find(z=>z.id===id).name).join(", ")}`:""}`}); });
       const soon=q.steps.filter(x=>!st[x.id]).slice(0,6);
       q.materials.forEach(m=>{ if(!(m.runs||[]).includes(r.id)) return; const have=mt[m.id]||0; if(have>=m.need) return;
         if(qk==="tier05"&&!soon.some(x=>(x.materials||[]).includes(m.id))) return;
@@ -8918,8 +9881,6 @@ function runPlan(){
         tasks.push({kind:"mat", mid:m.id, qk, v:(CHAIN_W[qk]||2)*0.4, label:`${m.name}: ${have} of ${m.need}`, sub:m.source}); });
     });
     // keys you can pick up here for other runs
-    const keyNeedHere={ "dm-east":"crescent", "lbrs":"seal" }[r.id];
-    if (keyNeedHere && hasKey(keyNeedHere)!==true) tasks.push({kind:"key", v:2, label:`Get the ${DB.keys[keyNeedHere].name}`, sub:DB.keys[keyNeedHere].how});
     if (pixLeft && realsOn(r)) tasks.push({kind:"reals", v:0.5, label:"Tarnished Undermine Reals", sub:"Each boss drops one, once a day. Spend them at Pix Xizzix."});
     const effort=r.size>5?0.75:1;
     const value=(items.reduce((a,x)=>a+x.v,0)+tasks.reduce((a,t)=>a+t.v,0))*effort;
@@ -8933,6 +9894,41 @@ function runPlan(){
   return out.filter(x=>x.items.length||x.tasks.some(t=>t.kind!=="reals")).sort((a,b)=>(a.blockers.length>0)-(b.blockers.length>0)||b.value-a.value);
 }
 function runsToGet(d){ if(!d.known||d.p>=1) return ""; const n=Math.ceil(Math.log(0.5)/Math.log(1-d.p)); return n>1?`about ${n} runs for a 50% chance`:""; }
+
+
+/* ================= gold farms ================= */
+function slotOk(pk,pos,id){ const eq=(P.equipped[pk]||{})[pos]; return isSettled(pk,pos) || status(id)==="acquired" || !!(eq&&eq.itemId===id); }
+function farmReady(f){
+  const lvl=charLevel(), out={ok:true, checks:[]};
+  const add=(ok,text,hint)=>{ out.checks.push({ok,text,hint}); if(ok===false) out.ok=false; };
+  if (f.faction!=="both" && P.settings.faction && P.settings.faction!==f.faction) add(false, f.faction==="A"?"Alliance only":"Horde only");
+  if (f.levelSoft) add(lvl!=null&&lvl>=f.level?true:null, `The guide assumes level ${f.level}${lvl!=null&&lvl<f.level?` (you're ${lvl})`:""}`);
+  else add(lvl==null?null:lvl>=f.level, `Level ${f.level}+${lvl!=null?` (you're ${lvl})`:""}`);
+  if (f.key){ const h=hasKey(f.key), kd=DB.keys[f.key]; add(h===undefined?null:h, h?`You have the ${kd.name}`:`Needs the ${kd.name}`, kd.how); }
+  const g=f.gear||{};
+  if (g.type==="set"){ const set=DB.profiles[g.profile].sets[g.set], ent=Object.entries(set.items), have=ent.filter(([pos,id])=>slotOk(g.profile,pos,id)).length;
+    add(have===ent.length?true:have>=ent.length*0.75?null:false, `${g.label}: ${have} of ${ent.length} slots`, g.note); }
+  else if (g.type==="items"){ const have=g.items.filter(id=>status(id)==="acquired").length; add(have>=g.need?true:false, `${g.label}: ${have} of ${g.need}`, g.note); }
+  else if (g.label) add(true, g.label);
+  return out;
+}
+function goldNeeded(){ const m=questProgress(mountKey()), t=questProgress("tier05"); return Math.max(0, m.goldLeft+t.goldLeft-(P.settings.gold||0)); }
+function fmtHours(h){ return h<1?`${Math.max(1,Math.round(h*60))} min`:`${Math.round(h*10)/10} h`; }
+function farmCard(f, need){
+  const r=farmReady(f), [lo,hi]=f.gph;
+  const plan=f.run?runPlan().find(x=>x.r.id===f.run):null;
+  const bonus=plan?plan.items.filter(y=>!y.it.source.boss||f.mobs.includes(y.it.source.boss.split(" (")[0])).map(y=>y.it).filter(it=>it.source.type!=="quest"):[];
+  const mats=[]; (f.materials||[]).forEach(mid=>Object.entries(DB.questlines).filter(([,q])=>factionOk(q)).forEach(([qk,q])=>{ const m=q.materials.find(x=>x.id===mid); if(!m||mats.some(z=>z.id===mid)) return; const have=((P.quests[qk]||{}).mats||{})[mid]||0; if(have<m.need) mats.push({id:mid,name:m.name,have,need:m.need}); }));
+  const icon=c=>c.ok===true?'<span class="ok">✓</span>':c.ok===false?'<span class="bad">✗</span>':'<span class="warn">?</span>';
+  return `<section class="panel farm${r.ok?"":" locked"}" aria-labelledby="fm-${f.id}"><header><div><h2 id="fm-${f.id}">${esc(f.name)}</h2><p>${esc(f.mobs)}${f.kind==="dungeon"?", dungeon":", open world"}</p></div>
+      <div class="gph"><b>${lo} to ${hi}g</b><span class="xs muted">per hour</span></div></header>
+    ${need>0?`<p class="small" style="margin:0 0 8px">${fmtHours(need/hi)} to ${fmtHours(need/lo)} for the ${fmtGold(need)} you still need</p>`:""}
+    <ul class="checks">${r.checks.map(c=>`<li title="${esc(c.hint||"")}">${icon(c)} ${esc(c.text)}${c.hint&&c.ok!==true?`<div class="xs muted">${esc(c.hint)}</div>`:""}</li>`).join("")}</ul>
+    ${bonus.length||mats.length?`<div class="small" style="margin-top:8px"><b>Also progresses:</b> ${[...bonus.map(it=>iname(it)), ...mats.map(m=>`${esc(m.name)} (${m.have} of ${m.need})`)].join(", ")}</div>`:""}
+    <p class="small muted" style="margin:8px 0 0">${esc(f.drops)}</p>
+    ${f.tips.length?`<details data-key="farm-${f.id}"><summary class="small" style="cursor:pointer;margin-top:6px">Tips</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${f.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}
+    <p class="xs dim" style="margin:8px 0 0">${f.sources.map(k=>DB.meta.sources[k]).filter(Boolean).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join("<br>")}</p></section>`;
+}
 
 /* ================= stats engine ================= */
 const STAT_LABEL={str:"Str",agi:"Agi",sta:"Sta",int:"Int",spi:"Spi",armor:"Armor",defense:"Def",dodge:"% dodge",parry:"% parry",block:"% block",bv:"block value",hit:"% hit",spellHit:"% spell hit",crit:"% crit",spellCrit:"% spell crit",ap:"AP",spellDmg:"spell dmg",holyDmg:"holy dmg",healing:"healing",expertise:"% expertise",mp5:"mp5",weaponDps:"weapon DPS",baseBlock:"shield block",allRes:"all resist"};
@@ -9108,14 +10104,23 @@ function importGame(text, profiles, wearAs){
 
   // questline materials and steps
   const q=d.quests||{}; let steps=0, mats=0;
+  P.game.questsDone={}; Object.entries(q).forEach(([id,v])=>{ if(v===true) P.game.questsDone[id]=true; });
+  P.game.questLog=Array.isArray(d.questLog)?d.questLog:[];
+  if (d.reps) P.game.reps=d.reps;
   Object.entries(DB.questlines).forEach(([qk,ql])=>{ if(!factionOk(ql)) return;
-    P.quests[qk]=P.quests[qk]||{steps:{},mats:{}};
-    ql.steps.forEach(st=>{ if(st.questId&&q[st.questId]===true&&!P.quests[qk].steps[st.id]){ P.quests[qk].steps[st.id]=true; steps++; } });
+    P.quests[qk]=P.quests[qk]||{steps:{},mats:{}}; const S=P.quests[qk].steps;
+    const tick=x=>{ if(!S[x.id]){ S[x.id]=true; steps++; } };
+    ql.steps.forEach(st=>{ const ids=st.questIds&&st.questIds.length?st.questIds:(st.questId?[st.questId]:[]); if(ids.some(id=>q[id]===true)) tick(st); if(st.keyItem&&own[DB.keys[st.keyItem].wowheadId]) tick(st); });
+    if (ql.keyItem && own[DB.keys[ql.keyItem].wowheadId]) ql.steps.forEach(tick);
+    if (ql.linear){ let last=-1; ql.steps.forEach((st,i)=>{ if(S[st.id]) last=i; }); if(last>0) ql.steps.slice(0,last).forEach(tick); }
     ql.materials.forEach(m=>{ if(!m.wowheadId) return;
       const used=ql.steps.some(st=>(st.materials||[]).includes(m.id)&&P.quests[qk].steps[st.id]); if(used) return;
       const o=own[m.wowheadId]; const n=o?o.bags+o.bank:0; if((P.quests[qk].mats[m.id]||0)!==n){ P.quests[qk].mats[m.id]=n; mats++; } });
   });
   if(steps) lines.push(`Questlines: ${steps} step${steps===1?"":"s"} ticked off.`);
+  const here=questlineKeys().map(k=>chainPosition(k)&&!chainPosition(k).done&&(chainPosition(k).state||chainPosition(k).doneCount)?`${qlShort(k)}: ${chainPosition(k).step.title}${chainPosition(k).state?` (${STATE_LABEL[chainPosition(k).state].toLowerCase()})`:""}`:null).filter(Boolean);
+  if(here.length) lines.push(`Where you are: ${here.join("; ")}.`);
+  if(d.reps) Object.values(d.reps).forEach(r=>lines.push(`${r.name}: ${r.standing}.`));
   if(mats) lines.push(`Materials: ${mats} count${mats===1?"":"s"} updated from your bags${bankSeen?" and bank":""}.`);
 
   // one-time reward quests
@@ -9131,7 +10136,7 @@ function importGame(text, profiles, wearAs){
     if(bankSeen){ applyRq(rq,"gone",{quiet:true,auto:true}); rqOut.gone++; }
     else { applyRq(rq,"checkbank",{quiet:true,auto:true}); rqOut.bank++; }
   });
-  lines.push(`Reward quests: ${rqOut.done} of ${Object.keys(q).length?(DB.rewardQuests||[]).filter(r=>factionOk(r)&&rqQid(r)&&(rqQid(r) in q)).length:0} already done`+(rqOut.gone?`, ${rqOut.gone} with the reward gone (marked Can't get anymore)`:"")+(rqOut.bank?`, ${rqOut.bank} to confirm once your bank is included`:"")+".");
+  if (Object.keys(q).length) lines.push(`Reward quests: ${rqOut.done} of ${Object.keys(q).length?(DB.rewardQuests||[]).filter(r=>factionOk(r)&&rqQid(r)&&(rqQid(r) in q)).length:0} already done`+(rqOut.gone?`, ${rqOut.gone} with the reward gone (marked Can't get anymore)`:"")+(rqOut.bank?`, ${rqOut.bank} to confirm once your bank is included`:"")+".");
   let newly=0;
   Object.keys(own).forEach(wid=>{ const it=byWid[wid]; if(!it) return; const e=P.items[it.id]||{};
     if(e.status!=="acquired"){ newly++; P.items[it.id]={...e,status:"acquired"}; delete P.items[it.id].unobtainable; delete P.items[it.id].setBy; } });
@@ -9530,9 +10535,9 @@ function lfGroupRow(lf){
 function viewDash(){
   const r=profileProgress("ret"), a=profileProgress("aoe"), p=profileProgress("prot"), mk=mountKey(), m=questProgress(mk), t=questProgress("tier05");
   const top=prioritised(3), rp=runPlan().filter(x=>!x.blockers.length), g0=rp[0];
-  const nextStep=(qk)=>{ const q=DB.questlines[qk]; const st=(P.quests[qk]&&P.quests[qk].steps)||{}; const i=q.steps.findIndex(s=>!st[s.id]); return i<0?null:{s:q.steps[i], n:i+1, total:q.steps.length}; };
+  const nextStep=(qk)=>{ const p=chainPosition(qk); return !p||p.done?null:{s:p.step, n:p.index+1, total:p.total, state:p.state}; };
   const ms=nextStep(mk), ts=nextStep("tier05");
-  const stepHtml=(qk, label, x)=> x ? `<div class="step-line"><input type="checkbox" id="ns-${qk}" data-act="qstep" data-q="${qk}" data-id="${x.s.id}"><label for="ns-${qk}"><span class="xs muted">${label}, step ${x.n} of ${x.total}</span><br><b>${esc(x.s.title)}</b><br><span class="small muted">${esc(x.s.where)}</span></label></div>` : `<p class="small muted">${label}: all steps done.</p>`;
+  const stepHtml=(qk, label, x)=> x ? `<div class="step-line"><input type="checkbox" id="ns-${qk}" data-act="qstep" data-q="${qk}" data-id="${x.s.id}"><label for="ns-${qk}"><span class="xs muted">${label}, step ${x.n} of ${x.total}</span><br><b>${esc(x.s.title)}</b> ${stateChip(x.state)}<br><span class="small muted">${esc(x.s.where)}${x.s.npc?`, ${esc(x.s.npc)}`:""}</span></label></div>` : `<p class="small muted">${label}: all steps done.</p>`;
   const goldLeft=m.goldLeft+t.goldLeft, gold=P.settings.gold||0;
   const prow=(label,pr,color,href,detail)=>`<a class="lbl" href="${href}" style="text-decoration:none">${label}</a>${bar(pr,color)}<span class="val">${pr}% <span class="dim">· ${detail}</span></span>`;
   const shared=DB.items.filter(it=>isShared(it)&&!Object.values(it.profiles).every(r=>r==="prereq")&&outstanding(it)&&factionOk(it)&&it.slot!=="Enhancement").sort((x,y)=>itemScore(y)-itemScore(x)).slice(0,7);
@@ -9546,7 +10551,7 @@ function viewDash(){
       ${g0?`<div><div class="big">${esc(g0.r.name)}</div><p class="small muted" style="margin-top:4px">${Object.entries(g0.profs).map(([pk,n])=>`${n} for ${PNAME[pk]}`).join(", ")||"Questline steps"}${g0.tasks.some(t=>t.kind==="step"&&t.next)?", questline step up next":""}</p></div>
       <p class="small">${g0.items.slice(0,4).map(y=>iname(y.it)).join(", ")}${g0.items.length>4?` and ${g0.items.length-4} more`:""}</p>
       <div><a class="btn" href="${hrefFor("farm")}">See the farming plan</a></div>`:'<p class="empty">Nothing left to farm.</p>'}</section>
-    <section aria-labelledby="h-steps"><h2 id="h-steps">Quest steps</h2>${stepHtml(mk, "Charger", ms)}${stepHtml("tier05", "Tier 0.5", ts)}</section>
+    <section aria-labelledby="h-steps"><h2 id="h-steps">Quest steps</h2>${stepHtml(mk, "Charger", ms)}${stepHtml("tier05", "Tier 0.5", ts)}${(()=>{ const ak=["ubrs_seal","ony_alliance"].filter(k=>questlineKeys().includes(k)).find(k=>{ const p=chainPosition(k); return p&&!p.done; }); return ak?stepHtml(ak, qlShort(ak), nextStep(ak)):""; })()}</section>
   </div>
   <div class="cols">
     <section class="panel" aria-labelledby="h-prog"><header><h2 id="h-prog">Progress</h2><p>${overall()}% overall</p></header>
@@ -9694,7 +10699,9 @@ function viewFarm(){
   const keyRow=`<section class="panel keys" aria-labelledby="h-keys"><h2 id="h-keys" class="small">Your dungeon keys</h2>${Object.entries(DB.keys||{}).map(([k,kd])=>{ const h=hasKey(k);
      return `<div class="keyq"><span title="${esc(kd.how)}">${esc(kd.name)}</span><span class="seg" role="group" aria-label="${esc(kd.name)}"><button type="button" data-act="haskey" data-k="${k}" data-v="1" aria-pressed="${h===true}">Have it</button><button type="button" data-act="haskey" data-k="${k}" data-v="0" aria-pressed="${h===false}">Not yet</button></span></div>`; }).join("")}<p class="xs muted" style="margin:0">Found automatically when it's in your bags at your next /pte import.</p></section>`;
   const summary=x=>{ const bits=Object.entries(x.profs).sort((a,b)=>(PROF_W[b[0]]||0)-(PROF_W[a[0]]||0)).map(([pk,n])=>`${n} for ${PNAME[pk]}`);
-    x.tasks.forEach(t=>{ if(t.kind==="step") bits.push(t.next?`${t.qk==="tier05"?"Tier 0.5":"Charger"} step up next`:`${t.qk==="tier05"?"Tier 0.5":"Charger"} step`); if(t.kind==="mat") bits.push(t.label); if(t.kind==="key") bits.push(t.label); });
+    const byQ={}; x.tasks.forEach(t=>{ if(t.kind==="step"){ if(t.qk==="keys") bits.push(t.label); else { byQ[t.qk]=byQ[t.qk]||{n:0,next:false}; byQ[t.qk].n++; byQ[t.qk].next=byQ[t.qk].next||t.next; } } });
+    Object.entries(byQ).forEach(([qk,v])=>bits.push(`${qlShort(qk)}: ${v.n} step${v.n>1?"s":""}${v.next?", next one here":""}`));
+    x.tasks.forEach(t=>{ if(t.kind==="mat") bits.push(t.label); });
     return bits.join(", "); };
   const card=(x,i,open)=>{ const r=x.r; const bosses={};
     x.items.forEach(y=>{ const b=y.it.source.type==="quest"||(y.it.rewardQuests||[]).length?"Quest rewards":(y.it.source.boss||"Anywhere in the run"); (bosses[b]=bosses[b]||[]).push(y); });
@@ -9705,7 +10712,7 @@ function viewFarm(){
       <div class="rbody">
         <div class="row small" style="gap:6px;margin-bottom:8px"><span class="chip">Levels ${esc(r.levels)}</span>${sizeChip(r)}${x.below?'<span class="chip ok">Well below your level</span>':""}${x.blockers.map(b=>`<span class="chip bad">${esc(b)}</span>`).join("")}${keyChip(x)}<span class="muted">${esc(r.where)}</span></div>
         ${r.notes?`<p class="small muted" style="margin:0 0 8px">${esc(r.notes)}</p>`:""}
-        ${x.tasks.length?`<h3 class="rh">Also here</h3><ul class="tasks">${x.tasks.map(t=>`<li><b>${esc(t.label)}</b>${t.kind==="step"?' <a class="xs" href="'+hrefFor("quest",t.qk==="tier05"?"tier05":"mount")+'">questline</a>':""}<div class="xs muted">${esc(t.sub||"")}</div></li>`).join("")}</ul>`:""}
+        ${x.tasks.length?`<h3 class="rh">Also here</h3><ul class="tasks">${x.tasks.map(t=>`<li><b>${esc(t.label)}</b>${t.kind==="step"?' <a class="xs" href="'+hrefFor("quest",t.qk)+'">'+esc(qlShort(t.qk))+'</a>':""}<div class="xs muted">${esc(t.sub||"")}</div></li>`).join("")}</ul>`:""}
         ${Object.entries(bosses).map(([b,ys])=>`<h3 class="rh">${esc(b)}</h3><div class="list">${ys.map(y=>itemRow(y.it,{noSource:true, extra:`${!y.d.known?'<span class="xs dim">drop % unknown</span>':""}${runsToGet(y.d)?`<span class="xs muted">${runsToGet(y.d)}</span>`:""}${y.u.f<1?`<span class="xs dim" title="${esc(y.u.note)}">not an upgrade</span>`:""}`})).join("")}</div>`).join("")}
       </div></details>`; };
   const outside=farmingGroups().map(g=>({...g, items:g.items.filter(it=>!(it.runs||[]).length)})).filter(g=>g.items.length);
@@ -9716,43 +10723,56 @@ function viewFarm(){
     <div class="cols">${outside.map((g,i)=>`<section class="panel flush"><header><div><h2>${esc(g.name)}</h2><p>${g.items.length} missing</p></div></header><div style="padding:0 var(--s3) var(--s2)"><div class="list">${g.items.sort((x,y)=>itemScore(y)-itemScore(x)).map(it=>itemRow(it,{noSource:true})).join("")}</div></div></section>`).join("")}</div>`:""}`;
 }
 
+function repStatus(){ const r=(DB.reps||[])[0]; if(!r) return ""; const g=P.game&&P.game.reps&&P.game.reps[r.factionId];
+  const ORDER=["Hated","Hostile","Unfriendly","Neutral","Friendly","Honored","Revered","Exalted"], at=g?ORDER.indexOf(g.standing):-1;
+  return `<section class="panel" aria-labelledby="h-rep"><header><h2 id="h-rep">${esc(r.name)}</h2><p>${g?`${esc(g.standing)}${g.max?`, ${g.value} of ${g.max}`:""}`:"Import from WoW to see your standing"}</p></header>
+    <ul class="checks">${r.needs.map(n=>{ const ok=at<0?null:at>=ORDER.indexOf(n.standing); return `<li>${ok===true?'<span class="ok">✓</span>':ok===false?'<span class="bad">✗</span>':'<span class="warn">?</span>'} ${esc(n.standing)}: ${esc(n.why)}</li>`; }).join("")}</ul></section>`; }
 function viewQuest(){
-  const f=P.settings.faction, opts=[];
-  if (f!=="H") opts.push(["mount_alliance","Charger (Alliance)"]);
-  if (f!=="A") opts.push(["mount_horde","Charger (Forsaken)"]);
-  opts.push(["tier05","Tier 0.5 (Soulforge)"]);
-  let qk = UI.quest==="mount" ? mountKey() : UI.quest; if (!opts.find(o=>o[0]===qk)) qk=opts[0][0];
+  const keys=questlineKeys(), main=keys.filter(k=>DB.questlines[k].kind!=="attunement"), att=keys.filter(k=>DB.questlines[k].kind==="attunement");
+  let qk = UI.quest==="mount" ? mountKey() : UI.quest; if (!keys.includes(qk)) qk=keys.includes(mountKey())?mountKey():keys[0];
   const q=DB.questlines[qk], qp=questProgress(qk); P.quests[qk]=P.quests[qk]||{steps:{},mats:{}};
-  const st=P.quests[qk].steps, mt=P.quests[qk].mats, color=qk==="tier05"?"var(--t05)":"var(--mount)";
+  const st=P.quests[qk].steps, mt=P.quests[qk].mats, color=qk==="tier05"?"var(--t05)":qk.startsWith("mount")?"var(--mount)":"var(--accent)";
   const matsById={}; q.materials.forEach(m=>matsById[m.id]=m);
-  const firstOpen=q.steps.findIndex(s=>!st[s.id]);
+  const pos=chainPosition(qk), cur=pos&&!pos.done?pos.index:-1;
   const fixed=q.steps.reduce((a,s)=>a+(s.gold||0)+(s.extraGold||0),0);
-  return `<nav class="seg" aria-label="Questline">${opts.map(([k,l])=>`<a href="${hrefFor("quest",k)}" ${qk===k?'aria-current="page"':""}>${l} <span class="dim">${questProgress(k).pct}%</span></a>`).join("")}</nav>
-  <div class="cols" style="grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)">
+  const tab=k=>{ const p=chainPosition(k); return `<a href="${hrefFor("quest",k)}" ${qk===k?'aria-current="page"':""}>${esc(qlShort(k))}${!P.settings.faction&&DB.questlines[k].faction!=="both"?` (${DB.questlines[k].faction==="A"?"Alliance":"Horde"})`:""} <span class="dim">${p&&p.done?"done":questProgress(k).pct+"%"}</span></a>`; };
+  const imported=!!(P.game&&P.game.questLog);
+  const here = pos&&!pos.done ? `<section class="panel here" aria-labelledby="h-here"><div class="here-k xs muted" id="h-here">${pos.state==="turnin"?"Ready to turn in":pos.state?"You're on":"Pick up from here"}, step ${pos.index+1} of ${pos.total}</div>
+      <div class="here-t">${esc(pos.step.title)} ${stateChip(pos.state)} ${pos.step.group?'<span class="chip warn">Group</span>':""}</div>
+      <div class="small"><b>${esc(pos.step.where)}</b>${pos.step.npc?`, ${esc(pos.step.npc)}`:""}</div>
+      <div class="small muted">${esc(pos.step.task)}</div>
+      ${!imported?`<p class="xs dim" style="margin:6px 0 0">Run /pte and import to see what's in your quest log.</p>`:""}</section>`
+    : pos&&pos.done ? `<section class="panel here"><div class="here-t">All ${pos.total} steps done ${q.keyItem&&hasKey(q.keyItem)?`<span class="chip ok">You have the ${esc(DB.keys[q.keyItem].name)}</span>`:""}</div></section>` : "";
+  return `<div class="row" style="gap:12px;align-items:center"><nav class="seg" aria-label="Questline">${main.map(tab).join("")}</nav>
+  ${att.length?`<nav class="seg" aria-label="Attunements"><span class="xs muted" style="align-self:center;padding:0 8px">Attunements</span>${att.map(tab).join("")}</nav>`:""}</div>
+  <div class="cols" style="grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);margin-top:12px">
+    <div class="stack">${here}
     <section class="panel" aria-labelledby="h-steps"><header><h2 id="h-steps">${esc(q.name)}</h2><p>${qp.done} of ${qp.total} steps</p></header>
       <p class="small muted" style="margin-bottom:8px">${esc(q.prereq)}</p>
-      <ol class="steps">${q.steps.map((s,i)=>`<li class="${st[s.id]?"done":""} ${i===firstOpen?"current":""}">
-        <input type="checkbox" id="q-${s.id}" data-act="qstep" data-q="${qk}" data-id="${s.id}" ${st[s.id]?"checked":""} aria-describedby="qd-${s.id}">
-        <div><label for="q-${s.id}" class="stitle">${esc(s.title)}</label> ${i===firstOpen?'<span class="chip accent">Next</span>':""} ${s.group?'<span class="chip warn">Group</span>':""} ${s.gold?`<span class="chip">${s.gold}g</span>`:""}${s.extraGold?`<span class="chip">about ${s.extraGold}g in items</span>`:""}
+      <ol class="steps">${(()=>{ const cs=chainStates(qk); return q.steps.map((s,i)=>{ const ss=cs[i], done=ss==="done"; return `<li class="${done?"done":""} ${i===cur?"current":""}">
+        <input type="checkbox" id="q-${s.id}" data-act="qstep" data-q="${qk}" data-id="${s.id}" ${done?"checked":""} aria-describedby="qd-${s.id}">
+        <div><label for="q-${s.id}" class="stitle">${esc(s.title)}</label> ${i===cur&&!ss?'<span class="chip accent">Next</span>':""} ${stateChip(ss)} ${s.group?'<span class="chip warn">Group</span>':""} ${s.gold?`<span class="chip">${s.gold}g</span>`:""}${s.extraGold?`<span class="chip">about ${s.extraGold}g in items</span>`:""}${s.keyItem&&hasKey(s.keyItem)?'<span class="chip ok">Key in your bags</span>':""}
           <div id="qd-${s.id}" class="small"><span class="muted">${esc(s.where)}${s.npc?`, ${esc(s.npc)}`:""}</span><br>${esc(s.task)}</div>
           ${s.materials.length?`<div class="row xs" style="margin-top:4px">${s.materials.map(id=>{ const m=matsById[id], have=mt[id]||0; return `<span class="chip ${have>=m.need?"ok":""}">${esc(m.name)} ${have} of ${m.need}</span>`; }).join("")}</div>`:""}
           ${s.note?`<p class="note warn small" style="margin-top:6px">${esc(s.note)}</p>`:""}
           ${s.link?`<a class="xs muted" href="${esc(s.link)}" target="_blank" rel="noopener">Quest on Wowhead</a>`:""}
-        </div></li>`).join("")}</ol></section>
+        </div></li>`; }).join(""); })()}</ol></section></div>
     <div class="stack sticky">
       <section class="panel" aria-labelledby="h-qsum"><header><h2 id="h-qsum">Progress</h2></header>
         <div class="spread small"><span>Steps</span><span class="muted">${qp.done} of ${qp.total}</span></div><div style="margin:4px 0 10px">${bar(qp.pct,color)}</div>
-        <div class="spread small"><span>Materials complete</span><span class="muted">${qp.mats} of ${qp.matsTotal}</span></div><div style="margin:4px 0 10px">${bar(qp.matsPct,"var(--ok)")}</div>
-        <div class="spread small"><span>Fixed gold</span><span class="muted">${fmtGold(qp.goldLeft)} left of ${fmtGold(fixed)}</span></div>
+        ${q.materials.length?`<div class="spread small"><span>Materials complete</span><span class="muted">${qp.mats} of ${qp.matsTotal}</span></div><div style="margin:4px 0 10px">${bar(qp.matsPct,"var(--ok)")}</div>`:""}
+        ${fixed?`<div class="spread small"><span>Fixed gold</span><span class="muted">${fmtGold(qp.goldLeft)} left of ${fmtGold(fixed)}</span></div>`:""}
+        ${q.idNote?`<p class="xs muted" style="margin-top:8px">${esc(q.idNote)}</p>`:""}
         <p class="xs dim" style="margin-top:8px">${q.sources.map(k=>DB.meta.sources[k]).filter(Boolean).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("<br>")}</p></section>
-      <section class="panel" aria-labelledby="h-mats"><header><h2 id="h-mats">Materials</h2></header>
+      ${qk.startsWith("mount")||qk==="tier05"?repStatus():""}
+      ${q.materials.length?`<section class="panel" aria-labelledby="h-mats"><header><h2 id="h-mats">Materials</h2></header>
         ${q.materials.map(m=>{ const have=mt[m.id]||0, done=have>=m.need; return `<div class="mat">
-          <div><div class="${done?"":""}" style="font-weight:500">${m.wowheadId?`<a href="https://www.wowhead.com/forever/item=${m.wowheadId}" target="_blank" rel="noopener" data-wowhead="item=${m.wowheadId}&domain=forever">${esc(m.name)}</a>`:esc(m.name)} ${done?'<span class="chip ok">Done</span>':""}</div><div class="xs muted">${esc(m.source)}</div></div>
+          <div><div style="font-weight:500">${m.wowheadId?`<a href="https://www.wowhead.com/forever/item=${m.wowheadId}" target="_blank" rel="noopener" data-wowhead="item=${m.wowheadId}&domain=forever">${esc(m.name)}</a>`:esc(m.name)} ${done?'<span class="chip ok">Done</span>':""}</div><div class="xs muted">${esc(m.source)}</div></div>
           <div class="counter"><button type="button" class="icon-btn" data-act="mat" data-q="${qk}" data-id="${m.id}" data-d="-1" aria-label="One fewer ${esc(m.name)}">−</button>
             <input type="number" min="0" data-act="matset" data-q="${qk}" data-id="${m.id}" value="${have}" aria-label="${esc(m.name)} you have">
             <span class="xs muted">of ${m.need}</span>
             <button type="button" class="icon-btn" data-act="mat" data-q="${qk}" data-id="${m.id}" data-d="1" aria-label="One more ${esc(m.name)}">+</button>
-            <button type="button" class="icon-btn" data-act="matmax" data-q="${qk}" data-id="${m.id}" aria-label="${done?"Reset":"Mark complete"}: ${esc(m.name)}" title="${done?"Reset":"Mark complete"}">${svg("check")}</button></div></div>`; }).join("")}</section>
+            <button type="button" class="icon-btn" data-act="matmax" data-q="${qk}" data-id="${m.id}" aria-label="${done?"Reset":"Mark complete"}: ${esc(m.name)}" title="${done?"Reset":"Mark complete"}">${svg("check")}</button></div></div>`; }).join("")}</section>`:""}
     </div></div>`;
 }
 
@@ -9789,7 +10809,14 @@ function viewGold(){
   const g=DB.gold, m=questProgress(mountKey()), t=questProgress("tier05"), gold=P.settings.gold||0;
   const pix=DB.items.filter(it=>it.cost&&/Reals/.test(it.cost)&&factionOk(it)).sort((a,b)=>itemScore(b)-itemScore(a));
   const reals=pix.filter(outstanding).reduce((a,it)=>a+parseInt(it.cost),0);
-  return `<div class="cols">
+  const need=goldNeeded(), farms=(DB.farms||[]).filter(f=>f.faction==="both"||!P.settings.faction||f.faction===P.settings.faction)
+    .map(f=>({f, r:farmReady(f)})).sort((a,b)=>(b.r.ok-a.r.ok)||((b.f.gph[0]+b.f.gph[1])-(a.f.gph[0]+a.f.gph[1])));
+  const fn=DB.farmNotes||{};
+  return `${farms.length?`<section aria-labelledby="h-farms" style="margin-bottom:18px"><div class="spread" style="margin-bottom:10px"><h2 id="h-farms" class="sec" style="margin:0">Gold farms for a Paladin</h2>
+      <p class="small muted" style="margin:0">${need>0?`You still need ${fmtGold(need)} for the Charger and Tier 0.5 quest fees (materials not included).`:"Quest fees are covered by the gold you have."}</p></div>
+    <div class="cols farms">${farms.map(x=>farmCard(x.f,need)).join("")}</div>
+    <p class="xs muted" style="margin-top:8px">${esc(fn.limit||"")} ${esc(fn.reset||"")} ${esc(fn.gph||"")}</p></section>`:""}
+  <div class="cols">
     <section class="panel" aria-labelledby="h-fixed"><header><h2 id="h-fixed">Fixed costs</h2><p>Stated in the guides</p></header>
       <table class="tbl" style="width:100%;border-collapse:collapse">${g.fixed.map(x=>`<tr><td style="padding:8px 0;border-top:1px solid var(--line)">${esc(x.label)}${x.note?`<div class="xs muted">${esc(x.note)}</div>`:""}</td><td style="text-align:right;border-top:1px solid var(--line)" class="nowrap">${fmtGold(x.gold)}</td></tr>`).join("")}
         <tr><td style="padding:8px 0;border-top:1px solid var(--line-2)"><b>Total</b></td><td style="text-align:right;border-top:1px solid var(--line-2)"><b>${fmtGold(g.fixed.reduce((a,x)=>a+x.gold,0))}</b></td></tr></table>

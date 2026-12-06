@@ -92,6 +92,18 @@
     "title": "Method.gg: Tarnished Undermine Reals (vendor location)",
     "url": "https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items"
    },
+   "CC_ATT": {
+    "title": "ConquestCapped: WoW Forever attunements and keys (updated 2 Dec 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-attunements/"
+   },
+   "WT_ONY_A": {
+    "title": "Warcraft Tavern: Onyxia's Lair attunement, Alliance (WoW Forever)",
+    "url": "https://www.warcrafttavern.com/forever/guides/onyxias-lair-attunement-alliance/"
+   },
+   "METHOD_ONY": {
+    "title": "Method: Onyxia's Lair attunement in WoW Forever",
+    "url": "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet"
+   },
    "FG_LVL": {
     "title": "WoW Forever Guides: dungeon level ranges (guide range, Group Finder level, door level)",
     "url": "https://wowforeverguides.com/dungeons/by-level"
@@ -115,6 +127,18 @@
    "WT_ATTUNE": {
     "title": "Warcraft Tavern: keys and attunements (braziers, Crescent Key)",
     "url": "https://warcrafttavern.com/wow-classic/guides/wow-classic-keys-and-attunements"
+   },
+   "CC_AOEFARM": {
+    "title": "ConquestCapped: WoW Forever Paladin AoE Farming Guide (updated 2 Dec 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/paladin-aoe-farming/"
+   },
+   "CC_SOLO": {
+    "title": "ConquestCapped: WoW Forever Solo Dungeon Gold Farming at Level 60 (28 Nov 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/"
+   },
+   "CC_MARA": {
+    "title": "ConquestCapped: WoW Forever Maraudon Solo Farm (updated 4 Dec 2026)",
+    "url": "https://conquestcapped.com/guides/wow-forever/maraudon-solo-farm/"
    }
   }
  },
@@ -6529,6 +6553,10 @@
      "where": "Stormwind City",
      "task": "The Tome of Nobility from Duthorian Rall. Free; teaches Apprentice Riding.",
      "questId": 1661,
+     "questIds": [
+      1661
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=1661",
      "npc": "Duthorian Rall (Cathedral of Light ~50.6, 47.5)",
@@ -6544,6 +6572,10 @@
      "where": "Stormwind City",
      "task": "Talk to Duthorian Rall, then Lord Grayson Shadowbreaker (Cathedral of Light ~48.5, 50.0). Accept both branches.",
      "questId": 7638,
+     "questIds": [
+      7638
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7638",
      "npc": "Lord Grayson Shadowbreaker",
@@ -6559,6 +6591,10 @@
      "where": "Ironforge, Mystic Ward",
      "task": "Pay High Priest Rohan 150g for Rohan's Exorcism Censer.",
      "questId": 7637,
+     "questIds": [
+      7637
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7637",
      "npc": "High Priest Rohan",
@@ -6574,6 +6610,10 @@
      "where": "Ironforge -> Stormwind",
      "task": "Return the censer to Grayson.",
      "questId": 7639,
+     "questIds": [
+      7639
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7639",
      "npc": "Lord Grayson Shadowbreaker",
@@ -6589,6 +6629,10 @@
      "where": "Eastern Plaguelands (Terrordale, NW)",
      "task": "Kill 25 Terrordale Spirits: stand in a green circle and use the censer (1-3 spirits per use). Best spot SE of the ruined town near the Terrorweb Tunnel exit (~21.6, 34.8). ~30 min solo.",
      "questId": 7640,
+     "questIds": [
+      7640
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7640",
      "npc": null,
@@ -6604,6 +6648,10 @@
      "where": "Stormwind, Dwarven District",
      "task": "Speak with Grimand Elmore (~59.6, 34.0; may walk to the forge).",
      "questId": 7641,
+     "questIds": [
+      7641
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7641",
      "npc": "Grimand Elmore",
@@ -6619,6 +6667,10 @@
      "where": "Stormwind",
      "task": "Hand in 40 Runecloth, 6 Arcanite Bar, 10 Arthas' Tears, 5 Stratholme Holy Water and 150g.",
      "questId": 7642,
+     "questIds": [
+      7642
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7642",
      "npc": "Grimand Elmore",
@@ -6639,6 +6691,10 @@
      "where": "Stormwind",
      "task": "Grimand forges the Arcanite Barding; take it to Grayson (he keeps it until Terrordale is done).",
      "questId": 7648,
+     "questIds": [
+      7648
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7648",
      "npc": null,
@@ -6654,6 +6710,10 @@
      "where": "Southshore, Hillsbrad Foothills",
      "task": "Merideth Carlson (stable master, ~52.0, 55.6): 20 Enriched Manna Biscuits + 50g. Free replacement if lost.",
      "questId": 7645,
+     "questIds": [
+      7645
+     ],
+     "partIds": [],
      "extraGold": 12.6,
      "link": "https://www.wowhead.com/forever/quest=7645",
      "npc": "Merideth Carlson",
@@ -6671,6 +6731,10 @@
      "where": "Dire Maul West, Feralas",
      "task": "Kill Tendris Warpwood (clear Ironbark Protectors first). Feed the ghost horse. Crescent Key or a Rogue needed for the door. Everyone in the group gets the spirit.",
      "questId": 7643,
+     "questIds": [
+      7643
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7643",
      "npc": "Tendris Warpwood",
@@ -6690,6 +6754,10 @@
      "where": "Dire Maul -> Stormwind",
      "task": "Starts automatically; return the blessed barding to Grayson.",
      "questId": 7644,
+     "questIds": [
+      7644
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7644",
      "npc": null,
@@ -6705,6 +6773,10 @@
      "where": "Stormwind",
      "task": "Hand in 1 Azerothian Diamond + 1 Pristine Black Diamond. Accept Judgment and Redemption at once (Lord Grayson's Satchel).",
      "questId": 7646,
+     "questIds": [
+      7646
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7646",
      "npc": null,
@@ -6723,6 +6795,10 @@
      "where": "Scholomance (Great Ossuary / Rattlegore's room)",
      "task": "Full group. Clear the room incl. Rattlegore, use the scryer, judge 4 spirit waves with the right seal, kill Death Knight Darkreaver, judge Charger's Lost Soul, give it and the barding to Darkreaver's Fallen Charger. Teaches Summon Charger + Journeyman Riding.",
      "questId": 7647,
+     "questIds": [
+      7647
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=7647",
      "npc": null,
@@ -6808,6 +6884,10 @@
      "where": "Bandarion Keep, Tirisfal Glades",
      "task": "Report to Danitha (97022), then A Paladin's Steed. Free warhorse + Apprentice Riding.",
      "questId": 94971,
+     "questIds": [
+      94971
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=94971",
      "npc": "Danitha Morr (22.0, 44.6)",
@@ -6823,6 +6903,10 @@
      "where": "Bandarion Keep",
      "task": "From Alodan the Hopeful, Breton Samuels or Garen Largo at level 60; talk to Danitha Morr.",
      "questId": 97174,
+     "questIds": [
+      97174
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97174",
      "npc": "Danitha Morr",
@@ -6838,6 +6922,10 @@
      "where": "Orgrimmar",
      "task": "Pay High Priest Zayus 150g for the censer.",
      "questId": 97175,
+     "questIds": [
+      97175
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97175",
      "npc": "High Priest Zayus",
@@ -6853,6 +6941,10 @@
      "where": "Terrordale, Eastern Plaguelands",
      "task": "Destroy 25 Terrordale Spirits with the censer.",
      "questId": 97176,
+     "questIds": [
+      97176
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97176",
      "npc": null,
@@ -6868,6 +6960,10 @@
      "where": "Bandarion Keep",
      "task": "Return the censer to Danitha.",
      "questId": 97177,
+     "questIds": [
+      97177
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97177",
      "npc": null,
@@ -6883,6 +6979,10 @@
      "where": "Tarren Mill, Hillsbrad Foothills",
      "task": "Talk to Ott.",
      "questId": 97178,
+     "questIds": [
+      97178
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97178",
      "npc": "Ott",
@@ -6898,6 +6998,10 @@
      "where": "Tarren Mill",
      "task": "Bring 40 Runecloth, 6 Arcanite Bar, 10 Arthas' Tears, 5 Stratholme Holy Water, 150g.",
      "questId": 97179,
+     "questIds": [
+      97179
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97179",
      "npc": "Ott",
@@ -6918,6 +7022,10 @@
      "where": "Bandarion Keep",
      "task": "Take the Arcanite Barding to Danitha.",
      "questId": 97180,
+     "questIds": [
+      97180
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97180",
      "npc": null,
@@ -6933,6 +7041,10 @@
      "where": "Eastern Plaguelands",
      "task": "Bring Nathanos Blightcaller 20 biscuits + 50g.",
      "questId": 97186,
+     "questIds": [
+      97186
+     ],
+     "partIds": [],
      "extraGold": 12.6,
      "link": "https://www.wowhead.com/forever/quest=97186",
      "npc": "Nathanos Blightcaller",
@@ -6950,6 +7062,10 @@
      "where": "Dire Maul West, Feralas",
      "task": "Free the spirit from Tendris Warpwood; give feed and barding. Group required.",
      "questId": 97182,
+     "questIds": [
+      97182
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97182",
      "npc": null,
@@ -6965,6 +7081,10 @@
      "where": "Bandarion Keep",
      "task": "Return the blessed barding to Danitha.",
      "questId": 97183,
+     "questIds": [
+      97183
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97183",
      "npc": null,
@@ -6980,6 +7100,10 @@
      "where": "Bandarion Keep",
      "task": "Bring 1 Azerothian Diamond + 1 Pristine Black Diamond.",
      "questId": 97184,
+     "questIds": [
+      97184
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97184",
      "npc": null,
@@ -6998,6 +7122,10 @@
      "where": "Scholomance",
      "task": "Use the scryer, beat the 4 waves and Death Knight Darkreaver. Teaches Summon Forsaken Charger + Journeyman Riding.",
      "questId": 97185,
+     "questIds": [
+      97185
+     ],
+     "partIds": [],
      "extraGold": 0,
      "link": "https://www.wowhead.com/forever/quest=97185",
      "npc": null,
@@ -7012,6 +7140,8 @@
   "tier05": {
    "name": "Tier 0.5 (Soulforge) questline",
    "faction": "both",
+   "linear": true,
+   "idNote": "Quest IDs from Wowhead's WoW Forever data. Class-specific hand-ins use the Alliance Paladin versions (8908, 8933, 8954, 9002); Horde Paladin versions are not checked.",
    "goldTotal": 227,
    "sources": [
     "CC_T05",
@@ -7145,9 +7275,13 @@
      "title": "An Earnest Proposition",
      "where": "Deliana / Mokvar",
      "task": "Hand in Lightforge Bracers, 15 samples and 20g. Receive Soulforge bracers (pick the Retribution version).",
-     "questId": null,
+     "questId": 8908,
+     "questIds": [
+      8908
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8908",
      "npc": null,
      "gold": 20,
      "group": false,
@@ -7162,9 +7296,14 @@
      "title": "A Supernatural Device",
      "where": "Gadgetzan",
      "task": "Take the container to Mux Manascrambler (52.4, 27.2).",
-     "questId": null,
+     "questId": 8922,
+     "questIds": [
+      8922,
+      8923
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8922",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7177,9 +7316,13 @@
      "title": "The Ectoplasmic Distiller",
      "where": "Gadgetzan",
      "task": "Bring Delicate Arcanite Converter, 4 Greater Eternal Essence, 10 Stonescale Oil, 25 Volcanic Ash and 40g.",
-     "questId": null,
+     "questId": 8921,
+     "questIds": [
+      8921
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8921",
      "npc": null,
      "gold": 40,
      "group": false,
@@ -7197,9 +7340,13 @@
      "title": "Hunting for Ectoplasm",
      "where": "Silithus, Winterspring, Eastern Plaguelands",
      "task": "Collect 12 Scorched, 12 Frozen and 12 Stable Ectoplasm.",
-     "questId": null,
+     "questId": 8924,
+     "questIds": [
+      8924
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8924",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7216,9 +7363,13 @@
      "title": "A Portable Power Source",
      "where": "Burning Steppes",
      "task": "Kill Magma Lord Bokk for the Magma Core.",
-     "questId": null,
+     "questId": 8925,
+     "questIds": [
+      8925
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8925",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7231,9 +7382,13 @@
      "title": "A Shifty Merchant",
      "where": "Darkwhisper Gorge, Winterspring",
      "task": "Buy the Fel Elemental Rod from Vi'el for 40g.",
-     "questId": null,
+     "questId": 8928,
+     "questIds": [
+      8928
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8928",
      "npc": null,
      "gold": 40,
      "group": false,
@@ -7246,9 +7401,13 @@
      "title": "Return to Deliana / Mokvar",
      "where": "Gadgetzan -> home city",
      "task": "Bring the Extra-Dimensional Ghost Revealer home.",
-     "questId": null,
+     "questId": 8977,
+     "questIds": [
+      8977
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8977",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7261,9 +7420,13 @@
      "title": "Just Compensation",
      "where": "Deliana / Mokvar",
      "task": "Hand in Lightforge Belt + Gauntlets. Pick the Retribution box (Soulforge Belt + Gauntlets).",
-     "questId": null,
+     "questId": 8933,
+     "questIds": [
+      8933
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8933",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7276,9 +7439,14 @@
      "title": "In Search of Anthion",
      "where": "Stratholme Main Gate (26.1, 11.3)",
      "task": "Speak with Anthion Harmon using the Ghost Revealer.",
-     "questId": null,
+     "questId": 8929,
+     "questIds": [
+      8929,
+      8930
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8929",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7295,9 +7463,13 @@
      "title": "Dead Man's Plea",
      "where": "Stratholme (Undead side)",
      "task": "Kill Baron Rivendare within the time limit and free Ysida Harmon.",
-     "questId": null,
+     "questId": 8945,
+     "questIds": [
+      8945
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8945",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7314,9 +7486,13 @@
      "title": "Proof of Life",
      "where": "Stratholme",
      "task": "Bring Ysida's Locket to Anthion.",
-     "questId": null,
+     "questId": 8946,
+     "questIds": [
+      8946
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8946",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7333,9 +7509,13 @@
      "title": "Anthion's Strange Request",
      "where": "Stratholme",
      "task": "Bring 3 Dark Iron Bar, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hide.",
-     "questId": null,
+     "questId": 8947,
+     "questIds": [
+      8947
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8947",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7357,9 +7537,13 @@
      "title": "Anthion's Old Friend",
      "where": "Dire Maul library",
      "task": "Take the Incomplete Banner of Provocation to Falrin Treeshaper.",
-     "questId": null,
+     "questId": 8948,
+     "questIds": [
+      8948
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8948",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7376,9 +7560,13 @@
      "title": "Falrin's Vendetta",
      "where": "Dire Maul",
      "task": "Bring 25 Ogre Warbeads; choose Beads of Ogre Might (Ret) or Beads of Ogre Mojo.",
-     "questId": null,
+     "questId": 8949,
+     "questIds": [
+      8949
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8949",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7397,9 +7585,13 @@
      "title": "The Instigator's Enchantment",
      "where": "Dire Maul",
      "task": "Bring 1 Jeering Spectre's Essence (Dire Maul West), 4 Dark Rune, 8 Large Brilliant Shard.",
-     "questId": null,
+     "questId": 8950,
+     "questIds": [
+      8950
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8950",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7419,9 +7611,13 @@
      "title": "The Challenge",
      "where": "Ring of Law, Blackrock Depths",
      "task": "Plant the Banner of Provocation, defeat Theldren and gladiators; bring the Top Piece of Lord Valthalak's Amulet to Anthion.",
-     "questId": null,
+     "questId": 9015,
+     "questIds": [
+      9015
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=9015",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7438,9 +7634,13 @@
      "title": "Anthion's Parting Words",
      "where": "Anthion, then Deliana / Mokvar",
      "task": "Hand in Lightforge Boots, Legplates, Spaulders. Pick the Retribution box.",
-     "questId": null,
+     "questId": 8954,
+     "questIds": [
+      8954
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8954",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7453,9 +7653,14 @@
      "title": "Bodley's Unfortunate Fate",
      "where": "Blackrock Mountain",
      "task": "Find Bodley near the Blackrock Spire entrance with the Ghost Revealer.",
-     "questId": null,
+     "questId": 8960,
+     "questIds": [
+      8960,
+      9032
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8960",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7468,9 +7673,13 @@
      "title": "Three Kings of Flame",
      "where": "BRD, UBRS, Burning Steppes",
      "task": "Bring Incendicite of Incendius (BRD), Ember of Emberseer (UBRS), Ash of Asharell (Executor Asharell, level 62 elite, cave in southern Burning Steppes ~74, 66, 5-player group) and a Hallowed Brazier.",
-     "questId": null,
+     "questId": 8961,
+     "questIds": [
+      8961
+     ],
+     "partIds": [],
      "extraGold": 127,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8961",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7490,9 +7699,16 @@
      "title": "Components of Importance",
      "where": "Bodley",
      "task": "Bring one relic: Druidical Remains (Silithus), Starbreeze Village Relic (Winterspring), Brilliant Sword of Zealotry (Tyr's Hand, EPL) or Soul Ashes of the Banished (Purgation Isle).",
-     "questId": null,
+     "questId": 8962,
+     "questIds": [
+      8962,
+      8963,
+      8964,
+      8965
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8962",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7505,9 +7721,16 @@
      "title": "The Left Piece of Lord Valthalak's Amulet",
      "where": "One of four dungeons",
      "task": "Summon a boss with the Brazier of Beckoning (Mor Grayhoof LBRS, Isalien DM East, Jarien & Sothos Stratholme, Kormok Scholomance); bring back the Left Piece.",
-     "questId": null,
+     "questId": 8966,
+     "questIds": [
+      8966,
+      8967,
+      8968,
+      8969
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8966",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7527,9 +7750,13 @@
      "title": "I See Alcaz Island In Your Future...",
      "where": "Alcaz Island, Dustwallow Marsh",
      "task": "Bring 20 Bloodkelp.",
-     "questId": null,
+     "questId": 8970,
+     "questIds": [
+      8970
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8970",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7544,9 +7771,16 @@
      "title": "More Components of Importance",
      "where": "Bodley",
      "task": "Bring a second relic; choose Bloodkelp Elixir of Dodging or of Resistance.",
-     "questId": null,
+     "questId": 8985,
+     "questIds": [
+      8985,
+      8986,
+      8987,
+      8988
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8985",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7559,9 +7793,16 @@
      "title": "The Right Piece of Lord Valthalak's Amulet",
      "where": "One of four dungeons",
      "task": "Summon a boss again and bring back the Right Piece.",
-     "questId": null,
+     "questId": 8989,
+     "questIds": [
+      8989,
+      8990,
+      8991,
+      8992
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8989",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7581,9 +7822,13 @@
      "title": "Final Preparations",
      "where": "Bodley",
      "task": "Bring 40 Blackrock Bracer and 1 Flask of Supreme Power.",
-     "questId": null,
+     "questId": 8994,
+     "questIds": [
+      8994
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8994",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7599,9 +7844,13 @@
      "title": "Mea Culpa, Lord Valthalak",
      "where": "Upper Blackrock Spire",
      "task": "Summon and kill Lord Valthalak in The Beast's chamber (full group, real tank/healer), use the Amulet on the corpse, return to his spirit.",
-     "questId": null,
+     "questId": 8995,
+     "questIds": [
+      8995
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8995",
      "npc": null,
      "gold": 0,
      "group": true,
@@ -7618,9 +7867,13 @@
      "title": "Return to Bodley",
      "where": "Bodley",
      "task": "Receive the Brazier of Invocation and its User's Manual.",
-     "questId": null,
+     "questId": 8996,
+     "questIds": [
+      8996
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8996",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7633,9 +7886,14 @@
      "title": "Back to the Beginning",
      "where": "Deliana / Mokvar",
      "task": "Report back.",
-     "questId": null,
+     "questId": 8997,
+     "questIds": [
+      8997,
+      8998
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=8997",
      "npc": null,
      "gold": 0,
      "group": false,
@@ -7648,15 +7906,500 @@
      "title": "Saving the Best for Last",
      "where": "Deliana / Mokvar",
      "task": "Hand in Lightforge Helm + Breastplate. Pick the Retribution box (Greathelm + Breastplate). Deliana/Mokvar then sell other spec versions (price unpublished).",
-     "questId": null,
+     "questId": 9002,
+     "questIds": [
+      9002
+     ],
+     "partIds": [],
      "extraGold": 0,
-     "link": null,
+     "link": "https://www.wowhead.com/forever/quest=9002",
      "npc": null,
      "gold": 0,
      "group": false,
      "materials": [],
      "note": null,
      "verification": "guide"
+    }
+   ]
+  },
+  "ony_alliance": {
+   "name": "Onyxia's Lair attunement (Alliance)",
+   "kind": "attunement",
+   "faction": "A",
+   "goldTotal": 0,
+   "linear": true,
+   "keyItem": "drakefire",
+   "sources": [
+    "WT_ONY_A",
+    "CC_ATT",
+    "METHOD_ONY"
+   ],
+   "prereq": "First quest from level 48, last from level 50; the raid itself is level 60 and opens 9 December 2026. Per character: every raider needs their own Drakefire Amulet in their bags. Needs Blackrock Depths twice and one Upper Blackrock Spire run (someone with the Seal of Ascension).",
+   "materials": [],
+   "steps": [
+    {
+     "id": "o1",
+     "title": "Dragonkin Menace",
+     "where": "Burning Steppes (Morgan's Vigil)",
+     "task": "Kill 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake near the cave north of Morgan's Vigil.",
+     "questId": 4182,
+     "questIds": [
+      4182
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4182",
+     "npc": "Helendis Riverhorn",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o2",
+     "title": "The True Masters",
+     "where": "Lakeshire -> Stormwind -> Burning Steppes",
+     "task": "Deliver the letter to Magistrate Solomon in Lakeshire, stop in Stormwind, talk to Ragged John in northern Burning Steppes, then report to Marshal Maxwell.",
+     "questId": 4224,
+     "questIds": [
+      4224
+     ],
+     "partIds": [
+      4183,
+      4184,
+      4185,
+      4186,
+      4223
+     ],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4224",
+     "npc": "Magistrate Solomon, Ragged John, Marshal Maxwell",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o3",
+     "title": "Marshal Windsor",
+     "where": "Blackrock Depths (Detention Block)",
+     "task": "Find Marshal Windsor in the cell at the far southeast of the Detention Block.",
+     "questId": 4241,
+     "questIds": [
+      4241
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4241",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "The Prison Cell Key drops from High Interrogator Gerstahn about half the time; Rogues can pick the lock.",
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o4",
+     "title": "Abandoned Hope",
+     "where": "Burning Steppes (Morgan's Vigil)",
+     "task": "Return to Marshal Maxwell.",
+     "questId": 4242,
+     "questIds": [
+      4242
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4242",
+     "npc": "Marshal Maxwell",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o5",
+     "title": "A Crumpled Up Note",
+     "where": "Blackrock Depths",
+     "task": "Kill mobs in BRD until A Crumpled Up Note drops; bring it to Windsor in his cell.",
+     "questId": 4264,
+     "questIds": [
+      4264
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4264",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o6",
+     "title": "A Shred of Hope",
+     "where": "Blackrock Depths",
+     "task": "Loot Windsor's lost information from Golem Lord Argelmach and General Angerforge; return to Windsor.",
+     "questId": 4282,
+     "questIds": [
+      4282
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4282",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "Same bosses as Naglering and Force of Will.",
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o7",
+     "title": "Jail Break!",
+     "where": "Blackrock Depths -> Burning Steppes",
+     "task": "Escort Marshal Windsor out of BRD (clear the way first), then turn in to Marshal Maxwell.",
+     "questId": 4322,
+     "questIds": [
+      4322
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4322",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "The escort is long and fails easily: clear the route before starting.",
+     "verification": "guide",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "o8",
+     "title": "Stormwind Rendezvous",
+     "where": "Stormwind City",
+     "task": "Speak to Squire Rowe, then Marshal Windsor outside the city gates.",
+     "questId": 6402,
+     "questIds": [
+      6402
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6402",
+     "npc": "Squire Rowe",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o9",
+     "title": "The Great Masquerade",
+     "where": "Stormwind City",
+     "task": "Protect Reginald Windsor as he walks through Stormwind. Bolvar does most of the fighting; stay alive.",
+     "questId": 6403,
+     "questIds": [
+      6403
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6403",
+     "npc": null,
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o10",
+     "title": "The Dragon's Eye",
+     "where": "Mazthoril, Winterspring",
+     "task": "Bring the Fragment of the Dragon's Eye to Haleh at the back of the Mazthoril cave.",
+     "questId": 6501,
+     "questIds": [
+      6501
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6501",
+     "npc": "Haleh",
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide"
+    },
+    {
+     "id": "o11",
+     "title": "Drakefire Amulet",
+     "where": "Upper Blackrock Spire",
+     "task": "Kill General Drakkisath, loot Blood of the Black Dragon Champion, return to Haleh for the Drakefire Amulet.",
+     "questId": 6502,
+     "questIds": [
+      6502
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=6502",
+     "npc": "Haleh",
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "ubrs"
+     ],
+     "runsAny": false
+    }
+   ]
+  },
+  "ubrs_seal": {
+   "name": "Seal of Ascension (UBRS key)",
+   "kind": "attunement",
+   "faction": "both",
+   "goldTotal": 0,
+   "linear": true,
+   "keyItem": "seal",
+   "sources": [
+    "CC_UBRS",
+    "CC_ATT"
+   ],
+   "prereq": "Quests start at level 57. One holder opens the UBRS door for the whole group, so you only need it if nobody in your groups has one. You need UBRS for Tier 0.5 (The Beast, Drakkisath, Valthalak) and the Onyxia attunement.",
+   "materials": [],
+   "steps": [
+    {
+     "id": "u1",
+     "title": "Loot an Unadorned Seal of Ascension",
+     "where": "Lower Blackrock Spire",
+     "task": "Drops from most orcs, ogres and trolls in LBRS (best: Bloodaxe Evoker and Smolderthorn Witch Doctor, 35%). Unique; carry it while you talk to Vaelan.",
+     "questId": null,
+     "questIds": [],
+     "partIds": [],
+     "extraGold": 0,
+     "link": null,
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "lbrs"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "u2",
+     "title": "Seal of Ascension: the three gemstones",
+     "where": "Lower Blackrock Spire (Vaelan, ledge near Hordemar City)",
+     "task": "Bring Vaelan the Gemstones of Smolderthorn (War Master Voone, 41%), Spirestone (Highlord Omokk, 32%) and Bloodaxe (Overlord Wyrmthalak, 32%). About five full runs on average.",
+     "questId": 4742,
+     "questIds": [
+      4742
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4742",
+     "npc": "Vaelan",
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "lbrs"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "u3",
+     "title": "Seal of Ascension: Emberstrife",
+     "where": "Wyrmbog, Dustwallow Marsh (56.6, 87.6)",
+     "task": "Bring Emberstrife (level 61 elite) to about 10%, place the Unforged Seal, use the Orb on him, let his Flames hit the seal, loot the Forged Seal, return to Vaelan.",
+     "questId": 4743,
+     "questIds": [
+      4743
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=4743",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": "The placed seal lasts 2 minutes: only place it at the 'will is faltering' message.",
+     "verification": "guide"
+    }
+   ]
+  },
+  "keys": {
+   "name": "Keys and smaller unlocks",
+   "kind": "attunement",
+   "faction": "both",
+   "goldTotal": 0,
+   "linear": false,
+   "sources": [
+    "CC_ATT",
+    "CC_KEYS"
+   ],
+   "prereq": "Independent of each other. Each one saves time on runs you'll do anyway. Ticked automatically when the key is in your bags at an import.",
+   "materials": [],
+   "steps": [
+    {
+     "id": "k1",
+     "title": "Crescent Key",
+     "where": "Dire Maul East",
+     "task": "Chase Pusillin the imp through Dire Maul East and kill him. Opens Dire Maul West and North (Tendris for the Charger, Falrin for Tier 0.5, the tribute run).",
+     "questId": null,
+     "questIds": [],
+     "partIds": [],
+     "extraGold": 0,
+     "link": null,
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "crescent",
+     "runs": [
+      "dm-east"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k2",
+     "title": "Key to the City",
+     "where": "Stratholme (Live side)",
+     "task": "Drops from Magistrate Barthilas. Opens the Service Gate straight to the Undead side.",
+     "questId": null,
+     "questIds": [],
+     "partIds": [],
+     "extraGold": 0,
+     "link": null,
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "city",
+     "runs": [
+      "strat-live"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k3",
+     "title": "The Key to Scholomance",
+     "where": "Chillwind Camp, Western Plaguelands",
+     "task": "Finish the Skeleton Key chain (final quest needs level 55). Opens the Scholomance gate; one player per group is enough.",
+     "questId": 5505,
+     "questIds": [
+      5505
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=5505",
+     "npc": null,
+     "gold": 0,
+     "group": false,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "skeleton"
+    },
+    {
+     "id": "k4",
+     "title": "Legends of Maraudon",
+     "where": "Maraudon",
+     "task": "Start of the Scepter of Celebras chain: collect the two scepter parts.",
+     "questId": 7044,
+     "questIds": [
+      7044
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=7044",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "runs": [
+      "maraudon"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k5",
+     "title": "The Scepter of Celebras",
+     "where": "Maraudon",
+     "task": "Free Celebras the Redeemed and get the Scepter. Ports you to Earth Song Falls: needed for the solo Maraudon gold farm.",
+     "questId": 7046,
+     "questIds": [
+      7046
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=7046",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "celebras",
+     "runs": [
+      "maraudon"
+     ],
+     "runsAny": false
+    },
+    {
+     "id": "k6",
+     "title": "Dark Iron Legacy",
+     "where": "Blackrock Depths",
+     "task": "Startable at 48. Get Ironfel from Fineous Darkvire, take it to Franclorn Forgewright's statue for the Shadowforge Key.",
+     "questId": 3802,
+     "questIds": [
+      3802
+     ],
+     "partIds": [],
+     "extraGold": 0,
+     "link": "https://www.wowhead.com/forever/quest=3802",
+     "npc": null,
+     "gold": 0,
+     "group": true,
+     "materials": [],
+     "note": null,
+     "verification": "guide",
+     "keyItem": "shadowforge",
+     "runs": [
+      "brd"
+     ],
+     "runsAny": false
     }
    ]
   }
@@ -8384,10 +9127,181 @@
    "wowheadId": 12382,
    "how": "Drops from Magistrate Barthilas in Stratholme. Opens the Service Gate; without it you go in the Main Gate and walk through."
   },
+  "celebras": {
+   "name": "Scepter of Celebras",
+   "wowheadId": 17191,
+   "how": "One-time Maraudon quest chain. Ports you to Earth Song Falls; needed for the solo Maraudon farm.",
+   "forFarm": true
+  },
+  "shadowforge": {
+   "name": "Shadowforge Key",
+   "wowheadId": 11000,
+   "how": "Quest Dark Iron Legacy (3802), startable at 48: Fineous Darkvire's hammer Ironfel, then Franclorn Forgewright's statue in Blackrock Depths. Opens the Shadowforge doors.",
+   "forFarm": true
+  },
+  "drakefire": {
+   "name": "Drakefire Amulet",
+   "wowheadId": 16309,
+   "how": "End of the Onyxia attunement chain. Every raider needs their own in their bags.",
+   "forFarm": true
+  },
   "seal": {
    "name": "Seal of Ascension",
    "wowheadId": 12344,
    "how": "Three gemstones from Lower Blackrock Spire bosses, then the Emberstrife quest. One holder per group opens the door."
   }
- }
+ },
+ "farms": [
+  {
+   "id": "sm-aoe",
+   "name": "Scarlet Monastery: Armory and Cathedral courtyard",
+   "gph": [
+    45,
+    70
+   ],
+   "level": 60,
+   "levelSoft": true,
+   "kind": "dungeon",
+   "faction": "both",
+   "mobs": "Scarlet humanoids, about level 33 to 40",
+   "gear": {
+    "type": "set",
+    "profile": "aoe",
+    "set": "avoid",
+    "label": "AoE avoidance set",
+    "note": "Full setup. The Cathedral needs close to perfect gear: mobs there heal and hit harder."
+   },
+   "key": null,
+   "run": null,
+   "drops": "BoE items, cloth and coins. Check the weapon crate and the chest; skip the armor crate.",
+   "tips": [
+    "Armory: pull the whole wing and finish the packs in one spot.",
+    "Cathedral: pull the outside courtyard."
+   ],
+   "sources": [
+    "CC_AOEFARM"
+   ],
+   "materials": []
+  },
+  {
+   "id": "stockade",
+   "name": "The Stockade",
+   "gph": [
+    60,
+    70
+   ],
+   "level": 40,
+   "levelSoft": false,
+   "kind": "dungeon",
+   "faction": "A",
+   "mobs": "Defias prisoners, level 22 to 30",
+   "gear": {
+    "type": "items",
+    "items": [
+     "krol-dok-warplate-helmet",
+     "krol-dok-warplate-chest",
+     "krol-dok-warplate-pauldrons",
+     "krol-dok-warplate-gauntlets",
+     "krol-dok-warplate-legplates"
+    ],
+    "need": 4,
+    "label": "Krol'dok set (4 pieces)",
+    "note": "The guide runs it with the Krol'dok set from level 40."
+   },
+   "key": null,
+   "run": null,
+   "drops": "Boss weapons, cloth, recipes and craftsman's writs.",
+   "tips": [
+    "The east wing is the hardest pull because prisoners stun; the guide saves Chained Essence of Eranikus for it.",
+    "Vendor after every second run, repair after each batch of 5."
+   ],
+   "sources": [
+    "CC_AOEFARM"
+   ],
+   "materials": []
+  },
+  {
+   "id": "maraudon",
+   "name": "Maraudon bosses (solo)",
+   "gph": [
+    20,
+    45
+   ],
+   "level": 60,
+   "levelSoft": true,
+   "kind": "dungeon",
+   "faction": "both",
+   "mobs": "Princess Theradras, Rotgrip, Tinkerer Gizlock",
+   "gear": {
+    "type": "none",
+    "label": "Leveling gear with a few dungeon blues is enough"
+   },
+   "key": "celebras",
+   "run": "maraudon",
+   "drops": "Boss blues (item level 53 to 54) vendor for 1 to 4.5g each. Star Ruby and Ghost Mushroom go to the AH.",
+   "tips": [
+    "About 12 minutes a run.",
+    "Rotgrip stacks a bleed: clear it with Templar's Bulwark or Divine Shield and save the other cooldown for the next boss.",
+    "Log out and reset on dry ground, never in the water (players report being moved to Orgrimmar)."
+   ],
+   "sources": [
+    "CC_MARA",
+    "CC_SOLO",
+    "CC_AOEFARM"
+   ],
+   "materials": []
+  },
+  {
+   "id": "dalsons",
+   "name": "Western Plaguelands: Dalson's Tears",
+   "gph": [
+    20,
+    40
+   ],
+   "level": 52,
+   "levelSoft": false,
+   "kind": "open",
+   "faction": "both",
+   "mobs": "Scarlet and undead mobs, level 50 to 55",
+   "gear": {
+    "type": "none",
+    "label": "No gear requirement stated"
+   },
+   "key": null,
+   "run": null,
+   "drops": "Runecloth, plus experience (60,000 to 110,000 an hour reported).",
+   "tips": [
+    "Kill the Scarlet Invoker first in every pack.",
+    "Bring mana potions.",
+    "Since the 1 Dec patch, outdoor enemies hit 20% harder."
+   ],
+   "sources": [
+    "CC_AOEFARM"
+   ],
+   "materials": [
+    "runecloth"
+   ]
+  }
+ ],
+ "farmNotes": {
+  "limit": "Dungeons: at most 5 entries per hour. Plan runs of about 10 to 12 minutes.",
+  "reset": "Only a party leader outside the instance can reset it. Solo: keep an alt from the same account in your party, log it in after a run, wait for it to become leader, reset from its portrait, log back in at the entrance.",
+  "gph": "Gold per hour is what players reported in late November 2026; it moves with your Auction House."
+ },
+ "reps": [
+  {
+   "name": "Argent Dawn",
+   "factionId": 529,
+   "needs": [
+    {
+     "standing": "Friendly",
+     "why": "Enriched Manna Biscuits for the Charger"
+    },
+    {
+     "standing": "Honored",
+     "why": "Hallowed Brazier for Tier 0.5 (Three Kings of Flame)"
+    }
+   ]
+  }
+ ]
 }

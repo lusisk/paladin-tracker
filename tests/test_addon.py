@@ -45,7 +45,10 @@ C_Container = {
   GetContainerItemInfo = function(b, s) local x = CONT[b] and CONT[b][s]; if x then return { itemID = x[1], stackCount = x[2], hyperlink = "|Hitem:"..x[1]..":0|h" } end end,
 }
 DONE = { [5944] = true, [5102] = true, [1661] = true, [7067] = false, [3373] = true, [3374] = true }
-C_QuestLog = { IsQuestFlaggedCompleted = function(id) return DONE[id] or false end }
+LOG = { {questID=8933, title="Just Compensation", isHeader=false}, {questID=0, title="Silithus", isHeader=true}, {questID=4224, title="The True Masters", isHeader=false} }
+C_QuestLog = { IsQuestFlaggedCompleted = function(id) return DONE[id] or false end,
+  GetNumQuestLogEntries = function() return #LOG end, GetInfo = function(i) return LOG[i] end, IsComplete = function(id) return id == 4224 end }
+C_Reputation = { GetFactionDataByID = function(id) if id == 529 then return { name = "Argent Dawn", reaction = 5, currentStanding = 4200, currentReactionThreshold = 3000, nextReactionThreshold = 9000 } end end }
 C_EquipmentSet = {
   GetEquipmentSetIDs = function() return {7, 8} end,
   GetEquipmentSetInfo = function(id) if id == 7 then return "Prot Tank" end return "Fishing" end,
@@ -91,6 +94,8 @@ check(prot["offhand"]["lines"][0] == "Bag 275000" and prot["head"]["lines"][0] =
 check(prot["trinket1"]["lines"][0].startswith("Link item:17774"), "EM item not on you falls back to item link")
 check(d["quests"]["5944"] is True and d["quests"]["7067"] is False and len(d["quests"]) == len(list(G.PaladinTrackerQuestIDs.values())), "all quest IDs checked")
 check(d["equipped"][0]["link"] == "item:12640:1900:0:0", "equipped link keeps enchant")
+check(d["questLog"] == [{"id":8933,"title":"Just Compensation","complete":False},{"id":4224,"title":"The True Masters","complete":True}], "quest log exported, headers skipped")
+check(d["reps"]["529"] == {"name":"Argent Dawn","standing":"Friendly","value":1200,"max":6000}, "Argent Dawn standing exported")
 
 # visit the bank, then export again later
 G.BANKOPEN = True; G.HANDLER(None, "BANKFRAME_OPENED"); G.RUN_TIMERS(); G.BANKOPEN = False

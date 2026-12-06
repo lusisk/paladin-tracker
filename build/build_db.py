@@ -444,8 +444,11 @@ PROFILES = {
 SLOT_OF_POSITION = {"head":["Head"],"neck":["Neck"],"shoulders":["Shoulders"],"back":["Back"],"chest":["Chest"],"wrists":["Wrists"],"hands":["Hands"],"waist":["Waist"],"legs":["Legs"],"feet":["Feet"],"ring1":["Ring"],"ring2":["Ring"],"trinket1":["Trinket"],"trinket2":["Trinket"],"weapon":["Two-Hand","Main Hand"],"offhand":["Shield"],"relic":["Relic"]}
 
 # ---------------------------------------------------------------- QUESTLINES
-def S(sid, title, where, task, *, qid=None, npc=None, gold=0, group=False, mats=None, note=None, ver="guide", extra=0):
-    return {"id": sid, "title": title, "where": where, "task": task, "questId": qid, "extraGold": extra,
+def S(sid, title, where, task, *, qid=None, qids=None, parts=None, npc=None, gold=0, group=False, mats=None, note=None, ver="guide", extra=0):
+    # qids: any of these completed = step done (faction or variant copies). parts: earlier quests of a multi-quest step.
+    qids = qids or ([qid] if qid else [])
+    qid = qid or (qids[0] if qids else None)
+    return {"id": sid, "title": title, "where": where, "task": task, "questId": qid, "questIds": qids, "partIds": parts or [], "extraGold": extra,
             "link": f"https://www.wowhead.com/forever/quest={qid}" if qid else None,
             "npc": npc, "gold": gold, "group": group, "materials": mats or [], "note": note, "verification": ver}
 
@@ -496,7 +499,8 @@ QUESTLINES = {
      S("mh11","The Divination Scryer","Bandarion Keep","Bring 1 Azerothian Diamond + 1 Pristine Black Diamond.",qid=97184,mats=["azerothian-diamond","pristine-black-diamond"]),
      S("mh12","Justice and Retribution","Scholomance","Use the scryer, beat the 4 waves and Death Knight Darkreaver. Teaches Summon Forsaken Charger + Journeyman Riding.",qid=97185,group=True,note="Mechanics match the Alliance chain; seal order may differ in Forever (UNVERIFIED)."),
    ]},
- "tier05": {"name": "Tier 0.5 (Soulforge) questline", "faction": "both", "goldTotal": 227, "sources": ["CC_T05", "WT_T05"],
+ "tier05": {"name": "Tier 0.5 (Soulforge) questline", "faction": "both", "linear": True,
+   "idNote": "Quest IDs from Wowhead's WoW Forever data. Class-specific hand-ins use the Alliance Paladin versions (8908, 8933, 8954, 9002); Horde Paladin versions are not checked.", "goldTotal": 227, "sources": ["CC_T05", "WT_T05"],
    "prereq": "Level 58 to start (quests are level 60). Argent Dawn Honored to buy the Hallowed Brazier. Lightforge pieces handed in at each stage (bracers first). Starts with Deliana (Ironforge 43.5, 52.6) or Mokvar (Orgrimmar 35.0, 38.3).",
    "materials": [
      {"id":"t05-samples","name":"Winterspring Blood Sample (A) / Silithus Venom Sample (H)","need":15,"source":"Winterspring beasts (Alliance) or Silithus spiders/scorpions (Horde)"},
@@ -520,35 +524,35 @@ QUESTLINES = {
      {"id":"t05-brazier","name":"Hallowed Brazier","need":1,"source":"Argent Dawn quartermaster at Honored, about 127g (guide figure)"},
    ],
    "steps": [
-     S("t1","An Earnest Proposition","Deliana / Mokvar","Hand in Lightforge Bracers, 15 samples and 20g. Receive Soulforge bracers (pick the Retribution version).",gold=20,mats=["t05-samples"]),
-     S("t2","A Supernatural Device","Gadgetzan","Take the container to Mux Manascrambler (52.4, 27.2)."),
-     S("t3","The Ectoplasmic Distiller","Gadgetzan","Bring Delicate Arcanite Converter, 4 Greater Eternal Essence, 10 Stonescale Oil, 25 Volcanic Ash and 40g.",gold=40,mats=["t05-converter","t05-gee","t05-stonescale","t05-ash"]),
-     S("t4","Hunting for Ectoplasm","Silithus, Winterspring, Eastern Plaguelands","Collect 12 Scorched, 12 Frozen and 12 Stable Ectoplasm.",mats=["t05-ecto-s","t05-ecto-f","t05-ecto-st"],note="Goblin Rocket Fuel from Mux's shop (amount/price not stated)."),
-     S("t5","A Portable Power Source","Burning Steppes","Kill Magma Lord Bokk for the Magma Core."),
-     S("t6","A Shifty Merchant","Darkwhisper Gorge, Winterspring","Buy the Fel Elemental Rod from Vi'el for 40g.",gold=40),
-     S("t7","Return to Deliana / Mokvar","Gadgetzan -> home city","Bring the Extra-Dimensional Ghost Revealer home."),
-     S("t8","Just Compensation","Deliana / Mokvar","Hand in Lightforge Belt + Gauntlets. Pick the Retribution box (Soulforge Belt + Gauntlets)."),
-     S("t9","In Search of Anthion","Stratholme Main Gate (26.1, 11.3)","Speak with Anthion Harmon using the Ghost Revealer."),
-     S("t10","Dead Man's Plea","Stratholme (Undead side)","Kill Baron Rivendare within the time limit and free Ysida Harmon.",group=True,note="Also a Lightforge Legplates and Skullforge Reaver kill."),
-     S("t11","Proof of Life","Stratholme","Bring Ysida's Locket to Anthion."),
-     S("t12","Anthion's Strange Request","Stratholme","Bring 3 Dark Iron Bar, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hide.",mats=["t05-darkiron","t05-enchleather","t05-mooncloth","t05-hide"]),
-     S("t13","Anthion's Old Friend","Dire Maul library","Take the Incomplete Banner of Provocation to Falrin Treeshaper."),
-     S("t14","Falrin's Vendetta","Dire Maul","Bring 25 Ogre Warbeads; choose Beads of Ogre Might (Ret) or Beads of Ogre Mojo.",mats=["t05-warbeads"],group=True),
-     S("t15","The Instigator's Enchantment","Dire Maul","Bring 1 Jeering Spectre's Essence (Dire Maul West), 4 Dark Rune, 8 Large Brilliant Shard.",mats=["t05-darkrune","t05-lbs"],group=True),
-     S("t16","The Challenge","Ring of Law, Blackrock Depths","Plant the Banner of Provocation, defeat Theldren and gladiators; bring the Top Piece of Lord Valthalak's Amulet to Anthion.",group=True),
-     S("t17","Anthion's Parting Words","Anthion, then Deliana / Mokvar","Hand in Lightforge Boots, Legplates, Spaulders. Pick the Retribution box."),
-     S("t18","Bodley's Unfortunate Fate","Blackrock Mountain","Find Bodley near the Blackrock Spire entrance with the Ghost Revealer."),
-     S("t19","Three Kings of Flame","BRD, UBRS, Burning Steppes","Bring Incendicite of Incendius (BRD), Ember of Emberseer (UBRS), Ash of Asharell (Executor Asharell, level 62 elite, cave in southern Burning Steppes ~74, 66, 5-player group) and a Hallowed Brazier.",group=True,mats=["t05-brazier"],extra=127,note="Hallowed Brazier ~127g at Argent Dawn Honored."),
-     S("t20","Components of Importance","Bodley","Bring one relic: Druidical Remains (Silithus), Starbreeze Village Relic (Winterspring), Brilliant Sword of Zealotry (Tyr's Hand, EPL) or Soul Ashes of the Banished (Purgation Isle)."),
-     S("t21","The Left Piece of Lord Valthalak's Amulet","One of four dungeons","Summon a boss with the Brazier of Beckoning (Mor Grayhoof LBRS, Isalien DM East, Jarien & Sothos Stratholme, Kormok Scholomance); bring back the Left Piece.",group=True,note="Pick the summon that drops gear you want: Isalien (Libram of Hope), Jarien & Sothos (Legplates of Vigilance), Kormok (Band of the Steadfast Hero, Blade of Necromancy)."),
-     S("t22","I See Alcaz Island In Your Future...","Alcaz Island, Dustwallow Marsh","Bring 20 Bloodkelp.",mats=["t05-bloodkelp"]),
-     S("t23","More Components of Importance","Bodley","Bring a second relic; choose Bloodkelp Elixir of Dodging or of Resistance."),
-     S("t24","The Right Piece of Lord Valthalak's Amulet","One of four dungeons","Summon a boss again and bring back the Right Piece.",group=True),
-     S("t25","Final Preparations","Bodley","Bring 40 Blackrock Bracer and 1 Flask of Supreme Power.",mats=["t05-bracer","t05-flask"]),
-     S("t26","Mea Culpa, Lord Valthalak","Upper Blackrock Spire","Summon and kill Lord Valthalak in The Beast's chamber (full group, real tank/healer), use the Amulet on the corpse, return to his spirit.",group=True,note="Drops Draconian Aegis of the Legion (Prot BiS shield)."),
-     S("t27","Return to Bodley","Bodley","Receive the Brazier of Invocation and its User's Manual."),
-     S("t28","Back to the Beginning","Deliana / Mokvar","Report back."),
-     S("t29","Saving the Best for Last","Deliana / Mokvar","Hand in Lightforge Helm + Breastplate. Pick the Retribution box (Greathelm + Breastplate). Deliana/Mokvar then sell other spec versions (price unpublished)."),
+     S("t1","An Earnest Proposition","Deliana / Mokvar","Hand in Lightforge Bracers, 15 samples and 20g. Receive Soulforge bracers (pick the Retribution version).",gold=20,mats=["t05-samples"],qids=[8908]),
+     S("t2","A Supernatural Device","Gadgetzan","Take the container to Mux Manascrambler (52.4, 27.2).",qids=[8922,8923]),
+     S("t3","The Ectoplasmic Distiller","Gadgetzan","Bring Delicate Arcanite Converter, 4 Greater Eternal Essence, 10 Stonescale Oil, 25 Volcanic Ash and 40g.",gold=40,mats=["t05-converter","t05-gee","t05-stonescale","t05-ash"],qids=[8921]),
+     S("t4","Hunting for Ectoplasm","Silithus, Winterspring, Eastern Plaguelands","Collect 12 Scorched, 12 Frozen and 12 Stable Ectoplasm.",mats=["t05-ecto-s","t05-ecto-f","t05-ecto-st"],note="Goblin Rocket Fuel from Mux's shop (amount/price not stated).",qids=[8924]),
+     S("t5","A Portable Power Source","Burning Steppes","Kill Magma Lord Bokk for the Magma Core.",qids=[8925]),
+     S("t6","A Shifty Merchant","Darkwhisper Gorge, Winterspring","Buy the Fel Elemental Rod from Vi'el for 40g.",gold=40,qids=[8928]),
+     S("t7","Return to Deliana / Mokvar","Gadgetzan -> home city","Bring the Extra-Dimensional Ghost Revealer home.",qids=[8977]),
+     S("t8","Just Compensation","Deliana / Mokvar","Hand in Lightforge Belt + Gauntlets. Pick the Retribution box (Soulforge Belt + Gauntlets).",qids=[8933]),
+     S("t9","In Search of Anthion","Stratholme Main Gate (26.1, 11.3)","Speak with Anthion Harmon using the Ghost Revealer.",qids=[8929,8930]),
+     S("t10","Dead Man's Plea","Stratholme (Undead side)","Kill Baron Rivendare within the time limit and free Ysida Harmon.",group=True,note="Also a Lightforge Legplates and Skullforge Reaver kill.",qids=[8945]),
+     S("t11","Proof of Life","Stratholme","Bring Ysida's Locket to Anthion.",qids=[8946]),
+     S("t12","Anthion's Strange Request","Stratholme","Bring 3 Dark Iron Bar, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hide.",mats=["t05-darkiron","t05-enchleather","t05-mooncloth","t05-hide"],qids=[8947]),
+     S("t13","Anthion's Old Friend","Dire Maul library","Take the Incomplete Banner of Provocation to Falrin Treeshaper.",qids=[8948]),
+     S("t14","Falrin's Vendetta","Dire Maul","Bring 25 Ogre Warbeads; choose Beads of Ogre Might (Ret) or Beads of Ogre Mojo.",mats=["t05-warbeads"],group=True,qids=[8949]),
+     S("t15","The Instigator's Enchantment","Dire Maul","Bring 1 Jeering Spectre's Essence (Dire Maul West), 4 Dark Rune, 8 Large Brilliant Shard.",mats=["t05-darkrune","t05-lbs"],group=True,qids=[8950]),
+     S("t16","The Challenge","Ring of Law, Blackrock Depths","Plant the Banner of Provocation, defeat Theldren and gladiators; bring the Top Piece of Lord Valthalak's Amulet to Anthion.",group=True,qids=[9015]),
+     S("t17","Anthion's Parting Words","Anthion, then Deliana / Mokvar","Hand in Lightforge Boots, Legplates, Spaulders. Pick the Retribution box.",qids=[8954]),
+     S("t18","Bodley's Unfortunate Fate","Blackrock Mountain","Find Bodley near the Blackrock Spire entrance with the Ghost Revealer.",qids=[8960,9032]),
+     S("t19","Three Kings of Flame","BRD, UBRS, Burning Steppes","Bring Incendicite of Incendius (BRD), Ember of Emberseer (UBRS), Ash of Asharell (Executor Asharell, level 62 elite, cave in southern Burning Steppes ~74, 66, 5-player group) and a Hallowed Brazier.",group=True,mats=["t05-brazier"],extra=127,note="Hallowed Brazier ~127g at Argent Dawn Honored.",qids=[8961]),
+     S("t20","Components of Importance","Bodley","Bring one relic: Druidical Remains (Silithus), Starbreeze Village Relic (Winterspring), Brilliant Sword of Zealotry (Tyr's Hand, EPL) or Soul Ashes of the Banished (Purgation Isle).",qids=[8962,8963,8964,8965]),
+     S("t21","The Left Piece of Lord Valthalak's Amulet","One of four dungeons","Summon a boss with the Brazier of Beckoning (Mor Grayhoof LBRS, Isalien DM East, Jarien & Sothos Stratholme, Kormok Scholomance); bring back the Left Piece.",group=True,note="Pick the summon that drops gear you want: Isalien (Libram of Hope), Jarien & Sothos (Legplates of Vigilance), Kormok (Band of the Steadfast Hero, Blade of Necromancy).",qids=[8966,8967,8968,8969]),
+     S("t22","I See Alcaz Island In Your Future...","Alcaz Island, Dustwallow Marsh","Bring 20 Bloodkelp.",mats=["t05-bloodkelp"],qids=[8970]),
+     S("t23","More Components of Importance","Bodley","Bring a second relic; choose Bloodkelp Elixir of Dodging or of Resistance.",qids=[8985,8986,8987,8988]),
+     S("t24","The Right Piece of Lord Valthalak's Amulet","One of four dungeons","Summon a boss again and bring back the Right Piece.",group=True,qids=[8989,8990,8991,8992]),
+     S("t25","Final Preparations","Bodley","Bring 40 Blackrock Bracer and 1 Flask of Supreme Power.",mats=["t05-bracer","t05-flask"],qids=[8994]),
+     S("t26","Mea Culpa, Lord Valthalak","Upper Blackrock Spire","Summon and kill Lord Valthalak in The Beast's chamber (full group, real tank/healer), use the Amulet on the corpse, return to his spirit.",group=True,note="Drops Draconian Aegis of the Legion (Prot BiS shield).",qids=[8995]),
+     S("t27","Return to Bodley","Bodley","Receive the Brazier of Invocation and its User's Manual.",qids=[8996]),
+     S("t28","Back to the Beginning","Deliana / Mokvar","Report back.",qids=[8997,8998]),
+     S("t29","Saving the Best for Last","Deliana / Mokvar","Hand in Lightforge Helm + Breastplate. Pick the Retribution box (Greathelm + Breastplate). Deliana/Mokvar then sell other spec versions (price unpublished).",qids=[9002]),
    ]},
 }
 
@@ -570,6 +574,58 @@ GOLD = {
 }
 
 
+# ---------------------------------------------------------------- ATTUNEMENTS (shown as questlines)
+SOURCES.update({
+  "CC_ATT": {"title": "ConquestCapped: WoW Forever attunements and keys (updated 2 Dec 2026)", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-attunements/"},
+  "WT_ONY_A": {"title": "Warcraft Tavern: Onyxia's Lair attunement, Alliance (WoW Forever)", "url": "https://www.warcrafttavern.com/forever/guides/onyxias-lair-attunement-alliance/"},
+  "METHOD_ONY": {"title": "Method: Onyxia's Lair attunement in WoW Forever", "url": "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet"},
+})
+QUESTLINES.update({
+ "ony_alliance": {"name": "Onyxia's Lair attunement (Alliance)", "kind": "attunement", "faction": "A", "goldTotal": 0, "linear": True, "keyItem": "drakefire",
+   "sources": ["WT_ONY_A", "CC_ATT", "METHOD_ONY"],
+   "prereq": "First quest from level 48, last from level 50; the raid itself is level 60 and opens 9 December 2026. Per character: every raider needs their own Drakefire Amulet in their bags. Needs Blackrock Depths twice and one Upper Blackrock Spire run (someone with the Seal of Ascension).",
+   "materials": [],
+   "steps": [
+     S("o1","Dragonkin Menace","Burning Steppes (Morgan's Vigil)","Kill 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake near the cave north of Morgan's Vigil.",qid=4182,npc="Helendis Riverhorn"),
+     S("o2","The True Masters","Lakeshire -> Stormwind -> Burning Steppes","Deliver the letter to Magistrate Solomon in Lakeshire, stop in Stormwind, talk to Ragged John in northern Burning Steppes, then report to Marshal Maxwell.",qids=[4224],parts=[4183,4184,4185,4186,4223],npc="Magistrate Solomon, Ragged John, Marshal Maxwell"),
+     S("o3","Marshal Windsor","Blackrock Depths (Detention Block)","Find Marshal Windsor in the cell at the far southeast of the Detention Block.",qid=4241,group=True,note="The Prison Cell Key drops from High Interrogator Gerstahn about half the time; Rogues can pick the lock."),
+     S("o4","Abandoned Hope","Burning Steppes (Morgan's Vigil)","Return to Marshal Maxwell.",qid=4242,npc="Marshal Maxwell"),
+     S("o5","A Crumpled Up Note","Blackrock Depths","Kill mobs in BRD until A Crumpled Up Note drops; bring it to Windsor in his cell.",qid=4264,group=True),
+     S("o6","A Shred of Hope","Blackrock Depths","Loot Windsor's lost information from Golem Lord Argelmach and General Angerforge; return to Windsor.",qid=4282,group=True,note="Same bosses as Naglering and Force of Will."),
+     S("o7","Jail Break!","Blackrock Depths -> Burning Steppes","Escort Marshal Windsor out of BRD (clear the way first), then turn in to Marshal Maxwell.",qid=4322,group=True,note="The escort is long and fails easily: clear the route before starting."),
+     S("o8","Stormwind Rendezvous","Stormwind City","Speak to Squire Rowe, then Marshal Windsor outside the city gates.",qid=6402,npc="Squire Rowe"),
+     S("o9","The Great Masquerade","Stormwind City","Protect Reginald Windsor as he walks through Stormwind. Bolvar does most of the fighting; stay alive.",qid=6403),
+     S("o10","The Dragon's Eye","Mazthoril, Winterspring","Bring the Fragment of the Dragon's Eye to Haleh at the back of the Mazthoril cave.",qid=6501,npc="Haleh"),
+     S("o11","Drakefire Amulet","Upper Blackrock Spire","Kill General Drakkisath, loot Blood of the Black Dragon Champion, return to Haleh for the Drakefire Amulet.",qid=6502,group=True,npc="Haleh"),
+   ]},
+ "ubrs_seal": {"name": "Seal of Ascension (UBRS key)", "kind": "attunement", "faction": "both", "goldTotal": 0, "linear": True, "keyItem": "seal",
+   "sources": ["CC_UBRS", "CC_ATT"],
+   "prereq": "Quests start at level 57. One holder opens the UBRS door for the whole group, so you only need it if nobody in your groups has one. You need UBRS for Tier 0.5 (The Beast, Drakkisath, Valthalak) and the Onyxia attunement.",
+   "materials": [],
+   "steps": [
+     S("u1","Loot an Unadorned Seal of Ascension","Lower Blackrock Spire","Drops from most orcs, ogres and trolls in LBRS (best: Bloodaxe Evoker and Smolderthorn Witch Doctor, 35%). Unique; carry it while you talk to Vaelan.",group=True),
+     S("u2","Seal of Ascension: the three gemstones","Lower Blackrock Spire (Vaelan, ledge near Hordemar City)","Bring Vaelan the Gemstones of Smolderthorn (War Master Voone, 41%), Spirestone (Highlord Omokk, 32%) and Bloodaxe (Overlord Wyrmthalak, 32%). About five full runs on average.",qid=4742,group=True,npc="Vaelan"),
+     S("u3","Seal of Ascension: Emberstrife","Wyrmbog, Dustwallow Marsh (56.6, 87.6)","Bring Emberstrife (level 61 elite) to about 10%, place the Unforged Seal, use the Orb on him, let his Flames hit the seal, loot the Forged Seal, return to Vaelan.",qid=4743,group=True,note="The placed seal lasts 2 minutes: only place it at the 'will is faltering' message."),
+   ]},
+ "keys": {"name": "Keys and smaller unlocks", "kind": "attunement", "faction": "both", "goldTotal": 0, "linear": False,
+   "sources": ["CC_ATT", "CC_KEYS"],
+   "prereq": "Independent of each other. Each one saves time on runs you'll do anyway. Ticked automatically when the key is in your bags at an import.",
+   "materials": [],
+   "steps": [
+     S("k1","Crescent Key","Dire Maul East","Chase Pusillin the imp through Dire Maul East and kill him. Opens Dire Maul West and North (Tendris for the Charger, Falrin for Tier 0.5, the tribute run).",group=True),
+     S("k2","Key to the City","Stratholme (Live side)","Drops from Magistrate Barthilas. Opens the Service Gate straight to the Undead side.",group=True),
+     S("k3","The Key to Scholomance","Chillwind Camp, Western Plaguelands","Finish the Skeleton Key chain (final quest needs level 55). Opens the Scholomance gate; one player per group is enough.",qid=5505),
+     S("k4","Legends of Maraudon","Maraudon","Start of the Scepter of Celebras chain: collect the two scepter parts.",qid=7044,group=True),
+     S("k5","The Scepter of Celebras","Maraudon","Free Celebras the Redeemed and get the Scepter. Ports you to Earth Song Falls: needed for the solo Maraudon gold farm.",qid=7046,group=True),
+     S("k6","Dark Iron Legacy","Blackrock Depths","Startable at 48. Get Ironfel from Fineous Darkvire, take it to Franclorn Forgewright's statue for the Shadowforge Key.",qid=3802,group=True),
+   ]},
+})
+for sid, key in {"k1": "crescent", "k2": "city", "k3": "skeleton", "k5": "celebras", "k6": "shadowforge"}.items():
+    next(x for x in QUESTLINES["keys"]["steps"] if x["id"] == sid)["keyItem"] = key
+REPS = [{"name": "Argent Dawn", "factionId": 529, "needs": [
+    {"standing": "Friendly", "why": "Enriched Manna Biscuits for the Charger"},
+    {"standing": "Honored", "why": "Hallowed Brazier for Tier 0.5 (Three Kings of Flame)"}]}]
+
 # ---------------------------------------------------------------- DUNGEON RUNS (for the farming plan)
 # One entry per run you'd actually queue for (Dire Maul and Stratholme wings are separate runs).
 # Levels: guide range and Group Finder minimum from wowforeverguides.com (checked 6 Dec 2026).
@@ -585,6 +641,9 @@ KEYS = {
   "crescent": {"name": "Crescent Key", "wowheadId": 18249, "how": "Drops from Pusillin, the imp you chase through Dire Maul East. One holder (or a Rogue) opens the door."},
   "skeleton": {"name": "Skeleton Key", "wowheadId": 13704, "how": "The Key to Scholomance quest chain (Chillwind Camp, Western Plaguelands, for Alliance)."},
   "city": {"name": "Key to the City", "wowheadId": 12382, "how": "Drops from Magistrate Barthilas in Stratholme. Opens the Service Gate; without it you go in the Main Gate and walk through."},
+  "celebras": {"name": "Scepter of Celebras", "wowheadId": 17191, "how": "One-time Maraudon quest chain. Ports you to Earth Song Falls; needed for the solo Maraudon farm.", "forFarm": True},
+  "shadowforge": {"name": "Shadowforge Key", "wowheadId": 11000, "how": "Quest Dark Iron Legacy (3802), startable at 48: Fineous Darkvire's hammer Ironfel, then Franclorn Forgewright's statue in Blackrock Depths. Opens the Shadowforge doors.", "forFarm": True},
+  "drakefire": {"name": "Drakefire Amulet", "wowheadId": 16309, "how": "End of the Onyxia attunement chain. Every raider needs their own in their bags.", "forFarm": True},
   "seal": {"name": "Seal of Ascension", "wowheadId": 12344, "how": "Three gemstones from Lower Blackrock Spire bosses, then the Emberstrife quest. One holder per group opens the door."},
 }
 def RUN(rid, name, dungeon, levels, finder, *, size=5, key=None, keyOptional=False, where="", notes="", src=None):
@@ -639,6 +698,8 @@ STEP_RUNS = {
   "t9": ["strat-live"], "t10": ["strat-ud"], "t11": ["strat-live"], "t12": ["strat-live"],
   "t13": ["dm-west"], "t14": ["dm-west"], "t15": ["dm-west"], "t16": ["brd"], "t19": ["brd", "ubrs"],
   "t21": ["lbrs", "dm-east", "strat-live", "scholo"], "t24": ["lbrs", "dm-east", "strat-live", "scholo"], "t26": ["ubrs"],
+  "o3": ["brd"], "o5": ["brd"], "o6": ["brd"], "o7": ["brd"], "o11": ["ubrs"], "u1": ["lbrs"], "u2": ["lbrs"],
+  "k1": ["dm-east"], "k2": ["strat-live"], "k4": ["maraudon"], "k5": ["maraudon"], "k6": ["brd"],
 }
 STEP_ANY = {"t21", "t24"}
 for ql in QUESTLINES.values():
@@ -656,6 +717,40 @@ RQ_RUNS = {"drakkisath-demise": ["ubrs"], "for-the-horde": ["ubrs"], "active-age
 for q in REWARD_QUESTS:
     if q["id"] in RQ_RUNS: q["runs"] = RQ_RUNS[q["id"]]
 
+# ---------------------------------------------------------------- GOLD FARMS (ConquestCapped, Paladin only)
+SOURCES.update({
+  "CC_AOEFARM": {"title": "ConquestCapped: WoW Forever Paladin AoE Farming Guide (updated 2 Dec 2026)", "url": "https://conquestcapped.com/guides/wow-forever/paladin-aoe-farming/"},
+  "CC_SOLO": {"title": "ConquestCapped: WoW Forever Solo Dungeon Gold Farming at Level 60 (28 Nov 2026)", "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/"},
+  "CC_MARA": {"title": "ConquestCapped: WoW Forever Maraudon Solo Farm (updated 4 Dec 2026)", "url": "https://conquestcapped.com/guides/wow-forever/maraudon-solo-farm/"},
+})
+def FARM(fid, name, gph, *, level, kind, levelSoft=False, faction="both", mobs="", gear=None, key=None, run=None, drops="", tips=None, src=None, mats=None):
+    return {"id": fid, "name": name, "gph": gph, "level": level, "levelSoft": levelSoft, "kind": kind, "faction": faction, "mobs": mobs, "gear": gear,
+            "key": key, "run": run, "drops": drops, "tips": tips or [], "sources": src or [], "materials": mats or []}
+KROL_PIECES = ["krol-dok-warplate-helmet", "krol-dok-warplate-chest", "krol-dok-warplate-pauldrons", "krol-dok-warplate-gauntlets", "krol-dok-warplate-legplates"]
+FARMS = [
+  FARM("sm-aoe", "Scarlet Monastery: Armory and Cathedral courtyard", [45, 70], level=60, levelSoft=True, kind="dungeon", mobs="Scarlet humanoids, about level 33 to 40",
+       gear={"type": "set", "profile": "aoe", "set": "avoid", "label": "AoE avoidance set", "note": "Full setup. The Cathedral needs close to perfect gear: mobs there heal and hit harder."},
+       drops="BoE items, cloth and coins. Check the weapon crate and the chest; skip the armor crate.",
+       tips=["Armory: pull the whole wing and finish the packs in one spot.", "Cathedral: pull the outside courtyard."], src=["CC_AOEFARM"]),
+  FARM("stockade", "The Stockade", [60, 70], level=40, kind="dungeon", faction="A", mobs="Defias prisoners, level 22 to 30",
+       gear={"type": "items", "items": KROL_PIECES, "need": 4, "label": "Krol'dok set (4 pieces)", "note": "The guide runs it with the Krol'dok set from level 40."},
+       drops="Boss weapons, cloth, recipes and craftsman's writs.",
+       tips=["The east wing is the hardest pull because prisoners stun; the guide saves Chained Essence of Eranikus for it.", "Vendor after every second run, repair after each batch of 5."], src=["CC_AOEFARM"]),
+  FARM("maraudon", "Maraudon bosses (solo)", [20, 45], level=60, levelSoft=True, kind="dungeon", key="celebras", run="maraudon", mobs="Princess Theradras, Rotgrip, Tinkerer Gizlock",
+       gear={"type": "none", "label": "Leveling gear with a few dungeon blues is enough"},
+       drops="Boss blues (item level 53 to 54) vendor for 1 to 4.5g each. Star Ruby and Ghost Mushroom go to the AH.",
+       tips=["About 12 minutes a run.", "Rotgrip stacks a bleed: clear it with Templar's Bulwark or Divine Shield and save the other cooldown for the next boss.", "Log out and reset on dry ground, never in the water (players report being moved to Orgrimmar)."],
+       src=["CC_MARA", "CC_SOLO", "CC_AOEFARM"]),
+  FARM("dalsons", "Western Plaguelands: Dalson's Tears", [20, 40], level=52, kind="open", mobs="Scarlet and undead mobs, level 50 to 55",
+       gear={"type": "none", "label": "No gear requirement stated"}, drops="Runecloth, plus experience (60,000 to 110,000 an hour reported).",
+       tips=["Kill the Scarlet Invoker first in every pack.", "Bring mana potions.", "Since the 1 Dec patch, outdoor enemies hit 20% harder."], src=["CC_AOEFARM"], mats=["runecloth"]),
+]
+FARM_NOTES = {
+  "limit": "Dungeons: at most 5 entries per hour. Plan runs of about 10 to 12 minutes.",
+  "reset": "Only a party leader outside the instance can reset it. Solo: keep an alt from the same account in your party, log it in after a run, wait for it to become leader, reset from its portrait, log back in at the entrance.",
+  "gph": "Gold per hour is what players reported in late November 2026; it moves with your Auction House.",
+}
+
 DB = {
   "meta": {"name": "WoW Forever Paladin progression database", "version": "1.4.0", "researched": "2026-12-06",
            "verificationLevels": {"guide": "Stated in a ConquestCapped guide", "verified": "Stated in a guide and cross-checked with a second source", "rec": "Tracker author's recommendation", "unverified": "Listed by a guide without details, or not confirmed for Forever"},
@@ -667,7 +762,7 @@ DB = {
            ],
            "sources": SOURCES},
   "profiles": PROFILES, "positions": POSITIONS, "slotOfPosition": SLOT_OF_POSITION,
-  "items": ITEMS, "questlines": QUESTLINES, "gold": GOLD, "rewardQuests": REWARD_QUESTS, "runs": RUNS, "keys": KEYS,
+  "items": ITEMS, "questlines": QUESTLINES, "gold": GOLD, "rewardQuests": REWARD_QUESTS, "runs": RUNS, "keys": KEYS, "farms": FARMS, "farmNotes": FARM_NOTES, "reps": REPS,
 }
 
 # sanity checks
