@@ -557,11 +557,11 @@ GOLD = {
 }
 
 DB = {
-  "meta": {"name": "WoW Forever Paladin progression database", "version": "1.1.0", "researched": "2026-12-06",
+  "meta": {"name": "WoW Forever Paladin progression database", "version": "1.2.0", "researched": "2026-12-06",
            "verificationLevels": {"guide": "Stated in a ConquestCapped guide", "verified": "Stated in a guide and cross-checked with a second source", "rec": "Tracker author's recommendation", "unverified": "Listed by a guide without details, or not confirmed for Forever"},
            "caveats": [
-             "Wowhead's Forever pages render with JavaScript and could not be read, so item stats come from the guides only.",
-             "Drop rates for WoW Forever are not published; only figures quoted by the guides are shown.",
+             "All 136 item IDs were checked against Wowhead's WoW Forever tooltip data (names match). Item stats in this file are the guides' text; the tracker loads live WoW Forever stats and drop chances from Wowhead.",
+             "Drop chances shown in the tracker come from Wowhead's WoW Forever data (player-reported samples). Figures in this file are the guides' own.",
              "Classic-era source hints are marked UNVERIFIED and should not be trusted for Forever until checked.",
              "Priorities are the tracker's recommendation for Ret > AoE > Prot > Mount, not the guides'.",
            ],

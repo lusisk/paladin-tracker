@@ -32,22 +32,30 @@ Press `/` anywhere to jump to the quick search.
 1. **Data & settings**: pick your faction (hides the other faction's mount chain and flags faction-locked items), enter your gold, and tick Blacksmith if you are one (Warder's pieces are Blacksmith-only).
 2. **Gear profiles**: for each profile (Retribution, AoE Farming, Protection) choose what you're wearing per slot, or type it into the free-text box if it isn't in the database.
 
+## Wowhead data (tooltips, stats, drop chances)
+
+When you're online, the tracker loads real WoW Forever item data from Wowhead (cached in your browser, key `wowf-paladin-whcache-v1`):
+- **Hover tooltips** on item names (Wowhead's own tooltip; switch to the built-in one under Data & settings → Hover tooltips).
+- **Stats for comparisons** without needing the addon's `/pte items`.
+- **Drop chances** (e.g. "22.17% drop") on item cards and in item details.
+- **Equip by link**: in Gear profiles, paste a Wowhead link (`https://www.wowhead.com/forever/item=11669/...`) or just an item ID into a slot's text box. The item and its stats are looked up automatically.
+
+Priority of stat sources: in-game export (`/pte`) > Wowhead > guide text.
+
 ## Compare upgrades against what you wear
 
-The tracker compares items using real in-game data from a tiny addon, because Wowhead has no public API and its WoW Forever pages can't be read from a local file.
+The addon is optional now that Wowhead data loads automatically, but it's still the most exact source for what you're wearing (it includes your enchants and random suffixes).
 
 1. **Install the addon**: copy the `PaladinTrackerExport` folder into the `Interface/AddOns` folder of your WoW Forever installation (the same place your other addons live). It's written for interface 16001 (WoW Forever 1.60.1). If the addon list says "out of date" after a patch, tick "Load out of date AddOns".
 2. **Export your gear**: put on your Retribution set, remove buffs, and type `/pte`. A window opens with the export: press Ctrl+A, then Ctrl+C.
 3. **Import**: in the tracker go to Data & settings → *Import from WoW*, paste, tick **Retribution** only, click Import. Repeat with your AoE and Prot sets, ticking only that profile each time.
-4. **Get real stats for every target item** (once, and again after patches): type `/pte items`, wait a few seconds, copy, and import the same way. Until you do, comparisons use the guides' stat text (marked `*`, and `stats?` where the guide lists no stats).
+4. **Optional:** `/pte items` exports the in-game tooltips for every database item. Normally not needed, since Wowhead data covers this.
 
 Then in **Gear profiles**, each target and alternative shows a badge like `▲ 37.1` (better) or `▼ 4.0` (worse) against what you're wearing in that slot; hover it for the exact stat changes. The card at the top lists the best upgrade for each slot.
 
 **How the score works**: (new item stats - equipped item stats) × weights. Hit, expertise and defense only count up to their caps (Ret: 8% hit, 6.5% expertise; Prot: 8% hit, 6.5% expertise, 440 defense), using the sum of your equipped items plus a "base" (Precision's 3% hit, 300 base + 20 Anticipation defense). Procs, on-use effects and set bonuses are listed but **not** scored, so judge those yourself (Soulforge's 6-piece, Krol'dok's 4-piece, Skullflame, Crest of Retribution).
 
 **The weights are assumptions.** Guides publish only a priority order (Ret: hit to 8% > expertise to 6.5% > spell power > strength = AP > intellect > crit), not numbers. The defaults follow that order; edit them under Data & settings → Comparison weights (JSON), or reset to defaults.
-
-Item links in the tracker also try Wowhead's hover tooltips when you're online. That's a best-effort extra, not needed for the comparison.
 
 ## Daily use
 

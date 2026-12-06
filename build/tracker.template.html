@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Paladin Progression Tracker · WoW Forever</title>
 <style>
+html{color-scheme:dark}
 :root{
   --bg:#0f1115;--bg2:#161a21;--panel:#1b2029;--panel2:#222834;--line:#2d3442;--text:#e6e1d6;--muted:#9aa3b2;--dim:#6b7383;
   --gold:#e8b04b;--gold2:#f3cf7a;--ret:#e8b04b;--aoe:#5bc0be;--prot:#7aa2f7;--mount:#c08bf0;--t05:#e07a5f;
@@ -14,12 +15,16 @@
   --r:10px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--gold2)}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:.3px;margin:0}
 button,select,input,textarea{font:inherit;color:inherit}
+select{background-color:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px}
+select option,select optgroup{background-color:#1b2029;color:var(--text)}
+input,textarea{background-color:var(--bg2);color:var(--text)}
+::placeholder{color:var(--dim)}
 header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#141821,#11141a);border-bottom:1px solid var(--line)}
-.topbar{display:flex;align-items:center;gap:16px;padding:10px 18px;flex-wrap:wrap}
+.topbar{display:flex;align-items:center;gap:16px;padding:10px 24px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .crest{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),#9a6a1c);display:grid;place-items:center;color:#2a1a04;font-weight:800;font-family:Georgia,serif;box-shadow:0 0 0 2px #3a2b10,0 0 14px #e8b04b44}
 .brand h1{font-size:18px;color:var(--gold2)}
@@ -29,10 +34,10 @@ nav button{background:transparent;border:1px solid transparent;color:var(--muted
 nav button:hover{color:var(--text);background:var(--panel)}
 nav button.active{color:var(--gold2);border-color:#5a4520;background:#2a2213}
 .search-global{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:220px}
-main{max-width:1280px;margin:0 auto;padding:18px}
+main{width:100%;max-width:none;margin:0;padding:18px 24px}
 .grid{display:grid;gap:14px}
 .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .card h2{font-size:16px;color:var(--gold2);margin-bottom:10px}
 .card h3{font-size:14px;margin-bottom:6px}
@@ -74,7 +79,7 @@ main{max-width:1280px;margin:0 auto;padding:18px}
 .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .tab{padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--muted)}
 .tab.active{color:var(--text);border-color:currentColor}
-.slotrow{display:grid;grid-template-columns:110px minmax(200px,1.1fr) minmax(260px,2fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.slotrow{display:grid;grid-template-columns:120px minmax(240px,1fr) minmax(320px,3fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
 .slotrow:first-of-type{border-top:0}
 .slotname{font-family:Georgia,serif;color:var(--gold2);padding-top:4px}
 .slotname .done{color:var(--ok);font-size:12px;display:block;font-family:system-ui}
@@ -99,6 +104,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px}
 .warnbox{background:#2b2312;border:1px solid #6b5222;border-radius:8px;padding:10px 12px;color:#f1d9a2;font-size:13px}
 .infobox{background:#132033;border:1px solid #2a4a73;border-radius:8px;padding:10px 12px;color:#c6dcf7;font-size:13px}
 textarea{width:100%;min-height:70px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px}
+#ptTip{position:fixed;z-index:60;display:none;max-width:340px;background:#070b14f2;border:1px solid #4a5568;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;pointer-events:none;box-shadow:0 6px 24px #000a}
+.q0{color:#9d9d9d}.q1{color:#fff}.q2{color:#1eff00}.q3{color:#0070dd}.q4{color:#a335ee}.q5{color:#ff8000}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2a2213;border:1px solid #6b5222;color:var(--gold2);padding:9px 16px;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.show{opacity:1}
 table.simple{width:100%;border-collapse:collapse;font-size:13px}
@@ -108,7 +115,7 @@ table.simple th{color:var(--muted);font-weight:500}
 @media (max-width:820px){.slotrow{grid-template-columns:1fr}.search-global{width:100%}nav{margin-left:0}}
 </style>
 <script>const whTooltips={colorLinks:false,iconizeLinks:false,renameLinks:false};</script>
-<script src="https://wow.zamimg.com/js/tooltips.js" async></script>
+<script src="https://wow.zamimg.com/js/tooltips.js" async onload="window.__whLoaded=true;try{decorateLinks()}catch(e){}"></script>
 </head>
 <body>
 <header>
@@ -270,7 +277,7 @@ function itemCard(it, opts={}){
      </div>
      ${statusButtons(it.id)}
    </div>
-   <div class="row small muted" style="margin-top:4px">${profPills(it)} <span>· ${esc(it.source.group)}${it.source.boss?" – "+esc(it.source.boss):""}</span>${pd.progress?` <span class="pill" style="color:var(--farm)">⏳ ${esc(pd.progress)}</span>`:""}</div>
+   <div class="row small muted" style="margin-top:4px">${profPills(it)} <span>· ${esc(it.source.group)}${it.source.boss?" – "+esc(it.source.boss):""}</span>${(()=>{ const g=gameItem(it.wowheadId); if(!g) return ""; const d=parseTooltip(g.lines).stats._drop; return d!=null?` <span class="pill" style="color:var(--gold2)" title="Drop chance from Wowhead's WoW Forever data">${d}% drop</span>`:""; })()}${pd.progress?` <span class="pill" style="color:var(--farm)">⏳ ${esc(pd.progress)}</span>`:""}</div>
    ${open?itemDetail(it):""}
   </div>`;
 }
@@ -282,9 +289,9 @@ function itemDetail(it){
   return `<div class="detail">
    <div class="kv">
     <b>Why</b><span>${esc(it.why||"–")}</span>
-    <b>Stats</b><span>${esc(it.stats)}${gameItem(it.wowheadId)?`<div class="small" style="margin-top:4px;color:var(--ok)">In-game tooltip: ${esc(gameItem(it.wowheadId).lines.slice(1).join(" · "))}</div>`:""}</span>
+    <b>Stats</b><span>${esc(it.stats)}${gameItem(it.wowheadId)?`<div class="small" style="margin-top:4px;color:var(--ok)">${gameItem(it.wowheadId).source==="game"?"In-game tooltip":"Wowhead (Forever) tooltip"}: ${esc(gameItem(it.wowheadId).lines.slice(1).join(" · "))}</div>`:""}</span>
     <b>How to get</b><span>${esc(it.source.how)}</span>
-    <b>Drop type</b><span>${esc(it.source.dropType)}</span>
+    <b>Drop type</b><span>${esc(it.source.dropType)}${(()=>{ const g=gameItem(it.wowheadId); if(!g) return ""; const st=parseTooltip(g.lines).stats; return st._drop!=null?` · <b style="color:var(--gold2)">Wowhead: ${st._drop}% drop chance</b>${st._dropBy?" from "+esc(st._dropBy):""}`:""; })()}</span>
     <b>Obtainable now?</b><span>${esc(it.availableNow)}</span>
     ${it.cost?`<b>Cost</b><span>${esc(it.cost)}</span>`:""}
     ${it.notes?`<b>Notes</b><span>${esc(it.notes)}</span>`:""}
@@ -370,8 +377,9 @@ function viewGear(){
       <div class="slotname">${POSLABEL[pos]}${done?'<span class="done">✓ on target</span>':""}</div>
       <div class="equip">
         <select data-act="equip" data-pos="${pos}"><option value="">Equipped: none / custom</option>${opts}</select>
-        <input data-act="equipcustom" data-pos="${pos}" placeholder="Or type what you're wearing" value="${esc(eq.custom||"")}">
-        ${(()=>{ const es=equippedStats(pk,pos); return es?`<div class="small dim">${esc(statLine(es)||"no parsed stats")}${es.source==="guide"?" (guide stats)":""}${es.other.length?` · ${es.other.length} proc/effect line(s)`:""}</div>`:(eq.custom?`<div class="small" style="color:var(--warn)">Stats unknown: import from the game to compare</div>`:""); })()}
+        <input data-act="equipcustom" data-pos="${pos}" placeholder="Type a name, or paste a Wowhead link / item ID" value="${esc(eq.custom||"")}">
+        ${eq.gid?`<div class="small"><a href="https://www.wowhead.com/forever/item=${eq.gid}" target="_blank" rel="noopener" data-wowhead="item=${eq.gid}&domain=forever" class="q${(gameItem(eq.gid)||{}).quality||1}">${esc((gameItem(eq.gid)||{}).name||eq.custom||("item "+eq.gid))}</a> <span class="dim">· item ${eq.gid}</span></div>`:""}
+        ${(()=>{ const es=equippedStats(pk,pos); return es?`<div class="small dim">${esc(statLine(es)||"no parsed stats")}${es.source==="guide"?" (guide stats)":es.source==="wowhead"?" (Wowhead)":" (in-game)"}${es.other.length?` · ${es.other.length} proc/effect line(s)`:""}</div>`:(eq.custom?`<div class="small" style="color:var(--warn)">Stats unknown: import from the game to compare</div>`:""); })()}
       </div>
       <div>${setRows||'<div class="small dim">No guide target for this slot (any slow one-hander for AoE).</div>'}
         ${alts.length?`<details class="altlist"><summary>${alts.length} alternative${alts.length>1?"s":""}</summary>${alts.map(a=>`<div class="tgt"><span class="lab">${esc(ROLE_LABEL[a.profiles[pk]]||"")}</span><span class="status-dot s-${status(a.id)}"></span><a href="#" data-act="jump" data-id="${a.id}">${esc(a.name)}</a> ${deltaBadge(compareFor(pk,pos,statsOfDb(a)))} <span class="pill ${a.priority}">${a.priority}</span>${!factionOk(a)?'<span class="pill fac">other faction</span>':""} ${statusButtons(a.id)}</div>`).join("")}</details>`:""}
@@ -497,6 +505,8 @@ function viewData(){
    <div class="card"><h2>Character</h2>
      <div class="row" style="margin-bottom:8px"><label style="width:120px">Faction</label><select data-set="faction"><option value="">Not set</option><option value="A" ${s.faction==="A"?"selected":""}>Alliance (Human / Dwarf)</option><option value="H" ${s.faction==="H"?"selected":""}>Horde (Undead)</option></select></div>
      <div class="row" style="margin-bottom:8px"><label style="width:120px">Current gold</label><input type="number" min="0" data-set="gold" value="${s.gold||0}" style="width:120px;background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:6px"></div>
+     <div class="row" style="margin-bottom:8px"><label style="width:120px">Hover tooltips</label><select data-set="tooltips"><option value="">Wowhead (falls back to built-in offline)</option><option value="builtin" ${s.tooltips==="builtin"?"selected":""}>Built-in only</option></select></div>
+     <div class="row" style="margin-bottom:8px"><label style="width:120px">Wowhead stats</label><input type="checkbox" data-set="autoWowhead" ${s.autoWowhead!==false?"checked":""}> <span class="small muted">Auto-load real WoW Forever item data from Wowhead (${Object.keys(WHC.items).length} cached) <button class="btn sm" data-act="whrefresh">Refresh all</button></span></div>
      <div class="row"><label style="width:120px">Blacksmith</label><input type="checkbox" data-set="blacksmith" ${s.blacksmith?"checked":""}> <span class="small muted">Warder's pieces are BoP and Blacksmith-only</span></div>
      <h3 style="margin-top:14px">General notes</h3><textarea data-act="gnotes" placeholder="Anything: HR list, raid notes, reminders">${esc(P.notes)}</textarea></div>
    <div class="card"><h2>Your progress (backup / transfer)</h2>
@@ -543,9 +553,9 @@ function addS(o,k,v){ if(!isFinite(v)) return; o[k]=(o[k]||0)+v; }
 function parseTooltip(lines){
   const st={}, other=[]; let set=false;
   (lines||[]).forEach((raw,i)=>{ if(i===0) return; const L=raw.replace(/\t/g,"  ").trim(); let m;
-    if(/^\(\d\)\s*Set:/i.test(L)||/^Set:/i.test(L)){ set=true; return; }
+    if(/^\(\d\)\s*Set\s*:/i.test(L)||/^Set\s*:/i.test(L)){ set=true; return; }
     if((m=L.match(/^\+?(-?\d+) (Strength|Agility|Stamina|Intellect|Spirit)$/i))) return addS(st,{strength:"str",agility:"agi",stamina:"sta",intellect:"int",spirit:"spi"}[m[2].toLowerCase()],+m[1]);
-    if((m=L.match(/^(\d+) Armor$/i))) return addS(st,"armor",+m[1]);
+    if((m=L.match(/^(\d+) Armor$/i))||(m=L.match(/^\+(\d+) Armor$/i))) return addS(st,"armor",+m[1]);
     if((m=L.match(/^(\d+) Block$/i))) return addS(st,"baseBlock",+m[1]);
     if((m=L.match(/\(([\d.]+) damage per second\)/i))) return addS(st,"weaponDps",+m[1]);
     if((m=L.match(/Increased Defense \+(\d+)/i))||(m=L.match(/^\+(\d+) Defense\b/i))||(m=L.match(/Defense (?:Rating )?\+(\d+)/i))) return addS(st,"defense",+m[1]);
@@ -562,8 +572,10 @@ function parseTooltip(lines){
     if((m=L.match(/damage done by Holy spells and effects by up to (\d+)/i))) return addS(st,"holyDmg",+m[1]);
     if((m=L.match(/healing done by spells and effects by up to (\d+)/i))) return addS(st,"healing",+m[1]);
     if((m=L.match(/^(?:Equip: )?\+(\d+) Attack Power/i))) return addS(st,"ap",+m[1]);
-    if((m=L.match(/Restores (\d+) mana per 5 sec/i))) return addS(st,"mp5",+m[1]);
+    if((m=L.match(/Restores \+?(\d+) mana per 5 sec/i))) return addS(st,"mp5",+m[1]);
     if((m=L.match(/^\+(\d+) All Resistances/i))) return addS(st,"allRes",+m[1]);
+    if((m=L.match(/^Drop Chance:\s*([\d.]+)%/i))){ st._drop=+m[1]; return; }
+    if((m=L.match(/^Dropped by:\s*(.+)$/i))){ st._dropBy=m[1]; return; }
     if(/^(Equip|Use|Chance on hit):/i.test(L)) other.push(L);
   });
   return {stats:st, other, hasSet:set, source:"game"};
@@ -577,31 +589,63 @@ function parseGuideStats(text){
   if((m=t.match(/([\d.]+)\s*DPS/i))) st.weaponDps=+m[1];
   return {stats:st, other:[], hasSet:/Set|set bonus|6 pc/i.test(t), source:"guide"};
 }
-function gameItem(wid){ return wid && P.game && P.game.items ? P.game.items[wid] : null; }
-function statsOfDb(it){ const g=gameItem(it.wowheadId); if(g) return parseTooltip(g.lines);
+const KEY_WH = "wowf-paladin-whcache-v1";
+let WHC = { items:{} }; try{ WHC = JSON.parse(localStorage.getItem(KEY_WH)||'{"items":{}}'); if(!WHC.items) WHC={items:{}}; }catch(e){ WHC={items:{}}; }
+function saveWHC(){ try{ localStorage.setItem(KEY_WH, JSON.stringify(WHC)); }catch(e){} }
+function whDecode(s){ return s.replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/&amp;/g,"&"); }
+function whTooltipToLines(html){
+  let h=String(html||"").replace(/<!--[\s\S]*?-->/g,"");
+  h=h.replace(/<\/td>\s*<th[^>]*>/gi,"\t").replace(/<br\s*\/?>/gi,"\n").replace(/<table[^>]*>/gi,"\n").replace(/<\/(tr|table|div|p)>/gi,"\n").replace(/<div[^>]*>/gi,"\n");
+  h=whDecode(h.replace(/<[^>]+>/g,""));
+  return h.split("\n").map(l=>l.replace(/[ \u00a0]+/g," ").replace(/ *\t */g,"\t").trim()).filter(Boolean);
+}
+const whPending = new Set(); let whRerender=null;
+function fetchWowhead(ids, force){
+  const todo=[...new Set(ids.filter(id=>id&&(force||!WHC.items[id])&&!whPending.has(id)))];
+  if(!todo.length) return Promise.resolve(0);
+  todo.forEach(id=>whPending.add(id));
+  let ok=0, i=0;
+  const worker=async()=>{ while(i<todo.length){ const id=todo[i++];
+      try{ const r=await fetch(`https://nether.wowhead.com/tooltip/item/${id}?dataEnv=16&locale=0`); if(r.ok){ const d=await r.json(); if(d&&d.tooltip){ WHC.items[id]={name:d.name,quality:d.quality,lines:whTooltipToLines(d.tooltip),at:Date.now()}; ok++; } } }catch(e){}
+      whPending.delete(id); } };
+  return Promise.all([worker(),worker(),worker(),worker()]).then(()=>{ WHC.updatedAt=Date.now(); saveWHC(); clearTimeout(whRerender); whRerender=setTimeout(()=>render(),50); return ok; });
+}
+function autoLoadWowhead(){
+  if(P.settings.autoWowhead===false) return;
+  const ids=DB.items.map(i=>i.wowheadId).filter(Boolean);
+  ["ret","aoe","prot"].forEach(pk=>Object.values(P.equipped[pk]||{}).forEach(e=>{ if(e&&e.gid) ids.push(e.gid); }));
+  fetchWowhead(ids,false);
+}
+function gameItem(wid){
+  if(!wid) return null;
+  if(P.game&&P.game.items&&P.game.items[wid]) return {...P.game.items[wid], source:"game"};
+  if(WHC.items[wid]) return {...WHC.items[wid], source:"wowhead"};
+  return null;
+}
+function statsOfDb(it){ const g=gameItem(it.wowheadId); if(g){ const r=parseTooltip(g.lines); r.source=g.source; return r; }
   const r=parseGuideStats(it.stats); [["hit","hit"],["defense","defense"],["blockValue","bv"]].forEach(([f,k])=>{ if(it[f]!=null&&r.stats[k]==null) r.stats[k]=it[f]; }); return r; }
 function equippedStats(pk,pos){
   const e=(P.equipped[pk]||{})[pos]; if(!e) return null;
-  if (e.gid && gameItem(e.gid)) return parseTooltip(gameItem(e.gid).lines);
+  if (e.gid && gameItem(e.gid)){ const g=gameItem(e.gid); const r=parseTooltip(g.lines); r.source=g.source; return r; }
   if (e.itemId && ITEM[e.itemId]) return statsOfDb(ITEM[e.itemId]);
   return null;
 }
 function profileTotals(pk){
   const cfg=W()[pk]||{}; const tot={...(cfg.base||{})};
-  DB.profiles[pk].positions.forEach(pos=>{ const s=equippedStats(pk,pos); if(s) Object.entries(s.stats).forEach(([k,v])=>addS(tot,k,v)); });
+  DB.profiles[pk].positions.forEach(pos=>{ const s=equippedStats(pk,pos); if(s) Object.entries(s.stats).forEach(([k,v])=>{ if(k[0]!=="_") addS(tot,k,v); }); });
   return tot;
 }
 function compareFor(pk,pos,cand){
   const cfg=W()[pk]; if(!cfg) return null;
   const old=equippedStats(pk,pos); const o=(old&&old.stats)||{}; const n=cand.stats;
   const tot=profileTotals(pk); let score=0; const deltas=[];
-  new Set([...Object.keys(o),...Object.keys(n)]).forEach(k=>{
+  new Set([...Object.keys(o),...Object.keys(n)].filter(k=>k[0]!=="_")).forEach(k=>{
     const d=(n[k]||0)-(o[k]||0); if(!d) return;
     let eff=d; const cap=(cfg.caps||{})[k];
     if(cap!==undefined){ const T=tot[k]||0, T2=T-(o[k]||0)+(n[k]||0); eff=Math.min(T2,cap)-Math.min(T,cap); }
     score+=eff*((cfg.weights||{})[k]||0); deltas.push({k,d,capped:cap!==undefined&&Math.abs(eff-d)>1e-9});
   });
-  return {score, deltas, empty:!Object.keys(n).length, oldKnown:!!old, partial:cand.source!=="game"||(old&&old.source!=="game"), procs:cand.other.length+(cand.hasSet?1:0)};
+  return {score, deltas, empty:!Object.keys(n).filter(k=>k[0]!=="_").length, oldKnown:!!old, partial:cand.source==="guide"||(old&&old.source==="guide"), procs:cand.other.length+(cand.hasSet?1:0)};
 }
 function deltaBadge(c){
   if(!c) return "";
@@ -610,7 +654,7 @@ function deltaBadge(c){
   const tip=c.deltas.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).map(x=>`${x.d>0?"+":""}${Math.round(x.d*100)/100}${PCT_STATS.has(x.k)?"":" "}${STAT_LABEL[x.k]||x.k}${x.capped?" (partly over cap)":""}`).join(", ")||"no parsed stat change";
   return `<span class="pill" style="color:${col};border-color:currentColor" title="${esc(tip+(c.partial?" · based on guide stats, may be incomplete":"")+(c.procs?" · procs/set bonuses not scored":"")+(!c.oldKnown?" · equipped item unknown, compared to an empty slot":""))}">${c.score>=0?"▲":"▼"} ${Math.abs(c.score).toFixed(1)}${c.partial?"*":""}</span>`;
 }
-function statLine(st){ return Object.entries(st.stats).map(([k,v])=>`${v>0?"+":""}${Math.round(v*100)/100}${PCT_STATS.has(k)?"":" "}${STAT_LABEL[k]||k}`).join(", "); }
+function statLine(st){ return Object.entries(st.stats).filter(([k])=>k[0]!=="_").map(([k,v])=>`${v>0?"+":""}${Math.round(v*100)/100}${PCT_STATS.has(k)?"":" "}${STAT_LABEL[k]||k}`).join(", "); }
 function topUpgrades(pk,limit){
   const out=[];
   DB.profiles[pk].positions.forEach(pos=>{ const slots=DB.slotOfPosition[pos]; const eq=(P.equipped[pk]||{})[pos]||{};
@@ -697,11 +741,41 @@ function viewQuestCheck(){
      </div></div>`;}).join("")}</div>`;
 }
 
+
+/* ================= hover tooltips ================= */
+const QCOL=["#9d9d9d","#ffffff","#1eff00","#0070dd","#a335ee","#ff8000"];
+let tipEl=null, tipFor=null;
+function ensureTip(){ if(!tipEl){ tipEl=document.createElement("div"); tipEl.id="ptTip"; document.body.appendChild(tipEl); } return tipEl; }
+function whActive(){ return P.settings.tooltips!=="builtin" && typeof window.WH!=="undefined" && WH.Tooltips; }
+function decorateLinks(){
+  document.querySelectorAll("a[data-id]").forEach(a=>{ const it=ITEM[a.dataset.id]; if(!it) return;
+    if(it.wowheadId && whActive()) a.setAttribute("data-wowhead",`item=${it.wowheadId}&domain=forever`); else a.removeAttribute("data-wowhead"); });
+  if(!whActive()) document.querySelectorAll("a[data-wowhead]").forEach(a=>{ a.dataset.whOff=a.getAttribute("data-wowhead"); a.removeAttribute("data-wowhead"); });
+}
+function builtinTipHtml(it, gid){
+  const g=gameItem(gid|| (it&&it.wowheadId)); const name=(g&&g.name)||(it&&it.name)||("item "+gid); const col=QCOL[(g&&g.quality)||(it?3:1)]||"#fff";
+  let body="";
+  if(g) body=g.lines.slice(1).filter(l=>!/^Sell Price/i.test(l)).map(l=>{ const c=/^(Equip|Use|Chance on hit):/i.test(l)?"#1eff00":/^\(\d\)\s*Set/i.test(l)?"#9d9d9d":"#fff"; return `<div style="color:${c}">${esc(l).replace(/\t/,'<span style="float:right;padding-left:16px">')+(/\t/.test(l)?"</span>":"")}</div>`; }).join("");
+  else if(it) body=`<div>${esc(it.slot)}</div><div style="color:#1eff00">${esc(it.stats)}</div>`;
+  if(it) body+=`<div style="margin-top:6px;color:#ffd100">${esc(it.source.group)}${it.source.boss?" – "+esc(it.source.boss):""}</div><div style="color:#9aa3b2">${esc(it.source.how)}</div>`;
+  const src=g?(g.source==="game"?"in-game export":"Wowhead (Forever)"):"guide text";
+  return `<div style="color:${col};font-weight:600;font-size:15px">${esc(name)}</div>${body}<div style="margin-top:6px;color:#6b7383;font-size:11px">Source: ${src}</div>`;
+}
+document.addEventListener("mouseover", e=>{
+  const a=e.target.closest&&e.target.closest("a[data-id],a[data-gid-tip]"); if(!a){ if(tipEl&&tipFor&&!e.target.closest("#ptTip")){ tipEl.style.display="none"; tipFor=null; } return; }
+  if(a.hasAttribute("data-wowhead")) return;   // Wowhead's script handles it
+  const it=ITEM[a.dataset.id]; if(!it&&!a.dataset.gidTip) return;
+  const t=ensureTip(); t.innerHTML=builtinTipHtml(it, a.dataset.gidTip?+a.dataset.gidTip:null); t.style.display="block"; tipFor=a; moveTip(e);
+});
+document.addEventListener("mousemove", e=>{ if(tipFor) moveTip(e); });
+document.addEventListener("mouseout", e=>{ if(tipFor&&e.target.closest&&e.target.closest("a")===tipFor&&!(e.relatedTarget&&tipFor.contains(e.relatedTarget))){ tipEl.style.display="none"; tipFor=null; } });
+function moveTip(e){ const t=tipEl; const w=t.offsetWidth, h=t.offsetHeight; let x=e.clientX+16, y=e.clientY+16; if(x+w>innerWidth-8) x=e.clientX-w-16; if(y+h>innerHeight-8) y=Math.max(8,innerHeight-h-8); t.style.left=x+"px"; t.style.top=y+"px"; }
+
 /* ================= render & events ================= */
 function render(){
   renderNav();
   const v = { dash:viewDash, gear:viewGear, items:viewItems, farm:viewFarm, quest:viewQuest, qcheck:viewQuestCheck, gold:viewGold, data:viewData }[UI.view] || viewDash;
-  const y = window.scrollY; $("#app").innerHTML = v(); window.scrollTo(0,y);
+  const y = window.scrollY; $("#app").innerHTML = v(); window.scrollTo(0,y); decorateLinks(); if(tipEl){ tipEl.style.display="none"; tipFor=null; }
 }
 function go(view){ UI.view=view; saveUI(); render(); window.scrollTo(0,0); }
 
@@ -728,6 +802,7 @@ document.addEventListener("click", e => {
       if (d.schema!=="wowf-paladin-progress") return alert("That doesn't look like tracker progress.");
       if (!confirm("Replace this device's progress with the pasted progress? Export a backup first if unsure.")) return;
       P=normalizeProgress(d); save("Progress loaded"); render(); }
+  else if (a==="whrefresh"){ toast("Refreshing item data from Wowhead…"); fetchWowhead(DB.items.map(i=>i.wowheadId).filter(Boolean).concat(...["ret","aoe","prot"].map(pk=>Object.values(P.equipped[pk]||{}).map(e=>e&&e.gid).filter(Boolean))),true).then(n=>toast(`Loaded ${n} items from Wowhead`)); }
   else if (a==="gameimport"){ const profs=[...document.querySelectorAll(".gi-p:checked")].map(x=>x.value); const msg=importGame(document.getElementById("gameImport").value, profs); render(); alert(msg); }
   else if (a==="saveweights"){ try{ const w=JSON.parse(document.getElementById("weightsEd").value); if(!w.ret||!w.prot||!w.aoe) throw new Error("needs ret, prot and aoe"); P.weights=w; save("Weights saved"); render(); }catch(err){ alert("Invalid weights JSON: "+err.message); } }
   else if (a==="resetweights"){ P.weights=null; save("Default weights restored"); render(); }
@@ -749,14 +824,20 @@ document.addEventListener("change", e => {
   else if (t.dataset.act==="rqid"){ const id=t.dataset.rq; const v=t.value.replace(/\D/g,""); P.rq[id]=P.rq[id]||{}; if(v) P.rq[id].qid=parseInt(v); else delete P.rq[id].qid; save("Quest ID saved"); render(); }
   else if (t.dataset.act==="qstep"){ const q=t.dataset.q; P.quests[q]=P.quests[q]||{steps:{},mats:{}}; P.quests[q].steps[t.dataset.id]=t.checked; if(!t.checked) delete P.quests[q].steps[t.dataset.id]; save(); render(); }
   else if (t.dataset.act==="matset"){ const q=t.dataset.q; P.quests[q]=P.quests[q]||{steps:{},mats:{}}; P.quests[q].mats[t.dataset.id]=Math.max(0,parseInt(t.value)||0); save(); render(); }
-  else if (t.dataset.set){ const k=t.dataset.set; P.settings[k]= t.type==="checkbox"?t.checked : k==="gold"?(parseFloat(t.value)||0) : t.value; save("Saved"); render(); }
+  else if (t.dataset.set){ const k=t.dataset.set; P.settings[k]= t.type==="checkbox"?t.checked : k==="gold"?(parseFloat(t.value)||0) : t.value; save("Saved"); render(); if(k==="autoWowhead"&&t.checked) autoLoadWowhead(); }
   else if (t.dataset.filter && t.type!=="text"){ UI.filters[t.dataset.filter]= t.type==="checkbox"?t.checked:t.value; saveUI(); render(); }
 });
 document.addEventListener("input", e => {
   const t=e.target;
   if (t.dataset.filter==="q"){ UI.filters.q=t.value; saveUI(); clearTimeout(t._h); t._h=setTimeout(()=>{ render(); const n=document.querySelector('[data-filter="q"]'); if(n){n.focus(); n.setSelectionRange(n.value.length,n.value.length);} },200); }
   else if (t.dataset.act==="note"||t.dataset.act==="progress"){ const id=t.dataset.id; P.items[id]=P.items[id]||{}; P.items[id][t.dataset.act]=t.value; clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(),400); }
-  else if (t.dataset.act==="equipcustom"){ const pk=UI.profile,pos=t.dataset.pos; P.equipped[pk]=P.equipped[pk]||{}; P.equipped[pk][pos]={...(P.equipped[pk][pos]||{}),custom:t.value}; clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(),400); }
+  else if (t.dataset.act==="equipcustom"){ const pk=UI.profile,pos=t.dataset.pos; P.equipped[pk]=P.equipped[pk]||{}; const cur={...(P.equipped[pk][pos]||{})};
+      const m=t.value.match(/item[=\/:](\d+)/i)||t.value.match(/^\s*(\d{2,7})\s*$/);
+      if(m){ clearTimeout(saveTimer); const gid=+m[1]; const it=DB.items.find(x=>x.wowheadId===gid);
+        P.equipped[pk][pos]={gid, itemId:it?it.id:undefined, custom:it?it.name:("item "+gid)}; if(it) P.items[it.id]={...(P.items[it.id]||{}),status:"acquired"}; save("Looking up item "+gid+" on Wowhead…");
+        fetchWowhead([gid],true).then(()=>{ const g=gameItem(gid); if(g){ P.equipped[pk][pos].custom=g.name; save("Equipped "+g.name); } else toast("Couldn't load item "+gid+" from Wowhead"); render(); }); return; }
+      if(cur.gid&&cur.custom!==t.value){ delete cur.gid; delete cur.itemId; }
+      P.equipped[pk][pos]={...cur,custom:t.value}; clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(),400); }
   else if (t.dataset.act==="gnotes"){ P.notes=t.value; clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(),400); }
 });
 $("#gsearch").addEventListener("keydown", e => { if (e.key==="Enter"){ UI.view="items"; UI.filters={q:e.target.value}; saveUI(); render(); } });
@@ -774,6 +855,7 @@ readFile($("#fileDb"), data => {
   DB=data; DB_IS_OVERRIDE=true; indexDb(); render(); toast("Database loaded ("+data.items.length+" items). Your progress is unchanged.");
 });
 render();
+setTimeout(autoLoadWowhead, 300);
 </script>
 </body>
 </html>
