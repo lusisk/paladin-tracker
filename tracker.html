@@ -212,7 +212,10 @@ h2.sec{font-size:15px;margin:8px 0 10px}
 .equip-btn:hover{border-color:var(--accent)}
 .equip-btn .stats{font-size:12px;color:var(--muted)}
 .equip-btn.empty-slot{color:var(--dim)}
-.target{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 0}
+.target{display:flex;align-items:flex-start;gap:8px;padding:4px 0}
+.target .tbody{display:flex;flex-direction:column;gap:2px;min-width:0}
+.target .t1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.target .t2{display:flex;gap:12px;font-size:12px;color:var(--muted)}
 .target .sets{font-size:12px;color:var(--dim);min-width:110px}
 details.alts{margin-top:4px}
 details.alts > summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none;display:inline-flex;gap:6px;align-items:center}
@@ -9769,7 +9772,9 @@ function profileProgress(pk){
   positions.forEach(pos => {
     const cands = [...new Set(Object.values(sets).map(s => s.items[pos]).filter(Boolean))];
     const eq = P.equipped[pk] && P.equipped[pk][pos];
-    const ok = isSettled(pk,pos) || cands.some(id => status(id)==="acquired") || (eq && eq.itemId && cands.includes(eq.itemId));
+    // an item you have only counts here if it isn't already worn in another slot of this setup (rings, trinkets)
+    const wornElsewhere = id => prof.positions.some(p2 => p2!==pos && P.equipped[pk] && P.equipped[pk][p2] && P.equipped[pk][p2].itemId===id);
+    const ok = isSettled(pk,pos) || (eq && eq.itemId && cands.includes(eq.itemId)) || cands.some(id => status(id)==="acquired" && !wornElsewhere(id));
     if (ok) done++; else missing.push({pos, cands});
   });
   return { done, total: positions.length, pct: pct(done, positions.length), missing };
@@ -10593,7 +10598,7 @@ function viewGear(){
           <span class="${eqName?"iname "+eqQ:""}">${eqName?esc(eqName):"Choose what you're wearing"}</span>
           ${es?`<span class="stats">${esc(statLine(es)||"No parsed stats")}</span>`:eqName?`<span class="stats">Stats unknown. Paste its Wowhead link to compare.</span>`:""}
         </button></div>
-      <div class="${settled?"settled":""}">${settled?`<p class="xs muted" style="margin:0 0 4px">Settled on ${esc(eqName||P.settled[pk][pos].name)}. The targets below don't count as needed for ${PNAME[pk]}.</p>`:""}${Object.entries(byItem).map(([id,labels])=>{ const it=ITEM[id]; return `<div class="target">${haveBtn(it)}${iname(it)}${eq.itemId===id?'<span class="chip accent">Wearing</span>':deltaHtml(compareFor(pk,pos,statsOfDb(it)))}<span class="sets">${esc(labels.join(", "))}</span>${statusChips(it)}</div>`; }).join("")||'<p class="small muted">No guide target for this slot.</p>'}
+      <div class="${settled?"settled":""}">${settled?`<p class="xs muted" style="margin:0 0 4px">Settled on ${esc(eqName||P.settled[pk][pos].name)}. The targets below don't count as needed for ${PNAME[pk]}.</p>`:""}${Object.entries(byItem).map(([id,labels])=>{ const it=ITEM[id]; const d=dropChance(it); return `<div class="target">${haveBtn(it)}<div class="tbody"><div class="t1">${iname(it)}${eq.itemId===id?'<span class="chip accent">Wearing</span>':deltaHtml(compareFor(pk,pos,statsOfDb(it)))}<span class="sets">${esc(labels.join(", "))}</span>${statusChips(it)}</div><div class="t2"><span>${srcText(it)}</span>${d?`<span title="Drop chance from Wowhead's WoW Forever data">${d.pct}% drop</span>`:""}</div></div></div>`; }).join("")||'<p class="small muted">No guide target for this slot.</p>'}
         ${altList.length?`<details class="alts" data-key="alts-${pk}-${pos}"><summary>${altList.length} other option${altList.length>1?"s":""}</summary>${rowsOrEmpty(altList, it=>itemRow(it,{pk,pos,noRoles:true}), "")}</details>`:""}
       </div></div>`;
   }).join("");
